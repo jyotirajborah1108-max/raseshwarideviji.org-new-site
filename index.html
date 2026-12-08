@@ -1,0 +1,871 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap');
+  :root{
+    --cream:#FFF8EE; --cream2:#F8EDDC; --paper:#FFFCF6; --ink:#1F1A14; --muted:#5D5247;
+    --gold:#FFC85A; --gold2:#d9a441; --saffron:#E67E22; --saffron2:#C96A1A;
+    --maroon:#7a1f1f; --maroon2:#5c1616;
+    --teal:#1E6B6B; --teal2:#144E4E; --sage:#6b8571; --card:#ffffff; --line:#EADCC6; --navy:#1a365d;
+    --night:#140D06; --night2:#1B130B;
+    --shadow:0 24px 55px rgba(31,26,20,.13);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{text-align:left;margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.7}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(1100px 500px at 85% -5%, rgba(255,200,90,.20), transparent 60%),
+      radial-gradient(900px 500px at 5% 10%, rgba(230,126,34,.08), transparent 60%),
+      radial-gradient(1000px 700px at 50% 110%, rgba(30,107,107,.10), transparent 60%);}
+  h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.015em}
+  .font-display{font-family:Fraunces,Georgia,serif}
+  @keyframes kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.14) translate(-1.5%,-1%)}}
+  @keyframes shine{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+  @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}8%{opacity:.95}92%{opacity:.7}100%{transform:translate3d(18px,108vh,0) rotate(220deg);opacity:0}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  a{color:var(--maroon)}
+  #app{max-width:1180px;margin:0 auto;padding:0 18px}
+  /* ---------- top strip + header ---------- */
+  .topstrip{background:var(--night);color:var(--gold);
+    font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-family:"Public Sans",Arial,sans-serif}
+  .topstrip .in{max-width:1180px;margin:0 auto;padding:9px 18px;display:flex;gap:16px;
+    align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .topstrip a{color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(255,200,90,.5)}
+  header.site{position:sticky;top:0;z-index:50;background:transparent;padding:12px 12px 0}
+  .navrow{max-width:1060px;margin:0 auto;padding:8px 8px 8px 18px;display:flex;gap:14px;align-items:center;
+    background:rgba(27,19,11,.85);border:1px solid rgba(255,200,90,.35);border-radius:999px;
+    box-shadow:0 18px 50px rgba(0,0,0,.40);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#FFF8EE;margin-right:auto}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);
+    background:var(--gold)}
+  .brand b{font-family:Fraunces,Georgia,serif;font-size:19px;display:block;line-height:1.1;color:#FFF8EE;font-weight:600}
+  .brand small{font-family:"Public Sans",Arial,sans-serif;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1.5px}
+  nav.desk{display:flex;gap:2px;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;font-weight:600}
+  nav.desk>div{position:relative}
+  nav.desk a.nl, nav.desk button.nl{background:none;border:0;cursor:pointer;color:#FFF8EE;
+    text-decoration:none;padding:9px 11px;border-radius:999px;font-size:13.5px;font-weight:600;font-family:inherit;white-space:nowrap;transition:color .2s,background .2s}
+  nav.desk a.nl:hover, nav.desk button.nl:hover, nav.desk a.nl.on{background:rgba(255,200,90,.14);color:var(--gold)}
+  nav.desk .drop{position:absolute;top:110%;right:0;min-width:260px;background:#211B16;color:#FFF8EE;
+    border:1px solid rgba(255,200,90,.25);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.45);padding:6px;display:none}
+  nav.desk div:hover .drop, nav.desk div:focus-within .drop{display:block}
+  nav.desk .drop a{display:block;padding:9px 12px;border-radius:12px;text-decoration:none;color:#FFF8EE}
+  nav.desk .drop a:hover{background:rgba(255,200,90,.12)}
+  nav.desk .drop a span{display:block;font-size:12px;color:#D8CBB8}
+  #burger{display:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#FFF8EE;border-radius:50%;
+    font-size:18px;width:42px;height:42px;cursor:pointer}
+  #drawer{display:none;border:1px solid rgba(255,200,90,.25);background:#211B16;border-radius:22px;padding:10px 18px 18px;
+    font-family:"Public Sans",Arial,sans-serif;font-size:15px;margin-top:8px;color:#FFF8EE}
+  #drawer.open{display:block}
+  #drawer a{display:block;padding:9px 4px;color:#FFF8EE;text-decoration:none;border-bottom:1px dashed rgba(255,200,90,.2)}
+  #drawer .grp{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:12px 0 2px;font-weight:700}
+  /* ---------- hero ---------- */
+  .hero{position:relative;border-radius:30px;overflow:hidden;margin:22px 0;box-shadow:0 28px 60px rgba(20,13,6,.40);
+    border:1px solid rgba(255,200,90,.25);min-height:520px;display:flex;align-items:flex-end;background:var(--night)}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,6,.62) 0%,rgba(20,13,6,.28) 45%,rgba(20,13,6,.90) 100%)}
+  .hero .txt{position:relative;color:#FFF8EE;padding:60px 40px 46px;max-width:780px}
+  .hero .kicker{display:flex;align-items:center;gap:12px;font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+  .hero .kicker::before{content:"";width:40px;height:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .hero h1{font-size:clamp(38px,5.4vw,64px);margin:.35em 0 .3em;line-height:1.02;font-weight:500;text-shadow:0 14px 40px rgba(0,0,0,.65)}
+  .hero h1 .gold-text{font-style:italic}
+  .hero p{font-size:18px;color:#EADDC8;max-width:640px}
+  .hero .goldrule{height:3px;width:160px;background:linear-gradient(90deg,var(--gold),transparent);box-shadow:0 0 24px var(--gold);margin:18px 0 4px;border-radius:2px}
+  .pillars{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .pillars span{border:1px solid rgba(255,200,90,.45);background:rgba(20,13,6,.45);color:#FFE8AE;
+    border-radius:999px;padding:9px 20px;font-size:13px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px);animation:bob 5s ease-in-out infinite}
+  .pillars span:nth-child(2){animation-delay:.7s}.pillars span:nth-child(3){animation-delay:1.4s}
+  .cue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;
+    background:none;border:0;cursor:pointer;color:#FFE8AE;font-family:"Public Sans",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+  .cue b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,200,90,.7);
+    background:rgba(20,13,6,.5);color:var(--gold);font-size:18px;box-shadow:0 0 26px rgba(255,200,90,.45)}
+  .dots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .dots span{position:absolute;top:-4vh;border-radius:50%;background:rgba(255,232,174,.9);box-shadow:0 0 14px rgba(255,200,90,.8);animation:fall linear infinite}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:15px;border-radius:999px;padding:13px 28px;cursor:pointer;
+    text-decoration:none;display:inline-block;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .18s ease}
+  .btn:hover{transform:scale(1.03)}
+  .btn.gold{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:0 0 38px rgba(255,200,90,.5)}
+  .btn.gold::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+  .btn.ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  .btn.maroon{background:var(--saffron);color:#fff;border-color:var(--saffron2);box-shadow:0 0 26px rgba(230,126,34,.45)}
+  .btn.line{background:transparent;color:var(--teal);border-color:var(--teal)}
+  .gold-text{background:linear-gradient(100deg,#FFE8AE 0%,#FFC85A 28%,#E67E22 52%,#FFF2C4 76%,#FFC85A 100%);
+    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .wideimg{border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0}
+  .wideimg img{display:block;width:100%;aspect-ratio:21/7;object-fit:cover}
+  @media(prefers-reduced-motion:reduce){
+    .hero img.bg{animation:none}.reveal{opacity:1;transform:none;transition:none}
+    .btn.gold::after,.pillars span{animation:none}.dots{display:none}
+  }
+  /* ---------- sections / cards ---------- */
+  section.block{margin:40px 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(30px,4vw,42px);margin:0;font-weight:500}
+  .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);min-width:60px;border-radius:2px;box-shadow:0 0 12px rgba(255,200,90,.5)}
+  .sec-head a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2)}
+  .grid{display:grid;gap:20px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .grid.c4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+    box-shadow:0 4px 14px rgba(31,26,20,.06);display:flex;flex-direction:column;
+    transition:transform .25s ease,box-shadow .3s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 34px 70px rgba(20,13,6,.20)}
+  .card img{width:100%;height:200px;object-fit:cover;display:block;background:var(--cream2)}
+  .card .pad{padding:22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .pill{font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;background:#FFF3D9;border:1px solid #F0D9AE;
+    border-radius:999px;padding:3px 12px;display:inline-block;width:fit-content;color:#7a5a17}
+  .card h3{margin:0;font-size:24px;line-height:1.2;font-weight:500}
+  .card p{margin:0;color:#4c4234;font-size:15.5px}
+  .card .meta{font-family:"Public Sans",Arial,sans-serif;font-size:12.5px;color:var(--muted)}
+  .card a.more{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;margin-top:auto;padding-top:6px;color:var(--saffron2)}
+  .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.28);color:#FFF8EE;border-radius:30px;
+    padding:44px 34px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:0 0 70px rgba(255,200,90,.14);font-family:Fraunces,Georgia,serif}
+  .quote small{display:block;font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;margin-top:12px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px;text-align:center}
+  .stat b{font-size:34px;color:var(--saffron2);display:block;font-family:Fraunces,Georgia,serif;font-weight:600}
+  .stat span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .ashrams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .ashram{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;transition:transform .25s ease}
+  .ashram:hover{transform:translateY(-4px)}
+  .ashram h3{margin:.2em 0;font-size:21px}
+  .ashram p{font-size:14px;color:var(--muted)}
+  .page-hero{background:linear-gradient(180deg,var(--paper),var(--cream2));border:1px solid var(--line);
+    border-top:4px solid var(--gold);border-radius:24px;padding:38px 34px;margin:22px 0;box-shadow:var(--shadow)}
+  .page-hero h1{margin:0 0 6px;font-size:clamp(30px,4vw,44px);font-weight:500}
+  .page-hero p{margin:0;color:#4c4234;max-width:70ch}
+  .prose{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 30px;box-shadow:0 4px 14px rgba(31,26,20,.05)}
+  .prose p{max-width:75ch;color:#3d332a}
+  .prose h3{font-size:24px;margin:1.4em 0 .4em}
+  .two{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px}
+  .side h3{margin-top:0;font-size:21px}
+  .side ul{margin:8px 0;padding-left:20px}
+  /* embeds */
+  .embedWrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .embedBar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    padding:12px 16px;background:#F8EDDC;border-bottom:1px solid var(--line);font-family:"Public Sans",Arial,sans-serif;font-size:14px}
+  .embedBar a{font-size:14px}
+  .embedWrap iframe{width:100%;height:82vh;min-height:560px;border:0;display:block;background:#fff}
+  .loadnote{padding:40px 20px;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--muted)}
+  .spin{display:inline-block;width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--gold);
+    border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-right:10px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  /* vedic map */
+  .vedtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+  .vedtile{background:var(--card);border:1px solid var(--line);border-top:5px solid #999;border-radius:12px;
+    padding:12px 10px;cursor:pointer;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--ink);width:100%}
+  .vedtile b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.15}
+  .vedtile span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+  .vedtile .n{font-size:11px;color:#7a5a17;background:#FFF3D9;border-radius:999px;padding:1px 8px;display:inline-block;margin-top:6px}
+  .vedtile.on{outline:2px solid var(--gold);box-shadow:0 0 26px rgba(255,200,90,.5)}
+  .layers{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.3fr;gap:6px;align-items:stretch;margin:12px 0}
+  .layer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;font-family:"Public Sans",Arial,sans-serif;color:#4c4234}
+  .layer b{display:block;font-size:11.5px;letter-spacing:1.5px;color:var(--maroon);margin-bottom:3px}
+  .layer.hl{background:#fdf6e3;border-color:var(--gold2)}
+  .arr{align-self:center;color:var(--gold);font-weight:bold}
+  .upills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .upil{font-family:"Public Sans",Arial,sans-serif;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:8px 16px;cursor:pointer}
+  .upil.on{background:var(--night);color:var(--gold);border-color:var(--night);box-shadow:0 0 22px rgba(255,200,90,.4)}
+  .veddetail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:10px 0}
+  .mahav{font-family:"Public Sans",Arial,sans-serif;font-size:11.5px;font-weight:700;background:var(--night);color:var(--gold);border-radius:999px;padding:3px 12px;margin-left:8px;vertical-align:middle;letter-spacing:.06em}
+  .vedaux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .auxcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+  .auxcard h4{margin:0 0 8px;font-size:19px}
+  .auxcard li{margin:7px 0;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;list-style:none}
+  .auxcard ul{margin:0;padding:0}
+  @media(max-width:900px){
+    .vedtiles{grid-template-columns:repeat(2,1fr)}
+    .layers{grid-template-columns:1fr}
+    .arr{display:none}
+    .vedaux{grid-template-columns:1fr}
+  }
+  /* upanishad hub richness */
+  .qhead{color:#f7ead0;padding:30px 18px;text-align:center;min-height:150px;display:flex;
+    flex-direction:column;justify-content:center;gap:4px}
+  .qhead span{font-family:"Public Sans",Arial,sans-serif;font-size:11.5px;opacity:.75;letter-spacing:2px;text-transform:uppercase}
+  .qhead b{font-family:Fraunces,Georgia,serif;font-size:31px;display:block;line-height:1.1}
+  .mvgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+  .mv{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.30);color:#FFF8EE;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 0 60px rgba(255,200,90,.12)}
+  .mv b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;display:block;line-height:1.2;color:var(--gold)}
+  .mv span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;display:block;margin-top:8px}
+  .storyPt{background:#F8EDDC;border:1px solid var(--line);border-radius:10px;padding:10px 14px;
+    font-size:15px;margin:10px 0}
+  .tl{margin:6px 0;padding-left:22px;border-left:3px solid var(--gold2)}
+  .tl p{margin:0 0 14px}
+  @media(max-width:700px){.mvgrid{grid-template-columns:1fr}}
+  /* newsletter + footer */
+  .news{background:linear-gradient(135deg,#1E6B6B,#144E4E);border:1px solid rgba(255,200,90,.30);border-radius:32px;padding:36px 32px;
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;box-shadow:0 0 70px rgba(30,107,107,.35)}
+  .news h2{color:#fff}
+  .news p{color:#D7EDEB !important}
+  .news label{color:#D7EDEB !important}
+  .news input[type=email]{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;
+    font-size:16px;font-family:"Public Sans",Arial,sans-serif;background:rgba(255,255,255,.10);color:#fff}
+  .news input[type=email]::placeholder{color:#BFD9D6}
+  .news input[type=email]:focus{outline:2px solid #fff}
+  footer.site{margin-top:44px;border-top:1px solid rgba(255,200,90,.25);background:var(--night);color:#e9dcc4}
+  footer.site .fin{max-width:1180px;margin:0 auto;padding:34px 18px 10px;display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr;gap:22px}
+  footer.site h4{color:var(--gold2);font-family:"Public Sans",Arial,sans-serif;font-size:13px;letter-spacing:1.5px;
+    text-transform:uppercase;margin:0 0 10px}
+  footer.site a{color:#e9dcc4;text-decoration:none;font-size:14.5px;font-family:"Public Sans",Arial,sans-serif}
+  footer.site a:hover{text-decoration:underline}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .fbase{max-width:1180px;margin:0 auto;padding:14px 18px 26px;font-family:"Public Sans",Arial,sans-serif;font-size:13px;
+    color:#b9a888;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #3d2f21}
+  .donateBox{background:#31241a;border:1px solid #57432e;border-radius:12px;padding:14px;font-size:14px}
+  @media(max-width:960px){
+    nav.desk{display:none} #burger{display:grid;place-items:center}
+    .grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)} .ashrams{grid-template-columns:repeat(2,1fr)}
+    footer.site .fin{grid-template-columns:1fr 1fr} .news{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){ .grid.c3,.grid.c2,.grid.c4{grid-template-columns:1fr}
+    footer.site .fin{grid-template-columns:1fr} .hero{min-height:480px}
+    .hero .txt{padding:34px 22px 70px} .hero .pillars span{padding:8px 14px;font-size:12px}
+    .wideimg img{aspect-ratio:16/10} }
+</style>
+
+<div class="topstrip"><div class="in">
+  <span>🪔 Braj Gopika Seva Mission · Spread the message of Shri Krishna <i>bhakti</i> to every human being</span>
+  <span><a href="#/connect">Call: +91 8280342310</a> &nbsp;·&nbsp; <a href="#/connect">contactus@bgsm.org</a></span>
+</div></div>
+
+<header class="site">
+  <div class="navrow">
+    <a class="brand" href="#/home">
+      <img src="src/images/logo.png" alt="BGSM logo">
+      <span><b>H. H. Raseshwari Devi Ji</b><small>BRAJ GOPIKA SEVA MISSION · OFFICIAL SITE</small></span>
+    </a>
+    <nav class="desk" aria-label="Main">
+      <div><a class="nl" data-r="#/home" href="#/home">Home</a></div>
+      <div><button class="nl">About ▾</button><div class="drop">
+        <a href="#/about">About Devi Ji<span>Mentor of millions · 35+ years of preaching</span></a>
+        <a href="#/childhood">Childhood &amp; Pre-Renunciation<span>The prophecy · Bhilai · education</span></a>
+        <a href="#/preaching">Initiation &amp; Preaching<span>1989 → 150+ centres worldwide</span></a>
+        <a href="#/foundation">Founding BGSM<span>Braj Gopika Dham · Puri · Nabadwip</span></a>
+        <a href="#/empowerment">Philanthropy &amp; Empowerment<span>Seva · education · welfare</span></a>
+        <a href="#/guruji">Guruji<span>Jagadguru Shri Kripalu Ji Maharaj</span></a>
+        <a href="#/philosophy">Philosophy<span>Know more · the way out of the jungle</span></a>
+      </div></div>
+      <div><a class="nl" data-r="#/events" href="#/events">Events</a></div>
+      <div><a class="nl" data-r="#/upasana-bhawan" href="#/upasana-bhawan">Upasana Bhawan</a></div>
+      <div><button class="nl">Upanishads ▾</button><div class="drop">
+        <a href="#/upanishads">Explore the Upanishads<span>Texts · teachings · paths of wisdom</span></a>
+        <a href="#/katha-upanishad">Katha (Katho) Upanishad<span>Nachiketa &amp; Yama · verses · FAQ</span></a>
+        <a href="#/manav-deh-ka-mahatva">Manav Deh Ka Mahatva<span>Why human life is precious</span></a>
+        <a href="#/upanishads-database">Upanishads Database<span>Interactive dashboard · 13 main Upanishads</span></a>
+      </div></div>
+      <div><button class="nl">Blogs ▾</button><div class="drop">
+        <a href="#/blogs">Blogs<span>Teachings · past events · Upanishads</span></a>
+        <a href="#/blog-explorer">Blog Explorer<span>Search all 100+ articles</span></a>
+      </div></div>
+      <div><a class="nl" data-r="#/calendar" href="#/calendar">Calendar</a></div>
+      <div><a class="nl" data-r="#/satsang-sangrah" href="#/satsang-sangrah">Satsang (YT)</a></div>
+      <div><button class="nl">Library ▾</button><div class="drop">
+        <a href="#/library">Library<span>Watch · listen · read</span></a>
+        <a href="#/study-dashboard">Study Dashboard<span>“An Unfinished Pursuit” book companion</span></a>
+      </div></div>
+      <div><a class="nl" data-r="#/connect" href="#/connect">Connect</a></div>
+    </nav>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+  <div id="drawer"></div>
+</header>
+
+<div id="app"><div id="view"></div></div>
+<noscript>
+<h1>Katha Upanishad (Katho Upanishad): Story, Meaning, Verses &amp; Life Lessons — H. H. Raseshwari Devi Ji</h1>
+<p>The Katha Upanishad, often searched as Katho Upanishad, is the Krishna Yajurveda dialogue between Nachiketa and Death on what happens after death, what the Self is, the good vs the pleasant, and the chariot image. Read the full guide at #/katha-upanishad, with verses, plain-English meaning and questions & answers.</p>
+<ul><li><a href="#/katha-upanishad">Katha (Katho) Upanishad guide</a></li><li><a href="#/upanishads">Explore the Upanishads</a></li><li><a href="#/upanishads-database">Upanishads Database</a></li></ul>
+</noscript>
+
+<footer class="site">
+  <div class="fin">
+    <div>
+      <h4>H. H. Raseshwari Devi Ji</h4>
+      <ul>
+        <li><a href="#/about">About</a></li>
+        <li><a href="#/philosophy">Philosophy</a></li>
+        <li><a href="#/events">Upcoming Events</a></li>
+        <li><a href="#/blogs">Blogs</a></li>
+        <li><a href="#/upasana-bhawan">Upasana</a></li>
+        <li><a href="#/connect">Connect</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Journey</h4>
+      <ul>
+        <li><a href="#/childhood">Childhood &amp; Pre-Renunciation</a></li>
+        <li><a href="#/preaching">Initiation &amp; Preaching</a></li>
+        <li><a href="#/foundation">Founding BGSM</a></li>
+        <li><a href="#/empowerment">Philanthropy &amp; Empowerment</a></li>
+        <li><a href="#/guruji">Guruji in Braj Gopika Dham</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Study</h4>
+      <ul>
+        <li><a href="#/upanishads">Upanishads</a></li>
+        <li><a href="#/katha-upanishad">Katha (Katho) Upanishad guide</a></li>
+        <li><a href="#/manav-deh-ka-mahatva">Manav Deh Ka Mahatva</a></li>
+        <li><a href="#/upanishads-database">Upanishads Database</a></li>
+        <li><a href="#/blog-explorer">Blog Explorer</a></li>
+        <li><a href="#/calendar">Calendar · Panchang</a></li>
+        <li><a href="#/satsang-sangrah">Satsang Sangrah (YT)</a></li>
+        <li><a href="#/library">Library</a></li>
+        <li><a href="#/study-dashboard">Study Dashboard</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <div class="donateBox">“It is not how much we give, but how much love we put into giving.”<br><br>
+        <a class="btn gold" style="font-size:14px;padding:9px 18px" href="#/connect">DONATE</a></div>
+      <ul style="margin-top:12px">
+        <li><a href="tel:+918280342310">Call Now: +91 8280342310</a></li>
+        <li><a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a></li>
+        <li><a href="https://www.youtube.com/@RaseshwariDeviJi" target="_blank" rel="noopener">YouTube: @RaseshwariDeviJi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbase">
+    <span>Copyright 2026 © Raseshwari Devi Ji · Braj Gopika Seva Mission</span>
+    <span><a href="#/terms-conditions">Terms &amp; Conditions</a> · <a href="#/privacy-policy">Privacy Policy</a> · <a href="#/cookie-policy">Cookie Policy</a> · <a href="#/careers">Careers</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var EMB = {};
+  try { EMB = (root && root.embeds) || {}; } catch(e) {}
+  var E = {
+    blogExplorer: (EMB && EMB.blogExplorer && EMB.blogExplorer.evaluateItem) || "https://null.perchance.org/deviji-blogposts",
+    satsang: (EMB && EMB.satsang && EMB.satsang.evaluateItem) || "https://null.perchance.org/deviji-yt-dashboard",
+    upanishadsDb: (EMB && EMB.upanishadsDb && EMB.upanishadsDb.evaluateItem) || "https://null.perchance.org/upanishads-database",
+    calendar: (EMB && EMB.calendar && EMB.calendar.evaluateItem) || "https://null.perchance.org/calender-deviji-final",
+    study: (EMB && EMB.study && EMB.study.evaluateItem) || "https://null.perchance.org/study-dashboard",
+    upasanaHall: (EMB && EMB.upasanaHall && EMB.upasanaHall.evaluateItem) || "https://jyotirajborah1108-max.github.io/upasana-sadhana-hall-bhawan/"
+  };
+  var ORIG = "https://www.raseshwarideviji.org";
+  var YT = "https://www.youtube.com/@RaseshwariDeviJi";
+
+  var POSTS = [
+    {t:"Pujaniya Raseshwari Devi Ji's UK Visit: Devotion, Wisdom & Togetherness",c:"Past Events",d:"Nov 25, 2026",img:"src/images/uk.jpg",u:"pujaniya-raseshwari-devi-ji-s-uk-visit-a-journey-of-devotion-wisdom-and-divine-togetherness",x:"Devotional highlights, satsang and Sanatan celebrations from the UK yatra."},
+    {t:"Upanishad Gyanamrit, Janjgir (Chhattisgarh) 2026",c:"Past Events",d:"Nov 2026",img:"src/images/janjgir.jpg",u:"upanishad-gyanamrit-janjgir-chhattisgarh-2026",x:"Sep 25 – Oct 11, 2026: a profound philosophical discourse series concludes with reflection and renewal."},
+    {t:"Isha Upanishad Explained: Meaning, Verses & Key Teachings",c:"The Upanishads",d:"Apr 2026",img:"src/images/isha.jpg",u:"isha-upanishad-explained-meaning-verses-teachings-1",x:"Master the 18 verses — non-duality, renunciation-in-action and inner peace."},
+    {t:"Janmashtami Mahotsav 2026 in Udaipur",c:"Past Events",d:"Sep 2026",img:"src/images/janmashtami.jpg",u:"janmashtami-mahotsav-2026-in-udaipur-with-pujaniya-raseshwari-devi",x:"Celebrating the divine appearance of Shri Krishna under Devi Ji's grace."},
+    {t:"Rath Yatra Shivir 2026 — Four Days of Devotion at Puri",c:"Past Events",d:"Jul 2026",img:"src/images/rath.jpg",u:"rath-yatra-shivir-2026-four-days-of-devotion-at-puri",x:"Jagannath Ji's car festival as sadhana: darshan, kirtan and seva."},
+    {t:"Devi Ji Reviews Progress of Upasana Bhawan Construction",c:"Past Events",d:"Aug 2026",img:"src/images/upasana.jpg",u:"devi-ji-reviews-progress-of-upasana-bhawan-construction",x:"A visit to the upcoming sadhana hall site — seva in brick and mortar."},
+    {t:"Katha Upanishad — Story, Translation & Life Lessons",c:"The Upanishads",d:"Apr 2026",img:"src/images/katha.jpg",u:"katha-upanishad-story-translation-life-lessons",x:"Nachiketa before Yama: the Atman, the path of yoga, lessons for living."},
+    {t:"Mandukya Upanishad Explained — AUM, Turiya & Meditation",c:"The Upanishads",d:"Apr 2026",img:"src/images/mandukya.jpg",u:"mandukya-upanishad-explained-aum-turiya-practical-meditation",x:"Four states of consciousness and the path to Turiya, simply explained."},
+    {t:"Brihadaranyaka Upanishad: The Great Forest Treatise",c:"The Upanishads",d:"Apr 2026",img:"src/images/brihad.jpg",u:"brihadaranyaka-upanishad-summary-key-verses-modern-meaning",x:"Atman, Brahman and liberation — from the oldest and largest Upanishad."},
+    {t:"Ram: A Timeless Ideal of Commitment and Character",c:"Blogposts",d:"Apr 2025",img:"src/images/ram.jpg",u:"ram-a-timeless-ideal-of-commitment-and-character",x:"Lord Ram's unwavering loyalty — an ideal for our own lives today."},
+    {t:"Taittiriya & Aitareya Upanishads — Structure & Summary",c:"The Upanishads",d:"Apr 2026",img:"src/images/taittiriya.jpg",u:"taittiriya-aitareya-upanishads-structure-key-teachings-simple-summary",x:"The five sheaths of existence, consciousness and liberation."},
+    {t:"Upanishadic Gyanamrit concludes with reflection & renewal",c:"Past Events",d:"Feb 2026",img:"src/images/gyanamrit.jpg",u:"upanishadic-gyanamrit-a-meaningful-spiritual-journey-concludes-with-reflection-and-renewal",x:"A meaningful spiritual journey ends; the sadhana continues."}
+  ];
+
+  function postCard(p){
+    return '<article class="card"><img src="'+p.img+'" alt="">'+
+      '<div class="pad"><span class="pill">'+p.c+'</span><h3>'+p.t+'</h3>'+
+      '<div class="meta">H. H. Raseshwari Devi Ji · '+p.d+'</div><p>'+p.x+'</p>'+
+      '<a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/'+p.u+'">Read on original site ↗</a></div></article>';
+  }
+
+  function embedPage(title, sub, url, extra){
+    return '<div class="page-hero"><h1>'+title+'</h1><p>'+sub+'</p></div>'+
+      (extra||"")+
+      '<div class="embedWrap"><div class="embedBar"><span>⏳ Loading the interactive dashboard…</span>'+
+      '<a target="_blank" rel="noopener" href="'+url+'">Open standalone ↗</a></div>'+
+      '<div class="loadnote" data-embed="'+url+'"><span class="spin"></span>Loading… if this stays blank, your network or an ad-blocker may be blocking embedded pages — use “Open standalone”.</div></div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Embedded from our companion dashboard. If you see “refused to connect”, open the standalone link above.</p>';
+  }
+
+  function newsBox(){
+    return '<section class="block"><div class="news"><div><h2 style="margin:0 0 6px">Subscribe to our newsletter</h2>'+
+      '<p style="margin:0;color:var(--muted)">Satsang dates, new discourses, Upanishad releases — once in a while, no spam.</p></div>'+
+      '<form id="newsForm"><input id="newsEmail" type="email" required placeholder="Email *"><label style="font-family:"Public Sans",Arial,sans-serif;font-size:13px;display:block;margin:8px 0"><input type="checkbox" id="newsYes" checked> Yes, subscribe me to the newsletter.</label>'+
+      '<button class="btn maroon" type="submit">Submit</button> <span id="newsMsg" style="font-family:"Public Sans",Arial,sans-serif;font-size:14px"></span></form></div></section>';
+  }
+
+  /* ---------- Vedic map: Vedas, layers, Upanishads, Upavedas, Vedangas ---------- */
+  var VEDAS = {
+    rig: {name:"Rigveda", epi:"hymns of praise · oldest", accent:"#b8860b",
+      sam:"Hymn collection · 10 books, 1,028 hymns", bra:"Ritual manuals of the Aitareya and Kaushitaki branches",
+      ara:"Forest teachings of the same branches", ups:["aitareya","kaushitaki"]},
+    sama: {name:"Samaveda", epi:"melodies · chanted", accent:"#6b8571",
+      sam:"Melody collection · verses set to music", bra:"Ritual manuals of the Tandya and Jaiminiya branches",
+      ara:"Forest teachings of the Talavakara and Jaiminiya branches", ups:["chandogya","kena"]},
+    shukla: {name:"Yajurveda (Shukla)", epi:"clear verses · rituals", accent:"#1a365d",
+      sam:"Ritual verse collection · 40 chapters", bra:"The Shatapatha — the great ritual manual",
+      ara:"The great forest book", ups:["isha","brihad"]},
+    krishna: {name:"Yajurveda (Krishna)", epi:"prose and verse mixed · rituals", accent:"#7a1f1f",
+      sam:"Ritual collection in prose and verse · 7 books", bra:"Ritual manual of the Taittiriya branch",
+      ara:"Forest book of the Taittiriya branch (the Katha branch's own books are lost — only its Upanishad survives)", ups:["katha","taittiriya","shvetashvatara","maitri"]},
+    atharva: {name:"Atharvaveda", epi:"daily life · healing + wonder", accent:"#5c4a7a",
+      sam:"Hymn collection for daily life · 20 books", bra:"The Gopatha ritual manual",
+      ara:"No forest book survives — its Upanishads come down to us directly", ups:["prashna","mundaka","mandukya"]}
+  };
+  var UPAN = {
+    aitareya: {n:"Aitareya Upanishad", v:"Rigveda", st:"3 chapters · holds the great saying “Consciousness is Brahman”", mv:true, blog:"taittiriya-aitareya-upanishads-structure-key-teachings-simple-summary",
+      es:"How creation unfolds from the Self: the Self projects the worlds and enters the human being. It closes with the great saying — awareness itself is the ground of everything.",
+      key:"prajnanam brahma — Consciousness is Brahman (3.3)"},
+    kaushitaki: {n:"Kaushitaki Upanishad", v:"Rigveda", st:"4 chapters",
+      es:"Two dialogues — a king questions a sage, and the god Indra teaches a seeker — showing that the breathing Self, the aware life within, is Brahman. It ends with the shining path taken by the knower after death.",
+      key:"“I am breath, the Self of awareness” — Indra to Pratardana (3.2)"},
+    chandogya: {n:"Chandogya Upanishad", v:"Samaveda", st:"8 chapters · holds the great saying “Thou art That”", mv:true,
+      es:"A father teaches his son: Being itself is the single source of all, shown through everyday things like clay and gold. Nine times he repeats “Thou art That” — you and Brahman are one. It also teaches meditation on the sacred syllable Om.",
+      key:"tat tvam asi — Thou art That (6.8–6.16)"},
+    kena: {n:"Kena Upanishad", v:"Samaveda", st:"4 parts",
+      es:"It asks: by whose will does the mind think? A story shows even the gods of the senses failing before this question — then the goddess Uma reveals that Brahman is the witness no sense can grasp.",
+      key:"“What speech cannot speak, but what speaks through speech — know that alone as Brahman” (1.4)"},
+    isha: {n:"Isha Upanishad", v:"Yajurveda (Shukla branch)", st:"18 verses", blog:"isha-upanishad-explained-meaning-verses-teachings-1",
+      es:"Eighteen verses that hold the whole teaching together: God dwells in all things, so give up greed, enjoy what is given, and act without clinging to results. It closes with a prayer to Fire and the Sun.",
+      key:"isavasyam idam sarvam — All this is the dwelling of the Lord (v.1)"},
+    brihad: {n:"Brihadaranyaka Upanishad", v:"Yajurveda (Shukla branch)", st:"6 chapters · the longest Upanishad", mv:true, blog:"brihadaranyaka-upanishad-summary-key-verses-modern-meaning",
+      es:"The sage Yajnavalkya teaches his wife Maitreyi that all love is really love of the Self. It declares “I am Brahman” and opens with the famous prayer “Lead me from darkness to light.”",
+      key:"aham brahmasmi — I am Brahman (1.4.10)"},
+    katha: {n:"Katha Upanishad", v:"Yajurveda (Krishna branch)", st:"Katha branch · 2 books · 6 sections · 119 verses", guide:true, blog:"katha-upanishad-story-translation-life-lessons",
+      es:"A boy, Nachiketa, spends three nights in the house of Death and wins three wishes — the last being: what happens after death? From this come the good vs the pleasant, the Self that is never born and never dies, the chariot image, and the call “Arise, awake.”",
+      key:"na jayate mriyate va — never born, never dies (1.2.18)"},
+    taittiriya: {n:"Taittiriya Upanishad", v:"Yajurveda (Krishna branch)", st:"3 sections", blog:"taittiriya-aitareya-upanishads-structure-key-teachings-simple-summary",
+      es:"Three lessons: correct chanting and right conduct; the five layers covering the Self — body, breath, mind, understanding, bliss; and a son discovering, step by step, that bliss is Brahman.",
+      key:"“Brahman is Truth, Knowledge, Infinity” (2.1)"},
+    shvetashvatara: {n:"Shvetashvatara Upanishad", v:"Yajurveda (Krishna branch)", st:"6 chapters · 113 verses",
+      es:"Brings devotion and yoga together: one personal God behind all faces — “knowing Him alone, we cross beyond death.”",
+      key:"“Knowing Him alone, one crosses beyond death” (3.8)"},
+    maitri: {n:"Maitri Upanishad", v:"Yajurveda (Krishna branch)", st:"Maitrayani branch · 7 lessons",
+      es:"A king gives up his throne and asks a sage for freedom: the body is a foul cart, but the mind alone binds us or frees us. It teaches breath control and meditation.",
+      key:"“The mind alone causes bondage and freedom” (6.34)"},
+    prashna: {n:"Prashna Upanishad", v:"Atharvaveda", st:"6 questions and answers",
+      es:"Six seekers ask the sage Pippalada: where are beings born from? What is the life-breath? What happens in sleep? — answered step by step, up to meditation on Om.",
+      key:"“From the Self is born the life-breath” (3.3)"},
+    mundaka: {n:"Mundaka Upanishad", v:"Atharvaveda", st:"3 parts · 64 verses",
+      es:"Two kinds of knowledge: the lower (rituals, sciences) and the higher, by which the Imperishable is known. It gives the image of two birds on one tree — and the line “Truth alone triumphs,” India’s national motto.",
+      key:"satyameva jayate — Truth alone triumphs (3.1.6)"},
+    mandukya: {n:"Mandukya Upanishad", v:"Atharvaveda", st:"12 verses · the shortest", mv:true, blog:"mandukya-upanishad-explained-aum-turiya-practical-meditation",
+      es:"Twelve verses on the whole science of consciousness: the sounds of Om map waking, dream and deep sleep — and the silent fourth, Turiya, is the Self.",
+      key:"ayam atma brahma — this Self is Brahman (v.2)"}
+  };
+  var vedSel = {veda:"krishna", up:"katha"};
+  function paintVedMap(){
+    var box = document.getElementById("vedMapBox");
+    if (!box) return;
+    var V = VEDAS[vedSel.veda];
+    var tiles = Object.keys(VEDAS).map(function(k){
+      var t = VEDAS[k];
+      return '<button class="vedtile'+(k===vedSel.veda?' on':'')+'" style="border-top-color:'+t.accent+'" onclick="vedPickVeda(\''+k+'\')"><b>'+t.name+'</b><span>'+t.epi+'</span><span class="n">'+t.ups.length+' Upanishad'+(t.ups.length>1?'s':'')+'</span></button>';
+    }).join("");
+    var layers = '<div class="layers"><div class="layer"><b>SAMHITA · hymns</b>'+V.sam+'</div><div class="arr">→</div>'+
+      '<div class="layer"><b>BRAHMANA · rituals</b>'+V.bra+'</div><div class="arr">→</div>'+
+      '<div class="layer"><b>ARANYAKA · forest teachings</b>'+V.ara+'</div><div class="arr">→</div>'+
+      '<div class="layer hl"><b>UPANISHAD · philosophy</b>'+V.ups.length+' main Upanishads</div></div>';
+    var pills = V.ups.map(function(k){
+      var p = UPAN[k];
+      return '<button class="upil'+(k===vedSel.up?' on':'')+'" onclick="vedPickUp(\''+k+'\')">'+p.n.replace(" Upanishad","")+(p.mv?' ✦':'')+'</button>';
+    }).join("");
+    var u = UPAN[vedSel.up];
+    var btns = '<a class="btn maroon" style="font-size:14px;padding:9px 18px" href="#/upanishads-database">Study in Database</a>';
+    if (u.guide) btns += ' <a class="btn gold" style="font-size:14px;padding:9px 18px" href="#/katha-upanishad">Full Katha guide</a>';
+    if (u.blog) btns += ' <a class="btn line" style="font-size:14px;padding:9px 18px" target="_blank" rel="noopener" href="'+ORIG+'/post/'+u.blog+'">Article ↗</a>';
+    else btns += ' <a class="btn line" style="font-size:14px;padding:9px 18px" href="#/blog-explorer">Search teachings</a>';
+    var detail = '<div class="veddetail"><span class="pill">'+u.v+'</span>'+(u.mv?'<span class="mahav">✦ GREAT SAYING</span>':'')+
+      '<h3 style="margin:.3em 0;font-size:26px">'+u.n+'</h3>'+
+      '<div style="font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)">'+u.st+'</div><p>'+u.es+'</p>'+
+      '<p style="background:#F8EDDC;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15.5px"><b>Key verse:</b> '+u.key+'</p><p>'+btns+'</p></div>';
+    var aux = '<div class="vedaux"><div class="auxcard"><h4>Upavedas <span style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">sciences that grew from the Vedas</span></h4><ul>'+
+      [["Ayurveda","Rigveda","life & healing — Charaka, Sushruta"],["Dhanurveda","Yajurveda","archery, warfare & statecraft"],["Gandharvaveda","Samaveda","music, dance & arts"],["Shilpaveda","Atharvaveda","architecture, crafts & design"]].map(function(x){return '<li><span style="color:var(--gold)">◆</span> <b>'+x[0]+'</b> <span style="color:var(--muted)">← '+x[1]+'</span><br><span style="color:#4c4234">'+x[2]+'</span></li>'}).join("")+
+      '</ul><p style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">These pairings are traditional.</p></div>'+
+      '<div class="auxcard"><h4>Vedangas <span style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">six helper subjects</span></h4><ul>'+
+      [["Shiksha","correct pronunciation"],["Kalpa","ritual procedure & sutras"],["Vyakarana","grammar — Panini"],["Nirukta","word-meaning — Yaska"],["Chandas","poetic metre — Pingala"],["Jyotisha","astronomy & calendar"]].map(function(x){return '<li><span style="color:var(--sage)">▸</span> <b>'+x[0]+'</b> <span style="color:#4c4234">— '+x[1]+'</span></li>'}).join("")+'</ul></div></div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">The same truths retold as stories in the <b>Ramayana</b>, <b>Mahabharata</b> and <b>Puranas</b> — that retelling is where <a href="#/blogs">Devi Ji’s discourses</a> meet you. ✦ = one of the four great sayings.</p>';
+    box.innerHTML = '<div class="vedtiles">'+tiles+'</div>'+layers+'<div class="upills">'+pills+'</div>'+detail+aux;
+  }
+  window.vedPickVeda = function(k){ if(!VEDAS[k]) return; vedSel.veda=k; vedSel.up=VEDAS[k].ups[0]; paintVedMap(); };
+  window.vedPickUp = function(k){ if(!UPAN[k]) return; vedSel.up=k; paintVedMap(); };
+  window.vedGo = function(id){ var el = document.getElementById(id); if (el) el.scrollIntoView({block:"start"}); };
+  var UIMGS = {isha:"src/images/isha.jpg", katha:"src/images/katha.jpg", mandukya:"src/images/mandukya.jpg", brihad:"src/images/brihad.jpg", taittiriya:"src/images/taittiriya.jpg"};
+  var VCOL = {rig:"#b8860b", sama:"#6b8571", shukla:"#1a365d", krishna:"#7a1f1f", atharva:"#5c4a7a"};
+  var U2V = {aitareya:"rig",kaushitaki:"rig",chandogya:"sama",kena:"sama",isha:"shukla",brihad:"shukla",katha:"krishna",taittiriya:"krishna",shvetashvatara:"krishna",maitri:"krishna",prashna:"atharva",mundaka:"atharva",mandukya:"atharva"};
+  function upanCard(k){
+    var u = UPAN[k]; var col = VCOL[U2V[k]] || "#b8860b";
+    var top = UIMGS[k]
+      ? '<img src="'+UIMGS[k]+'" alt="'+u.n+'">'
+      : '<div class="qhead" style="background:linear-gradient(160deg,'+col+',#140D06)"><span>'+u.v+'</span><b>'+u.n.replace(" Upanishad","")+'</b></div>';
+    var links = '<a class="more" href="#/upanishads-database">Study in the Database →</a>';
+    if (u.guide) links += '<br><a class="more" href="#/katha-upanishad">Full Katha guide →</a>';
+    else if (u.blog) links += '<br><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/'+u.blog+'">Read the article ↗</a>';
+    return '<article class="card">'+top+'<div class="pad"><span class="pill">'+u.v+' · '+u.st.split(" · ")[0]+'</span><h3>'+u.n+'</h3><p>'+u.es+'</p><p class="meta">Key: '+u.key+'</p>'+links+'</div></article>';
+  }
+  var ROUTES = {
+    "/home": function(){ return ''+
+      '<div class="hero"><img class="bg" src="src/images/re-hero.webp" alt="Golden temple in clouds with a giant peacock feather">'+
+      '<div class="veil"></div><div class="dots" data-dots="18"></div><div class="txt"><div class="kicker">H. H. Raseshwari Devi Ji · Official Site</div>'+
+      '<h1>Spread the message of Shri Krishna <span class="gold-text">bhakti</span> to every human being</h1>'+
+      '<div class="goldrule"></div>'+
+      '<p>Authentic Upanishadic wisdom, satsang and sadhana — following the Sanatan Vedic principles given by Jagadguru Shri Kripalu Ji Maharaj.</p>'+
+      '<div class="btnrow"><a class="btn gold" href="#/events">Upcoming Events</a><a class="btn ghost" href="#/philosophy">Know More · Philosophy</a><a class="btn ghost" href="#/upanishads">Explore Upanishads</a></div>'+
+      '<div class="pillars"><span>Bhakti</span><span>Vedanta</span><span>Seva</span></div></div>'+
+      '<button class="cue" onclick="window.scrollTo({top:window.innerHeight,behavior:\'smooth\'})" aria-label="Scroll to explore"><b>﹀</b>Scroll to enter</button></div>'+
+      '<section class="block"><div class="sec-head"><h2>Events</h2><div class="rule"></div><a href="#/events">Event schedule →</a></div>'+
+      '<div class="grid c3">'+
+      '<article class="card"><div class="pad"><span class="pill">Upcoming</span><h3>Annual Sadhana Shivir 2025 · Ujjain</h3><div class="meta">19–25 May 2025 · Ujjain, Madhya Pradesh</div><p>Divine satsangs &amp; pravachans, naam sankirtan, personal guidance, maha-arati, abhishek and rare darshan moments at the sacred city of Ujjain.</p><a class="more" href="#/events">Explore and register →</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit</span><h3>Janjgir, Chhattisgarh 2026</h3><div class="meta">Sep 25 – Oct 11, 2026</div><p>A unique philosophical discourse series on the Upanishads — reflection, renewal and inner awakening.</p><a class="more" href="#/events">Details →</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit</span><h3>Rohtak 2026</h3><div class="meta">2026 · Haryana</div><p>The Gyanamrit yatra continues — discourses, meditation and satsang for seekers of all ages.</p><a class="more" href="#/events">Details →</a></div></article>'+
+      '</div></section>'+
+      '<section class="block"><div class="quote">“Asato mā sad gamaya · tamaso mā jyotir gamaya · mṛtyor mā amṛtaṁ gamaya.”<small>Lead me from the unreal to the real, from darkness to light, from death to immortality — Bṛhadāraṇyaka Upanishad</small></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Blogs</h2><div class="rule"></div><a href="#/blogs">Read all blogs →</a></div>'+
+      '<div class="grid c3">'+POSTS.slice(0,6).map(postCard).join("")+'</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Philosophy</h2><div class="rule"></div><a href="#/philosophy">Know more →</a></div>'+
+      '<div class="two"><div class="prose"><p>Life can seem like an impenetrable jungle, with danger lurking at every bend. The answers can only be found in the revealed scriptures of Sanatan Dharma — but the scriptures are vast, and sometimes seem to contradict one another.</p>'+
+      '<p>From time to time, the merciful God descends or sends His saints to clarify the scriptures. The brightest luminary of this age is <b>Jagadguru Swami Shri Kripalu Ji Maharaj</b>, whose systematic presentation of deep spiritual knowledge in the language of the common person is unique. <b>Pujya Raseshwari Devi Ji</b>, one of His senior-most preachers, has carried that message across India and abroad for over three decades.</p>'+
+      '<p><a class="btn line" href="#/philosophy">Read the philosophy</a></p></div>'+
+      '<aside class="side"><h3>At a glance</h3><ul><li>500+ discourses delivered</li><li>150+ centres across 130 cities</li><li>137 nodal centres · 4 ashrams</li><li>2K+ exclusive members</li><li>10M+ lives impacted</li></ul></aside></div></section>'+
+      '<div class="stats"><div class="stat"><b>137</b><span>nodal centres</span></div><div class="stat"><b>04</b><span>ashrams</span></div><div class="stat"><b>2K+</b><span>exclusive members</span></div><div class="stat"><b>10M+</b><span>lives impacted</span></div></div>'+
+      newsBox();
+    },
+    "/about": function(){ return ''+
+      '<div class="page-hero"><h1>About Raseshwari Devi Ji</h1><p>Famous spiritual mentor of India · 35+ years on the path of Shri Krishna Bhakti · 500+ discourses after receiving the holy robes of a preacher.</p></div>'+
+      '<div class="two"><div class="prose"><h3>Unflinching faith towards Her Gurudev</h3>'+
+      '<p>Devi Ji was born to serve her Guru in every sense of the word. Her initiation into the divine world began when she was only <b>21 days old</b> — and since then she has mentored millions of individuals and families in India and overseas on the path of Shri Krishna Bhakti.</p>'+
+      '<p>Her Guru, <b>Jagadguru Swami Shri Kripalu Ji Maharaj</b>, is the sole fifth Jagadguru of this age — crowned <i>Jagadguruttam</i> on 14 January 1957 by the Kashi Vidvat Parishad after nine days of scriptural exposition, standing in the line of Adi Shankaracharya, Nimbarkacharya, Ramanujacharya and Madhvacharya.</p>'+
+      '<p>Raised by devoted parents wholly surrendered to Shri Maharaj Ji, she knew no world apart from Guru and service. Even as a small child she displayed sterling qualities of head and heart, completed her formal education meritoriously, and remained naturally inclined to spirituality — indifferent to material obsessions.</p>'+
+      '<h3>The journey</h3><p><a href="#/childhood">Childhood &amp; Pre-Renunciation →</a> · <a href="#/preaching">Initiation &amp; Preaching →</a> · <a href="#/foundation">Founding BGSM →</a> · <a href="#/empowerment">Philanthropy &amp; Empowerment →</a></p></div>'+
+      '<aside class="side"><h3>Quick facts</h3><ul><li>First public discourse: 1989, Durg (age 21)</li><li>BGSM founded 1998 · Braj Gopika Dham inaugurated 2002</li><li>Overseas: UK, Thailand, Mauritius, Florence &amp; more</li><li>Lineage: Shri Kripalu Ji Maharaj</li></ul><p><a class="btn maroon" href="#/connect">Connect →</a></p></aside></div>';
+    },
+    "/childhood": function(){ return ''+
+      '<div class="page-hero"><h1>Childhood &amp; Pre-Renunciation</h1><p>“She will go on to preach Sri Krishna Bhakti all over the world.”</p></div>'+
+      '<div class="prose"><p>Devi Ji\'s initiation into a sacred Guru–shishya parampara began at birth. With her parents firmly devoted to <b>Shri Kripalu Ji Maharaj</b>, she knew no world apart from Guru and His service — her childhood and education revolved entirely around her spiritual master, with her parents as role models and exemplars.</p>'+
+      '<p>She was barely <b>21 days old</b> when Shri Maharaj Ji met her during a discourse at her hometown in Bhilai — and He prophesied: <i>“She will go on to preach Sri Krishna Bhakti all over the world.”</i> Those divine words became the very basis of her upbringing.</p>'+
+      '<p>By genuine conduct and steadfast care, her parents gave her an unflinching foundation of faith. Even as a small child she displayed sterling qualities of head and heart, grew up to complete her formal education meritoriously in 1988, and — unlike other children — stayed naturally inclined towards spirituality, indifferent to material obsessions.</p></div>';
+    },
+    "/preaching": function(){ return ''+
+      '<div class="page-hero"><h1>Initiation &amp; Preaching</h1><p>Blessed to grow under the benign eyes of Shri Maharaj Ji — scriptural studies completed in a surprisingly short time under His tutelage.</p></div>'+
+      '<div class="prose"><h3>Spreading the philosophy of divine love</h3>'+
+      '<p>Her first public discourse was in <b>1989 in the fort temple of Durg (Chhattisgarh)</b>. She was just 21. The audience was awestruck — the most complex Sanatan Vedic philosophy, spoken effortlessly, with lucid Vedic recitations and simple, profound answers to seekers\' questions.</p>'+
+      '<p>Programmes that followed swelled everywhere she went. On Shri Maharaj Ji\'s advice she carried her discourses across Odisha, then — from 1989 to 1999 — travelled relentlessly from place to place, living the life of an ascetic, guiding every distressed soul towards Bliss in discourses of up to 21 days.</p>'+
+      '<p>As followers grew, local centres were formed so seekers could stay in her association and serve their localities. It became a movement: from Odisha to <b>130 cities</b> across West Bengal, Chhattisgarh, MP, Bihar, Jharkhand, Rajasthan, Punjab, Gujarat and Maharashtra — <b>150+ centres</b> run today under her leadership.</p>'+
+      '<p>In 2001 she travelled to Florence for her first overseas programme, followed by Thailand, Mauritius, the UK and more; during Covid-19, online satsangs kept far-flung families connected. People find in her a mother, a friend, a teacher and a guide — and feel easy, protected and tranquil in her affable guidance.</p></div>';
+    },
+    "/foundation": function(){ return ''+
+      '<div class="page-hero"><h1>Founding BGSM</h1><p>Braj Gopika Seva Mission — a non-profit charitable society founded 1998, inaugurated 2002 by Shri Kripalu Ji Maharaj Himself.</p></div>'+
+      '<div class="wideimg"><img src="src/images/re-courtyard.webp" alt="White shrine with a lotus pond at dawn"></div>'+
+      '<div class="prose"><p>Situated ~65 km from Bhubaneswar and 30 km from Chilika Lake, the <b>Braj Gopika Dham</b> campus spreads over 40 acres. Amidst the cradle of nature it symbolises exclusive service to Gurudev — locals hold that great practitioners once meditated on this very land.</p>'+
+      '<p><b>2004:</b> foundation of <b>Jagadguru Kripalu Dham, Puri</b> — to propagate <i>Vasudhaiva Kutumbakam</i> (the whole world is one family) and gather all spiritual currents into one harmonious stream of divine love.</p>'+
+      '<p><b>2009:</b> foundation of <b>Bhakti Dham, Nabadwip</b> on the holy Ganges — sustaining the flow of bhakti propagated by Shri Chaitanya Mahaprabhu 500 years ago and by Shri Kripalu Ji Maharaj today.</p>'+
+      '<p><b>Kripalu Kunj, Darjeeling</b> (800 m above sea level) — a sadhana centre with a rare, sacred view of Kanchenjunga. All four centres are flag-bearers of the syncretic principle under H. H. Raseshwari Devi Ji — her pledge to take her Master\'s mission to every doorstep.</p></div>';
+    },
+    "/empowerment": function(){ return ''+
+      '<div class="page-hero"><h1>Philanthropy &amp; Empowerment</h1><p>Seva as sadhana — education, health, youth and women\'s upliftment through BGSM\'s centres.</p></div>'+
+      '<div class="prose"><p>Every BGSM centre doubles as a focal point for humanitarian service: Bal Sanskar Shivirs for children, Yuva Utthan Shivirs for youth, Sadhana Shivirs for seekers, free discourses open to all ages, and support for surrounding localities in health and education.</p>'+
+      '<p>Programmes include devotion-centred learning (bhajan, scripture, values), meditation and kirtan for mental well-being, environmental care (tree plantation, sacred ecology), and seva kitchens during large gatherings. The mission\'s pledge: the comprehensive welfare of seekers — body, mind and soul — under the shelter of an authentic Guru.</p>'+
+      '<p><a class="btn maroon" href="#/connect">Support / volunteer →</a></p></div>';
+    },
+    "/guruji": function(){ return ''+
+      '<div class="page-hero"><h1>Guruji\'s Presence in Braj Gopika Dham</h1><p>Shri Maharaj Ji graced Braj Gopika Dham, Tangi with His divine presence in April 2002: “This is a befitting place for SADHANA.”</p></div>'+
+      '<div class="prose"><p>Raseshwari Devi Ji\'s dedication to her Guru is an exemplary ideal of <i>Guruseva</i> in our time. Shri Maharaj Ji blessed the land with repeated visits every year that followed — seekers received the rare opportunity of doing sadhana under His direct guidance.</p>'+
+      '<p>Through the selfless cooperation of devotees dedicating body, mind and wealth — inspired by Devi Ji — Shri Maharaj Ji completed divine monuments including <b>Bhakti Mandir</b> and <b>Bhakti Bhawan</b> (Mangarh) and <b>Prem Mandir</b> (Vrindavan), a unique symbol of supreme love.</p>'+
+      '<p>Her life substantiates to the world that serving the Guru with body, mind and wealth is the ultimate goal of life — and that the welfare of seekers is possible only in the refuge of an authentic Guru, following His teachings.</p></div>';
+    },
+    "/philosophy": function(){ return ''+
+      '<div class="page-hero"><h1>Devi Ji\'s Philosophy</h1><p>Know more — the authentic manual for this most sophisticated of all forms of life: human life, lived with a smile.</p></div>'+
+      '<div class="prose"><p>Life can seem like an impenetrable jungle. The answers lie in the revealed scriptures of Sanatan Dharma — yet the scriptures are voluminous, in a difficult language, and sometimes seem to contradict one another. How can a common person find the authentic manual for living?</p>'+
+      '<p>It is impossible for mere mortals to decode them alone. So the merciful God descends, or sends His saints, to simplify the message. The brightest luminary of this age is <b>Jagadguru Swami Shri Kripalu Ji Maharaj</b>: systematic, profound, and in the language of the average person.</p>'+
+      '<p>Poojya Raseshwari Devi Ji — one of His senior-most preachers — has carried that message across India and abroad since her ordination: discourses, meditative practices, naam-sankirtan and personal guidance. Testimonials of transformed lives indicate what the scriptures promise — sincere questions, answered; sincere sadhana, rewarded.</p>'+
+      '<p>Start here: <a href="#/blogs">teachings in the blogs →</a> · <a href="#/upanishads">the Upanishads, simply →</a> · <a href="#/satsang-sangrah">listen to a satsang →</a></p></div>';
+    },
+    "/events": function(){ return ''+
+      '<div class="page-hero"><h1>Events · Event Schedule</h1><p>Shivirs, yatras, discourses and celebrations — open for all age groups. Prior registration is mandatory for residential shivirs.</p></div>'+
+      '<section class="block"><div class="sec-head"><h2>Upcoming &amp; recent</h2><div class="rule"></div></div><div class="grid c2">'+
+      '<article class="card"><div class="pad"><span class="pill">Annual Sadhana Shivir 2025 · Ujjain</span><h3>19–25 May 2025 · Ujjain, MP</h3><p>🌺 Radhe Radhe 🌺 — divine satsangs &amp; pravachans, naam sankirtan, personal guidance, maha-arati, abhishek, yatra &amp; seva opportunities, rare darshan. “Sadhana hi jeevan hai. Bhakti hi param lakshya hai.” Contact: +91 8280342310 · contactus@bgsm.org</p><a class="more" href="#/connect">Register via Connect →</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit · Janjgir 2026</span><h3>Sep 25 – Oct 11, 2026 · Chhattisgarh</h3><p>A unique philosophical discourse series by Pujaniya Devi Ji — the profound wisdom of the Upanishads for modern seekers, with three special sessions Oct 9–11.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/upanishad-gyanamrit-janjgir-chhattisgarh-2026">Report ↗</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit · Rohtak 2026</span><h3>2026 · Haryana</h3><p>The Gyanamrit yatra continues in the north — discourses, meditation and satsang.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/rohtak-upanishad-gyanamrit-2026">Details ↗</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Rath Yatra Shivir · Puri 2026</span><h3>Four days of devotion at Puri</h3><p>Jagannath Ji\'s car festival as sadhana — darshan, kirtan, seva in the holy dham.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/rath-yatra-shivir-2026-four-days-of-devotion-at-puri">Report ↗</a></div></article></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Past celebrations</h2><div class="rule"></div><a href="#/blogs">all past-event blogs →</a></div><div class="grid c3">'+POSTS.filter(function(p){return p.c==="Past Events"}).slice(0,6).map(postCard).join("")+'</div></section>';
+    },
+    "/upasana-bhawan": function(){
+      var subs = [["meditation-hall.html","Meditation Hall"],["yoga-centre.html","Yoga Centre"],["music-academy.html","Music Academy"],["spiritual-library.html","Spiritual Library"],["community-kitchen.html","Community Kitchen"],["residential-facilities.html","Residential Facilities"],["youth-development.html","Youth Development"]];
+      return '<div class="page-hero"><h1>Upasana Bhawan</h1><p>UPASANA — Integrated Yoga, Meditation &amp; Cultural Education Centre. Ancient wisdom meets modern transformation: education · preventive healthcare · cultural preservation.</p></div>'+
+      '<div class="wideimg"><img src="src/images/re-hall.webp" alt="Calm meditation hall with wooden floor and natural light"></div>'+
+      '<div class="grid c4" style="margin-bottom:16px">'+subs.map(function(s){return '<a class="card" style="text-decoration:none" target="_blank" rel="noopener" href="'+E.upasanaHall+s[0]+'"><div class="pad"><h3 style="font-size:19px">'+s[1]+'</h3><span class="meta">Open section ↗</span></div></a>'}).join("")+'</div>'+
+      embedPage("","The full interactive Upasana Sadhana Hall experience below is hosted on GitHub Pages (registered NGO · 12A &amp; 80G · CSR-1).", E.upasanaHall, "");
+    },
+    "/upanishads": function(){ return ''+
+      '<div class="hero"><img class="bg" src="src/images/re-manuscript.webp" alt="Ancient manuscripts beside a lit diya with marigolds">'+
+      '<div class="veil"></div><div class="dots" data-dots="18"></div><div class="txt"><div class="kicker">Vedanta · the end of the Veda</div>'+
+      '<h1>The <span class="gold-text">Upanishads</span></h1>'+
+      '<div class="goldrule"></div>'+
+      '<p>Thirteen dialogues that ask everything — Who am I? What survives death? — argued at a teacher’s feet three thousand years ago, and still alive today.</p>'+
+      '<div class="btnrow"><button class="btn gold" onclick="vedGo(\'thirteenBox\')">Meet the thirteen</button><a class="btn ghost" href="#/katha-upanishad">Start with Nachiketa’s story</a></div>'+
+      '<div class="pillars"><span>Question</span><span>Dialogue</span><span>Realisation</span></div></div>'+
+      '<button class="cue" onclick="window.scrollTo({top:window.innerHeight,behavior:\'smooth\'})" aria-label="Scroll to explore"><b>﹀</b>Scroll to enter</button></div>'+
+      '<div class="stats"><div class="stat"><b>108</b><span>Upanishads in tradition</span></div><div class="stat"><b>13</b><span>main gateways</span></div><div class="stat"><b>4</b><span>great sayings</span></div><div class="stat"><b>1</b><span>question: Who am I?</span></div></div>'+
+      '<section class="block"><div class="prose"><h3 style="margin-top:0">“Sitting down near”</h3>'+
+      '<p>That is what the word means — <i>upa</i> (near) + <i>ni</i> (down) + <i>shad</i> (sit): the student settling at the teacher’s feet. No lecture hall, no pulpit. A question, asked honestly, and an answer earned. The German philosopher Schopenhauer kept a copy by his bed and called the Upanishads the most elevating reading in the world.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>First, what each thing is</h2><div class="rule"></div></div>'+
+      '<div class="prose"><h3>What is an Upanishad?</h3>'+
+      '<p>The philosophical heart of the Vedas — dialogues in which teachers and students, husbands and wives, kings and sages ask the biggest questions: Who am I? What is the ultimate reality (Brahman)? What happens after death? Their answer, in many forms, is that the innermost Self and Brahman are one. Tradition counts 108 Upanishads; <b>13 are the main ones</b>, and four of them carry a “great saying” — a one-line truth such as “Thou art That.” Everything on this page grows out of these thirteen.</p>'+
+      '<h3>Where the Upanishads sit: the Veda and its four layers</h3>'+
+      '<p>The <b>Vedas</b> are the oldest scriptures — four collections named Rigveda, Samaveda, Yajurveda and Atharvaveda, revealed to ancient seers rather than written by any one author. Each Veda has four layers, from outer to inner:</p>'+
+      '<p><b>1. Hymns</b> — collections of verses praising nature and the gods (Agni, Indra, Surya and others), sung and chanted.<br><b>2. Ritual manuals</b> — prose instructions for the priests: which verse to say, when, while doing what in the sacrifice.<br><b>3. Forest teachings</b> — for those who retired to the forest: less ritual, more reflection on what the sacrifice means inwardly.<br><b>4. Philosophy (the Upanishads)</b> — sitting at the very end, which is why they are also called <b>Vedanta, “the end of the Veda.”</b></p>'+
+      '<h3>The helper sciences: Upavedas and Vedangas</h3>'+
+      '<p>Two more sets of texts grew around the Vedas. The four <b>Upavedas</b> are applied sciences — healing (Ayurveda), warfare and statecraft (Dhanurveda), music and the arts (Gandharvaveda), architecture and craft (Shilpaveda) — each traditionally linked to one Veda. The six <b>Vedangas</b> (“limbs of the Veda”) are helper subjects for studying it correctly: pronunciation, ritual procedure, grammar, word meanings, poetic metre, and astronomy for timing the rites. Later, the same truths were retold as stories in the Ramayana, Mahabharata and Puranas.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Four lines that shook the world</h2><div class="rule"></div></div>'+
+      '<div class="mvgrid">'+
+      '<div class="mv"><b>“Thou art That”</b><span>Chandogya 6 · a father to his son Shvetaketu</span></div>'+
+      '<div class="mv"><b>“I am Brahman”</b><span>Brihadaranyaka 1.4.10 · the sage Yajnavalkya</span></div>'+
+      '<div class="mv"><b>“Consciousness is Brahman”</b><span>Aitareya 3.3 · the creation hymn’s climax</span></div>'+
+      '<div class="mv"><b>“This Self is Brahman”</b><span>Mandukya, verse 2 · twelve verses, nothing wasted</span></div>'+
+      '</div></section>'+
+      '<section class="block" id="thirteenBox"><div class="sec-head"><h2>Meet the thirteen</h2><div class="rule"></div></div>'+
+      '<div class="grid c3">'+["aitareya","kaushitaki","chandogya","kena","isha","brihad","katha","taittiriya","shvetashvatara","maitri","prashna","mundaka","mandukya"].map(upanCard).join("")+'</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Five stories that carry the teaching</h2><div class="rule"></div></div>'+
+      '<div class="prose"><h3>1. The boy who waited out Death (Katha)</h3>'+
+      '<p>Nachiketa waits three unfed nights in Death’s house, wins three wishes, and spends the greatest of them on a single question: what happens after we die? <b>The point:</b> truth-seeking outranks bargaining — even with Death. <a href="#/katha-upanishad">Read the full guide →</a></p>'+
+      '<h3>2. The boy who told the truth about his father (Chandogya 4.4)</h3>'+
+      '<p>Satyakama asks his mother for his lineage before approaching a teacher. She answers honestly: she does not know his father. He repeats exactly that to the sage — who accepts him at once, saying none but a true seeker would speak so. <b>The point:</b> honesty itself is the admission test.</p>'+
+      '<h3>3. “Will wealth make me immortal?” (Brihadaranyaka 2.4)</h3>'+
+      '<p>Yajnavalkya, leaving for the forest, offers his wife Maitreyi his property. She asks the only question that matters — and gets the deepest teaching in the Vedas: all love is really love of the Self. <a target="_blank" rel="noopener" href="'+ORIG+'/post/brihadaranyaka-upanishad-summary-key-verses-modern-meaning">Read the article ↗</a></p>'+
+      '<h3>4. Salt in the water (Chandogya 6.13)</h3>'+
+      '<p>A father dissolves salt in water and asks his son to taste the top, the middle, the bottom — salt everywhere, though never seen. So it is with Being: invisible, yet pervading everything. <b>The point:</b> unseen does not mean absent.</p>'+
+      '<h3>5. Five steps inward (Taittiriya, book 3)</h3>'+
+      '<p>Bhrigu asks his father what Brahman is, and is sent back again and again — discovering food, then breath, then mind, then understanding, and at last bliss. <b>The point:</b> go inward one layer at a time. <a target="_blank" rel="noopener" href="'+ORIG+'/post/taittiriya-aitareya-upanishads-structure-key-teachings-simple-summary">Read the article ↗</a></p>'+
+      '<p>Every story above can be read verse-by-verse in the <a href="#/upanishads-database">Database</a>.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Where should you begin?</h2><div class="rule"></div></div><div class="grid c3">'+
+      '<div class="card"><div class="pad"><span class="pill">Troubled mind</span><h3>Peace first</h3><p>Start with the <b>Isha</b> — act fully, cling to nothing — then the <b>Mandukya</b>: learn your three states (waking, dream, deep sleep) and the syllable Om that maps them. First verse to memorise: <i>“All this is the dwelling of the Lord”</i> (Isha, v.1).</p><a class="more" href="#/upanishads-database">Study in the Database →</a></div></div>'+
+      '<div class="card"><div class="pad"><span class="pill">Facing death or grief</span><h3>The Katha path</h3><p>Read <b>Nachiketa’s story</b>, then the Self that is never born (1.2.18), the chariot (1.3.3–4), “arise, awake” (1.3.14). One text, complete journey. First verse to memorise: <i>“never born, never dies.”</i></p><a class="more" href="#/katha-upanishad">Full Katha guide →</a></div></div>'+
+      '<div class="card"><div class="pad"><span class="pill">Hungry for the highest</span><h3>Straight to truth</h3><p>Read the <b>Chandogya’s</b> father-son teaching (“Thou art That”), then the vast <b>Brihadaranyaka</b> dialogues. First story to read: Shvetaketu and the salt (Chandogya 6.13).</p><a class="more" href="#/upanishads-database">Study in the Database →</a></div></div>'+
+      '</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>The Vedas at a glance</h2><div class="rule"></div></div>'+
+      '<div class="prose" style="margin-bottom:12px"><p>The map below puts it all together. Choose a Veda to see its layers and its main Upanishads; choose an Upanishad to see what it teaches, in plain words.</p></div>'+
+      '<div id="vedMapBox"></div></section>'+
+      '<div class="quote">“Lead me from unreal to real, from darkness to light, from death to immortality.”<small>Brihadaranyaka Upanishad 1.3.28</small></div>'+
+      '<section class="block"><div class="sec-head"><h2>3,000 years in five steps</h2><div class="rule"></div></div>'+
+      '<div class="prose"><div class="tl">'+
+      '<p><b>~700–500 BCE — composed.</b> Taught in forest hermitages in the late Vedic age; passed mouth to ear long before they were written.</p>'+
+      '<p><b>8th century — gathered.</b> Adi Shankaracharya writes commentaries on the thirteen main Upanishads; they become the foundation of Vedanta.</p>'+
+      '<p><b>1657 — translated.</b> Prince Dara Shikoh renders fifty Upanishads into Persian; a Latin version from it reaches Europe around 1801.</p>'+
+      '<p><b>1879 and after — world-famous.</b> Max Müller’s English translations; Yeats and Eliot fall under their spell — Eliot closes <i>The Waste Land</i> with “Shantih, shantih, shantih.”</p>'+
+      '<p><b>Today — in your hands.</b> Original Sanskrit with word-by-word English, glossary, timeline and an AI study companion, in the <a href="#/upanishads-database">Database</a> below.</p>'+
+      '</div></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Studies and commentaries</h2><div class="rule"></div><a href="#/katha-upanishad">Katha (Katho) Upanishad guide →</a></div>'+
+      '<div class="prose" style="margin-bottom:14px"><p>In-depth: the <a href="#/katha-upanishad">Katha Upanishad guide</a> — Nachiketa and Death, all six sections, six key verses with translation, and questions &amp; answers. The verse-by-verse texts follow below.</p></div>'+
+      '<div class="grid c2">'+POSTS.filter(function(p){return p.c==="The Upanishads"}).slice(0,4).map(postCard).join("")+'</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Upanishads Database</h2><div class="rule"></div><a href="#/upanishads-database">full screen →</a></div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;color:var(--muted)">The original Sanskrit of the 13 main Upanishads, key verses with word-by-word English, the great sayings, glossary, timeline and an AI study companion (Maa).</p>'+
+      '<p><a class="btn maroon" href="#/upanishads-database">Open Upanishads Database</a></p></section>';
+    },
+    "/manav-deh-ka-mahatva": function(){ return ''+
+      '<div class="page-hero"><h1>Manav Deh Ka Mahatva</h1><p>Why human life is so precious — a spiritual perspective you cannot ignore.</p></div>'+
+      '<div class="grid c3">'+POSTS.filter(function(p){return /human|Human|moksha|Moksha|karma|Karma|purpose|Purpose/i.test(p.t)}).concat(POSTS.slice(0,2)).slice(0,6).map(postCard).join("")+'</div>'+
+      '<section class="block"><div class="prose"><h3>The rarest gift</h3><p>Scriptures declare this human birth a priceless gift of God — the only platform from which God-realisation is possible. Social service, devotion, yoga and cleanliness, harmony with nature: the blogs in this series examine the transformative role of sadhana in human life, karma and rebirth, ethics, ambition balanced with peace, and why this birth must not be wasted.</p>'+
+      '<p><a class="btn maroon" href="#/blog-explorer">Search all teachings →</a></p></div></section>';
+    },
+    "/katha-upanishad": function(){ return ''+
+      '<article class="prose" style="margin:22px 0 6px" itemscope itemtype="https://schema.org/Article">'+
+      '<p class="pill">Katha branch · Krishna Yajurveda · also spelled Katho / Kathopanishad</p>'+
+      '<h1 style="font-size:clamp(30px,4vw,44px);margin:.2em 0" itemprop="headline">Katha Upanishad (Katho Upanishad): Story, Verses and Teaching</h1>'+
+      '<p style="color:var(--muted);font-family:"Public Sans",Arial,sans-serif;font-size:14px">By H. H. Raseshwari Devi Ji · Braj Gopika Seva Mission · Krishna Yajurveda, Katha branch · 2 books · 6 sections · 119 verses · <span itemprop="datePublished" content="2026-04-01">Companion to the <a target="_blank" rel="noopener" href="'+ORIG+'/post/katha-upanishad-story-translation-life-lessons">original article ↗</a></span></p>'+
+      '<p itemprop="description"><b>In short:</b> the <b>Katha Upanishad</b> — also written <b>“katho upanishad”</b> — is a dialogue between a boy, <b>Nachiketa</b>, and <b>Death himself (Yama)</b>: what happens after we die, what the Self is, and how to realise it. It belongs to the Krishna Yajurveda and gives us the famous chariot image, the call <i>“arise, awake,”</i> and the teaching that the Self is never born and never dies.</p>'+
+      '<nav style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0"><b>Contents:</b> '+
+      'the story · the six sections · six key verses · practice · devotion · <a href="#/upanishads-database">verses in the Database</a> · questions &amp; answers</nav>'+
+      '<table style="width:100%;font-family:"Public Sans",Arial,sans-serif;font-size:14px;border-collapse:collapse;margin:12px 0"><tbody>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Which Veda</b></td><td style="border:1px solid var(--line);padding:8px 10px">Krishna Yajurveda · Katha branch (a “branch” is a school that preserved its own version of the Veda)</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Teacher and student</b></td><td style="border:1px solid var(--line);padding:8px 10px">Death himself (Yama) teaches the boy Nachiketa, son of the sage Vajashravasa</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Length</b></td><td style="border:1px solid var(--line);padding:8px 10px">2 books · 6 sections · 119 verses</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Central question</b></td><td style="border:1px solid var(--line);padding:8px 10px">“What happens after death?” — Nachiketa’s third wish (1.1.20)</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Most quoted verses</b></td><td style="border:1px solid var(--line);padding:8px 10px">1.2.20 (never born, never dies) · 1.3.3–4 (the chariot) · 1.3.14 (arise, awake) · 2.2.13 (peace for the one who sees unity)</td></tr>'+
+      '</tbody></table>'+
+      '<h3>1. The story: Nachiketa and Death</h3>'+
+      '<p>A sage named Vajashravasa performs a great sacrifice in which one must give away everything — but he gives away only old, useless cows. His young son <b>Nachiketa</b>, full of faith, asks: “Father, to whom will you give me?” When he asks a third time, his angry father snaps: “I give you to Death.”</p>'+
+      '<p>Nachiketa takes the words seriously and goes to the house of Death — but Death is away. The boy waits <b>three nights without food</b>. When Death returns, he is bound by the sacred law of hospitality: a guest has gone unfed in his house. To make up for it, he grants Nachiketa <b>three wishes</b>:</p>'+
+      '<p><b>Wish 1 —</b> that his father will be at peace and welcome him back (1.1.10–11). <b>Wish 2 —</b> knowledge of the fire-ritual that leads to heaven (1.1.12–19; Death teaches the rite and names it after the boy — the Nachiketa fire). <b>Wish 3 —</b> the question that troubles all mortals: “When a man dies, some say he still exists, others that he does not. Tell me the truth” (1.1.20).</p>'+
+      '<p>Death first tries to dodge the third wish, offering sons, cattle, gold, long life and heavenly pleasures instead (1.1.23–25). Nachiketa refuses: what dies cannot reveal what does not die — and insists on the teaching (1.1.26–29). The student earns the teaching through detachment, not through bargaining.</p>'+
+      '<h3>2. The six sections</h3>'+
+      '<p><b>Book 1:</b> Section 1 — the sacrifice, the three nights, the three wishes. Section 2 — the good vs the pleasant; the Self that is never born; “smaller than the smallest, greater than the greatest.” Section 3 — the <b>chariot image</b>, the ladder from senses up to the Self, and the call “Arise, awake — go to the wise and learn.”</p>'+
+      '<p><b>Book 2:</b> Section 4 — the senses run outward; the wise turn them inward to see the Self within; the body as a city with eleven gates (2.2.1). Section 5 — the one Self appearing as fire, sun and wind; waking and dream. Section 6 — the upside-down tree with roots above (2.3.1); yoga defined as holding the senses steady (2.3.10–11); Nachiketa is freed.</p>'+
+      '<h3>3. Six key verses, in plain words</h3>'+
+      '<p><b>(a) The Self never dies — 1.2.18.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The verse (<i>na jayate mriyate va</i>) says: it is never born and never dies. The wise Self never came from anywhere and never became anyone — unborn, eternal, most ancient. It is not killed when the body is killed.<br><b>Takeaway:</b> grieve less for what perishes; invest in what does not.</span></p>'+
+      '<p><b>(b) Smaller than small, greater than great — 1.2.20.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The Self, smaller than the smallest and greater than the greatest, lives hidden in the heart of every being — seen by the one who is free of craving, through grace and a clear mind.</span></p>'+
+      '<p><b>(c) The chariot — 1.3.3–4.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px"><i>Atmanam rathinam viddhi</i> — “know the Self as the rider, the body as the chariot, reason as the driver, the mind as the reins, the senses as the horses.” With a trained driver, the journey ends at the highest home of Vishnu (1.3.9) — beyond rebirth; with an untrained one, wild horses drag the chariot astray.</span></p>'+
+      '<p><b>(d) Arise, awake — 1.3.14.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">“Arise! Awake! Go to the wise and learn — sharp as a razor’s edge is the path, say the seers, hard to cross.”<br><b>Takeaway:</b> the teaching asks for urgency and a qualified teacher, not postponement.</span></p>'+
+      '<p><b>(e) The good vs the pleasant — 1.2.1–2.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Both the good and the pleasant come to a person; the wise one examines them and tells them apart. Nachiketa’s refusal (1.1.26–29) is the moral backbone of the whole text.</span></p>'+
+      '<p><b>(f) Peace belongs to the one who sees unity — 2.2.13 (also 2.1.11).</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">“The Eternal among things that end, the Aware among aware beings, the One who fulfils the desires of many — the wise who see Him seated within themselves reach lasting peace, and no others.”</span></p>'+
+      '<h3>4. Putting it into practice</h3>'+
+      '<p><b>1. Choose the good over the pleasant.</b> Nachiketa’s “no” to Death’s offers is the model — ask of anything: is this merely pleasant now, or truly good?<br><b>2. Steady the senses.</b> Sit daily for a fixed time — watching the breath, chanting Om, repeating the divine Name — so reason regains control of mind and senses.<br><b>3. Turn attention inward.</b> The text’s method is simple: deliberately withdraw attention from outward objects to the aware one within.<br><b>4. Learn from the qualified.</b> Nachiketa waited three nights and surrendered; Death taught only after testing him (1.3.14). In this tradition, this knowledge passes from teacher to student — it is not picked up from headlines.</p>'+
+      '<h3>5. Knowledge and devotion</h3>'+
+      '<p>Knowledge here does not fight devotion. The Self this Upanishad reveals is to be loved: subtler than the subtlest, yet the Lord of all, hidden in the heart, reached by a pure, desire-free mind through grace. Jagadguru Shri Kripalu Ji Maharaj teaches the same combination — turning away from the merely pleasant, and surrendering in love to God and Guru. Nachiketa shows the ideal student — truthful, patient, unbribable — and Death shows the ideal teacher — strict in testing, generous in giving. That is why this text holds a central place in BGSM’s Upanishad study and satsang.</p>'+
+      '<h3>6. Further study</h3>'+
+      '<p>Read more: <a target="_blank" rel="noopener" href="'+ORIG+'/post/katha-upanishad-story-translation-life-lessons">Katha Upanishad — story, translation &amp; life lessons ↗</a> · <a target="_blank" rel="noopener" href="'+ORIG+'/post/isha-upanishad-explained-meaning-verses-teachings-1">Isha Upanishad explained ↗</a> · the original Sanskrit verse-by-verse in the <a href="#/upanishads-database">Upanishads Database</a> · <a href="#/upanishads">see where Katha sits among the Vedas</a> · hear it in the <a href="#/satsang-sangrah">Satsang Sangrah</a> · search every teaching in the <a href="#/blog-explorer">Blog Explorer</a>.</p>'+
+      '<h3>Katha / Katho Upanishad — frequently asked questions</h3>'+
+      '<div style="display:grid;gap:10px">'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Is “Katho Upanishad” the same as “Katha Upanishad”?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Yes. “Katho” is just another way of writing the Sanskrit name Katha. Both mean this same text — the dialogue of Nachiketa with Death. This page uses both spellings so either search finds it.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is its main teaching?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Choose the good over the pleasant. Know yourself as different from body, senses, mind and intellect. Steady them through clear thinking and yoga. Realise the One living in the heart — and be free from death.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>How long is it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Two books, six sections, 119 verses. The first section tells the story and the three wishes; the rest unfold the teaching and end with Nachiketa’s freedom.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is the chariot image?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The body is the chariot, the Self the rider, reason the driver, mind the reins, senses the horses (1.3.3–4). A trained driver reaches Vishnu’s highest home (1.3.9); an untrained one is dragged on into another birth.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What happens after death, according to it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The body dies; the Self does not (1.2.18). Those who do not know pass on shaped by their knowledge and desires; the one who knows the all-present Self reaches lasting peace (2.2–2.3).</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Where should I begin?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Read the first section for the story. Learn 1.2.20, 1.3.3–4 and 1.3.14 by heart. Then study the text with a teacher. The <a href="#/upanishads-database">Database</a> gives the original Sanskrit with word-by-word English; the <a href="#/blog-explorer">Blog Explorer</a> has Devi Ji’s talks.</span></div>'+
+      '</div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Sources: the Krishna Yajurveda, Katha branch (standard edition; Sanskrit text as at SanskritDocuments.org); translations compared with Gambhirananda and Radhakrishnan; the devotional reading follows Jagadguru Shri Kripalu Ji Maharaj as taught by H. H. Raseshwari Devi Ji. Verse numbers follow the standard edition.</p>'+
+      '<p><a class="btn maroon" href="#/upanishads-database">Study verses in the Database</a> <a class="btn line" href="#/upanishads">← All Upanishads</a></p>'+
+      '</article>';
+    },
+    "/upanishads-database": function(){ return embedPage("Upanishads Database","Original Sanskrit · key verses with word-by-word English · great sayings · concepts · timeline · Ask Maa — the interactive companion dashboard.", E.upanishadsDb,
+      '<section class="block"><div class="grid c3">'+POSTS.filter(function(p){return p.c==="The Upanishads"}).slice(0,3).map(postCard).join("")+'</div></section>'); },
+    "/blogs": function(){ return ''+
+      '<div class="page-hero"><h1>Blogs</h1><p>Teachings for daily life, Upanishadic wisdom and reports from yatras &amp; shivirs — by H. H. Raseshwari Devi Ji &amp; BGSM.</p><p><a class="btn maroon" href="#/blog-explorer">Open Blog Explorer (search all 100+)</a></p></div>'+
+      '<div class="grid c3">'+POSTS.map(postCard).join("")+'</div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;color:var(--muted)">Showing recent highlights. The complete archive (search, filters, full text) lives in the <a href="#/blog-explorer">Blog Explorer</a>; every card links to the original article.</p>';
+    },
+    "/blog-explorer": function(){ return embedPage("Blog Explorer","Devi Ji's Digital Archive — every article with full text, search, filters and a reader. Live-synced with the original site.", E.blogExplorer, ""); },
+    "/calendar": function(){ return embedPage("Devi Ji's Calendar","Programs · shivirs · yatras on the month grid. Switch on <b>Panchang</b> for tithi/nakshatra/yoga/karana + muhurat, or <b>Festivals</b> for Ekadashi, Sankranti &amp; vrats.", E.calendar,
+      '<section class="block"><div class="prose"><h3>Hindu calendar &amp; Panchang</h3><p>The Hindu calendar is the overall system of Indian timekeeping; the <b>Panchang</b> is its daily astrological detail — tithi, nakshatra, yoga, karana, sunrise/moon, Vikram &amp; Shaka samvat, Rahu/Yamaganda/Gulika kaal — used to calculate auspicious timings (muhurat). See also the <a href="#/panchang">Panchang page</a>.</p></div></section>'); },
+    "/panchang": function(){ return embedPage("Daily Panchang &amp; Muhurat","Today's tithi · nakshatra · yoga · karana · sunrise/moon · Vikram &amp; Shaka samvat — computed live in your browser for any location.", E.calendar,
+      '<section class="block"><div class="prose"><p>Tip: open the calendar below and switch the <b>Panchang</b> toggle on, then search your city. No data leaves your device — all astronomy is computed live. <a target="_blank" rel="noopener" href="'+ORIG+'/panchang">Original Panchang page ↗</a></p></div></section>'); },
+    "/satsang-sangrah": function(){ return embedPage("Satsang Sangrah (YT)","The complete discourse library of @RaseshwariDeviJi — searchable, bilingual (Hindi/English), with playlists, shorts, learning paths and <b>Ask Maa</b> Q&amp;A over every discourse.", E.satsang,
+      '<section class="block"><div class="prose"><p>Prefer YouTube itself? <a target="_blank" rel="noopener" href="'+YT+'">Watch on YouTube ↗</a> · Playlists include Shrimad Bhagwat Katha (46 episodes), Bhakt Charit, Shri Ram Charit (23), Gopi Geet (17), Way to Enlightenment (60+) and 260+ shorts.</p></div></section>'); },
+    "/library": function(){ return ''+
+      '<div class="page-hero"><h1>Library</h1><p>“A treasure trove for the seeker” — watch, listen and read sections to experience serendipity in spirituality.</p><p><a class="btn maroon" href="#/study-dashboard">Open Study Dashboard</a> <a class="btn line" href="#/satsang-sangrah">Watch satsangs</a></p></div>'+
+      '<section class="block"><div class="sec-head"><h2>Watch — selected playlists</h2><div class="rule"></div><a target="_blank" rel="noopener" href="'+YT+'">YouTube ↗</a></div>'+
+      '<div class="grid c4">'+[["Shrimad Bhagwat Katha","46 episodes"],["Bhakt Charit","7+ episodes"],["General Queries","70+ episodes"],["Shri Ram Charit","23 episodes"],["Guru Bhakti specials","20+ videos"],["Strong Life Capsules","10+ episodes"],["#shorts","260+ episodes"],["Gopi Geet","17 episodes"],["Way to Enlightenment","60+ episodes"],["Shri Radha Tatwa","12 episodes"]].map(function(x){return '<div class="card"><div class="pad"><span class="pill">Playlist</span><h3 style="font-size:20px">'+x[0]+'</h3><div class="meta">'+x[1]+'</div></div></div>'}).join("")+'</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Read — books by Devi Ji</h2><div class="rule"></div></div><div class="grid c3">'+
+      '<article class="card"><div class="pad"><span class="pill">Book · English</span><h3>The Eight Pearls of Devotion</h3><p>An English rendition of Śikṣāṣṭakam — the transformative power of Nāma Sankirtana, drawing on Gauranga Mahaprabhu and Jagadguru Shri Kripalu Ji Maharaj.</p></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Book · English</span><h3>An Unfinished Pursuit</h3><p>“Ab Pānā Shesh Hai” — the soul\'s journey toward divine love through stories, teachings and the grace of the Guru. Study it interactively below.</p><a class="more" href="#/study-dashboard">Study this book →</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Book</span><h3>Guru Tattva</h3><p>The divine attributes of a genuine Guru, how to recognise one — the embodiment of love, compassion and grace.</p></div></article></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Listen</h2><div class="rule"></div></div><div class="prose"><p>Bhajans &amp; kirtans including <i>Yugala Ras Sindhu</i>, <i>Yugala Ras Mādhurī</i>, <i>Swāmini</i> and <i>Sumirana Karale Manā</i> stream on the original site\'s audio players — <a target="_blank" rel="noopener" href="'+ORIG+'/library">open the original Library ↗</a> or find them in the <a href="#/satsang-sangrah">Satsang Sangrah</a>.</p></div></section>';
+    },
+    "/study-dashboard": function(){ return embedPage("Study Dashboard","<i>An Unfinished Pursuit …a longing for every seeker</i> — read the whole book, chat with it (every answer cited to a printed page), study per-chapter guides, flashcards, quizzes, audio &amp; video overviews.", E.study, ""); },
+    "/connect": function(){ return ''+
+      '<div class="page-hero"><h1>Let\'s Connect</h1><p>We all have questions. Let\'s find the answer!! · Devi Ji\'s yearly calendar · ashrams · social wall.</p></div>'+
+      '<section class="block"><div class="sec-head"><h2>Ashrams</h2><div class="rule"></div></div><div class="ashrams">'+
+      [["Braj Gopika Dham","Bhubaneswar, Odisha"],["Jagadguru Kripalu Dham","Puri, Odisha"],["Bhakti Dham","Nabadwip, West Bengal"],["Kripalu Kunj","Darjeeling, West Bengal"]].map(function(a){return '<div class="ashram"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><p><a href="tel:+918280342310">Contact Now →</a></p></div>'}).join("")+'</div></section>'+
+      '<div class="stats"><div class="stat"><b>137</b><span>nodal centres</span></div><div class="stat"><b>04</b><span>ashrams</span></div><div class="stat"><b>2K+</b><span>exclusive members</span></div><div class="stat"><b>10M+</b><span>lives impacted</span></div></div>'+
+      '<section class="block"><div class="two"><div class="prose"><h3>Contact</h3><p>Call: <a href="tel:+918280342310">+91 8280342310</a><br>Mail: <a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a>, <a href="mailto:asit@bgsm.org">asit@bgsm.org</a></p>'+
+      '<h3>Social wall</h3><p>Devi Ji\'s YouTube channel <a target="_blank" rel="noopener" href="'+YT+'">@RaseshwariDeviJi ↗</a> — discourses, bhajans, shorts and live satsangs. Browse everything in the <a href="#/satsang-sangrah">Satsang Sangrah</a>.</p></div>'+
+      '<aside class="side"><h3>Yearly calendar</h3><p>Shivirs, yatras &amp; festivals for the whole year.</p><p><a class="btn maroon" href="#/calendar">Open calendar →</a></p></aside></div></section>'+
+      newsBox();
+    },
+    "/careers": function(){ return '<div class="page-hero"><h1>Careers</h1><p>Serve with BGSM — seva opportunities at our ashrams and centres.</p></div><div class="prose"><p>We are always looking for devoted volunteers and staff: content &amp; translation, video, social media, event seva, teaching (Bal Sanskar / Yuva), kitchens and ashram operations. Write to <a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a> with your background, skills and preferred centre.</p></div>'; },
+    "/terms-conditions": function(){ return '<div class="page-hero"><h1>Terms &amp; Conditions</h1></div><div class="prose"><p>Content on this site — discourses, writings, images and dashboards — is shared for spiritual study and personal, non-commercial use. Please credit Braj Gopika Seva Mission when quoting. Embedded dashboards are governed additionally by their own pages. For permissions, write to <a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a>.</p></div>'; },
+    "/privacy-policy": function(){ return '<div class="page-hero"><h1>Privacy Policy</h1></div><div class="prose"><p>We collect only what you give us (e.g. newsletter email, stored on your own device in this rebuild) and never sell personal data. Embedded dashboards may keep their own on-device preferences. For questions contact <a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a>.</p></div>'; },
+    "/cookie-policy": function(){ return '<div class="page-hero"><h1>Cookie Policy</h1></div><div class="prose"><p>This site uses minimal on-device storage (theme/newsletter preferences, dashboard caches) to work well. No advertising cookies. Embedded YouTube / dashboard frames may set their own cookies per their policies.</p></div>'; },
+    "/404": function(){ return '<div class="page-hero"><h1>Page not found</h1><p>The page you asked for isn\'t in this rebuild yet. Try the navigation above — or the <a target="_blank" rel="noopener" href="'+ORIG+'">original site ↗</a>.</p></div>'; }
+  };
+
+  var TITLES = {"/home":"H.H. Raseshwari Devi Ji | Official Site","/about":"About Raseshwari Devi Ji","/childhood":"Childhood & Pre-Renunciation","/preaching":"Initiation & Preaching","/foundation":"Founding BGSM","/empowerment":"Philanthropy & Empowerment","/guruji":"Guruji's Presence in Braj Gopika Dham","/philosophy":"Devi Ji's Philosophy","/events":"Events","/upasana-bhawan":"Upasana Bhawan","/upanishads":"Explore the Upanishads","/katha-upanishad":"Katha Upanishad (Katho Upanishad): Story, Verses and Teaching | Raseshwari Devi Ji","/manav-deh-ka-mahatva":"Manav Deh Ka Mahatva","/upanishads-database":"Upanishads Database","/blogs":"Blogs","/blog-explorer":"Blog Explorer","/calendar":"Devi Ji's Calendar","/panchang":"Hindu Calendar - Daily Panchang","/satsang-sangrah":"Satsang Sangrah (YT)","/library":"Library","/study-dashboard":"Study Dashboard","/connect":"Get in Touch","/careers":"Careers","/terms-conditions":"Terms & Conditions","/privacy-policy":"Privacy Policy","/cookie-policy":"Cookie Policy"};
+  var DESCS = {"/katha-upanishad":"Katha Upanishad (also written Katho Upanishad): Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, FAQ.",
+    "/upanishads":"Explore the Upanishads with H. H. Raseshwari Devi Ji: texts, translations, Katha, Isha, Mundaka and more — story, verses, commentary and study tools.",
+    "/upanishads-database":"Upanishads Database: the original Sanskrit of the 13 main Upanishads with word-by-word English, the great sayings, glossary and the Ask Maa study companion."};
+  var KATHA_FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Is Katho Upanishad the same as Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"Yes. Katho is just another way of writing the Sanskrit name Katha. Both mean the same text — the dialogue of Nachiketa with Death."}},
+    {"@type":"Question","name":"What is the main teaching of the Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"Choose the good over the pleasant. Know yourself as different from body, senses, mind and intellect. Steady them through clear thinking and yoga. Realise the One living in the heart, and be free from death."}},
+    {"@type":"Question","name":"How long is the Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"Two books, six sections, 119 verses. The first section tells the story and the three wishes; the rest unfold the teaching and end with Nachiketa's freedom."}},
+    {"@type":"Question","name":"What is the chariot image?","acceptedAnswer":{"@type":"Answer","text":"The body is the chariot, the Self the rider, reason the driver, mind the reins, senses the horses (1.3.3-4). The trained driver reaches Vishnu's highest home (1.3.9); the untrained one is dragged on into another birth."}},
+    {"@type":"Question","name":"What happens after death, according to the Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"The body dies; the Self does not (1.2.18). Those who do not know pass on shaped by their knowledge and desires; the one who knows the all-present Self reaches lasting peace."}}]};
+
+  var drawerLinks = [["Home","#/home"],["About Devi Ji","#/about"],["Childhood","#/childhood"],["Initiation & Preaching","#/preaching"],["Founding BGSM","#/foundation"],["Empowerment","#/empowerment"],["Guruji","#/guruji"],["Philosophy","#/philosophy"],["Events","#/events"],["Upasana Bhawan","#/upasana-bhawan"],["Upanishads","#/upanishads"],["Katha (Katho) Upanishad","#/katha-upanishad"],["Manav Deh Ka Mahatva","#/manav-deh-ka-mahatva"],["Upanishads Database","#/upanishads-database"],["Blogs","#/blogs"],["Blog Explorer","#/blog-explorer"],["Calendar","#/calendar"],["Panchang","#/panchang"],["Satsang Sangrah (YT)","#/satsang-sangrah"],["Library","#/library"],["Study Dashboard","#/study-dashboard"],["Connect","#/connect"]];
+  document.getElementById("drawer").innerHTML = '<div class="grp">Menu</div>' + drawerLinks.map(function(l){return '<a href="'+l[1]+'">'+l[0]+'</a>'}).join("");
+  document.getElementById("burger").addEventListener("click", function(){ document.getElementById("drawer").classList.toggle("open"); });
+
+  function mountEmbeds(){
+    var notes = document.querySelectorAll("[data-embed]");
+    notes.forEach(function(n){
+      if (n.dataset.done) return; n.dataset.done = "1";
+      var url = n.getAttribute("data-embed");
+      var fr = document.createElement("iframe");
+      fr.setAttribute("title","Embedded dashboard"); fr.setAttribute("loading","lazy");
+      fr.setAttribute("allow","clipboard-write; autoplay; encrypted-media; fullscreen; geolocation");
+      fr.src = url;
+      n.parentElement.insertBefore(fr, n.nextSibling);
+      var bar = n.parentElement.querySelector(".embedBar span");
+      fr.addEventListener("load", function(){ if(bar) bar.textContent = "✓ Dashboard loaded"; n.remove(); });
+      setTimeout(function(){ if(document.body.contains(n)){ if(bar) bar.textContent="Dashboard (tap inside to interact)"; } }, 9000);
+    });
+  }
+
+  function setSEO(h){
+    document.title = TITLES[h] || TITLES["/home"];
+    var d = DESCS[h];
+    var m = document.querySelector('meta[name="description"]');
+    if (!m){ m = document.createElement("meta"); m.setAttribute("name","description"); document.head.appendChild(m); }
+    if (d) m.setAttribute("content", d);
+    var old = document.getElementById("seo-ld");
+    if (old) old.remove();
+    var ld = null;
+    if (h === "/katha-upanishad"){
+      ld = {"@context":"https://schema.org","@graph":[
+        {"@type":"Article","headline":"Katha Upanishad (Katho Upanishad): Story, Meaning, Verses & Life Lessons","description":DESCS[h],"author":{"@type":"Person","name":"H. H. Raseshwari Devi Ji"},"publisher":{"@type":"Organization","name":"Braj Gopika Seva Mission"}},
+        KATHA_FAQ_LD]};
+    }
+    var s = document.createElement("script");
+    s.id = "seo-ld"; s.type = "application/ld+json";
+    s.textContent = JSON.stringify(ld || {"@context":"https://schema.org","@type":"WebSite","name":"H. H. Raseshwari Devi Ji — Official Site","publisher":{"@type":"Organization","name":"Braj Gopika Seva Mission"}});
+    document.head.appendChild(s);
+  }
+  function paintDots(){
+    document.querySelectorAll(".dots[data-dots]").forEach(function(box){
+      if (box.dataset.done) return; box.dataset.done = "1";
+      var n = parseInt(box.getAttribute("data-dots"),10) || 14;
+      for (var i=0;i<n;i++){
+        var s = document.createElement("span");
+        var sz = 5 + (i % 4) * 3;
+        s.style.left = ((i * 53 + 11) % 100) + "%";
+        s.style.width = sz + "px"; s.style.height = sz + "px";
+        s.style.animationDuration = (9 + (i % 5) * 2.2) + "s";
+        s.style.animationDelay = ((i % 9) * 1.1) + "s";
+        box.appendChild(s);
+      }
+    });
+  }
+  function paintReveal(){
+    var els = document.querySelectorAll("#view .block, #view .card, #view .page-hero, #view .quote, #view .stat, #view .ashram, #view .wideimg");
+    if (!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); obs.unobserve(en.target); } });
+    }, {threshold:.08});
+    els.forEach(function(e, i){
+      if (e.classList.contains("reveal")) return;
+      e.classList.add("reveal");
+      e.style.transitionDelay = ((i % 6) * 60) + "ms";
+      obs.observe(e);
+    });
+    setTimeout(function(){
+      if (document.querySelectorAll("#view .reveal.in").length === 0){
+        els.forEach(function(e){ e.classList.add("in"); });
+      }
+    }, 1200);
+  }
+  function render(){
+    var raw = (location.hash || "");
+    var h = raw.replace(/^#/,"");
+    if (h.charAt(0) !== "/") h = "/home";
+    var fn = ROUTES[h] || ROUTES["/404"];
+    document.getElementById("view").innerHTML = fn();
+    document.querySelectorAll("nav.desk a.nl").forEach(function(a){
+      a.classList.toggle("on", a.getAttribute("href") === ("#"+h));
+    });
+    document.getElementById("drawer").classList.remove("open");
+    setSEO(h);
+    window.scrollTo(0,0);
+    mountEmbeds();
+    if (document.getElementById("vedMapBox")) paintVedMap();
+    paintDots();
+    paintReveal();
+    var nf = document.getElementById("newsForm");
+    if (nf) nf.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var em = document.getElementById("newsEmail").value;
+      try { localStorage.setItem("rdj_news", em); } catch(e){}
+      document.getElementById("newsMsg").textContent = "✓ Subscribed — Radhe Radhe!";
+    });
+  }
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>

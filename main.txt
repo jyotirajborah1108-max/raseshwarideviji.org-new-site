@@ -1,0 +1,28 @@
+// Raseshwari Devi Ji — official-site rebuild (Braj Gopika Seva Mission)
+// SPA lives in index.html. This file holds $meta + tweakable site config.
+
+$meta
+  title = H.H. Raseshwari Devi Ji | Official Site
+  shortTitle = Raseshwari Devi Ji
+  description = Katha Upanishad (Katho Upanishad) story, meaning, Sanskrit verses & life lessons, plus authentic teachings on the Upanishads with H.H. Raseshwari Devi Ji. Satsangs, events, library and study tools of Braj Gopika Seva Mission.
+  tags = raseshwari devi ji, katha upanishad, katho upanishad, kathopanishad, nachiketa, upanishads, bhakti, krishna, satsang, bgsm, sanatan dharma
+  header
+    mode = minimal
+
+// Contact / org — read by index.html via root.site
+site
+  phone = +91 8280342310
+  email1 = contactus@bgsm.org
+  email2 = asit@bgsm.org
+  youtube = https://www.youtube.com/@RaseshwariDeviJi
+  originalSite = https://www.raseshwarideviji.org
+  donateNote = It is not how much we give, but how much love we put into giving.
+
+// Embedded tools (the 6 pages we must NOT rebuild — shown as iframes)
+embeds
+  blogExplorer = https://null.perchance.org/deviji-blogposts
+  satsang = https://null.perchance.org/deviji-yt-dashboard
+  upanishadsDb = https://null.perchance.org/upanishads-database
+  calendar = https://null.perchance.org/calender-deviji-final
+  study = https://null.perchance.org/study-dashboard
+  upasanaHall = https://jyotirajborah1108-max.github.io/upasana-sadhana-hall-bhawan/
