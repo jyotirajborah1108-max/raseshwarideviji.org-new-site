@@ -24,6 +24,13 @@ Hash-routed (`#/about`, `#/events`, …), responsive, no build step.
 
 Old embed machinery (`E`/`EMBT`/`embedPage()`/`mountEmbeds()`, main.pjs `embeds`) is deleted. The only iframe left anywhere is the YouTube-nocookie player inside the Satsang detail view.
 
+## Hostinger / standalone hosting (`dist/`, `.htaccess`)
+- `index.html` is a Perchance body-fragment (no doctype/head/charset). Served raw by a static host, browsers fall back to Latin-1 and every non-ASCII character breaks (`mā`→`mÄ`, `ṛ`→`rÃ`, `↗`→`ât'`, Devanagari/❁ garbled) — plus quirks mode, no viewport/title. The Perchance preview is unaffected (platform supplies the document shell).
+- Fix: `dist/index.html` is a build of the same sources as a complete standalone document (doctype at byte 0, `<meta charset="utf-8">`, viewport, title/SEO, `<base href="/">`, Google Fonts, combined styles, body, `window.root` shim with `lockedFromChapter = 11` + site contacts, then the original scripts in order; canonical URLs use `location.origin` instead of perchance.org). Zero `[...]` engine templates and zero `evaluateItem`/`{import}` remain; all asset refs are relative `src/...` / `./src/...`.
+- Rebuild: the builder lives in the agent session (reads `index.html`, splits links/styles/body/scripts, string-replaces the canonical line, syntax-checks each classic script with `new Function`, writes `dist/index.html`). Re-run it after any `index.html` change; `src/` edits need no rebuild (loaded live at runtime). Per-file check: doctype first, charset < 1024 bytes, `window.__DIST__` shim present.
+- Deployment (repo root = Hostinger web root): root `.htaccess` sets `AddDefaultCharset UTF-8` and `DirectoryIndex dist/index.html index.html`, so `/` serves the standalone doc and `/src/...` assets resolve. If `.htaccess`/DirectoryIndex is ignored, set the domain's index file to `dist/index.html` manually.
+- `shareLink()` in `src/upanishads/js/util.js` is origin-aware: `__DIST__` → real origin, Perchance → top-level generator URL.
+
 ## Design language (from `scratch/message-attachments/Raseshwari_Devi_Ji_Reimagined.tar.gz`)
 Reimagined-style tokens: cream `#FFF8EE` / paper `#FFFCF6`, saffron `#E67E22`, gold `#FFC85A`,
 ink `#1F1A14`, teal `#1E6B6B`, night `#140D06`. Fonts: **Fraunces** display + **Public Sans** body
