@@ -132,6 +132,9 @@
   .card p{margin:0;color:#4c4234;font-size:15.5px}
   .card .meta{font-family:"Public Sans",Arial,sans-serif;font-size:12.5px;color:var(--muted)}
   .card a.more{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;margin-top:auto;padding-top:6px;color:var(--saffron2)}
+  .card .pad .golinks{margin:0;font-size:15px;line-height:2.1}
+  .card .pad .golinks a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2);text-decoration:none;white-space:nowrap;padding:6px 8px;margin:-2px -2px;border-radius:8px}
+  .card .pad .golinks a:hover{text-decoration:none;background:#F8EDDC}
   .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.28);color:#FFF8EE;border-radius:30px;
     padding:44px 34px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:0 0 70px rgba(255,200,90,.14);font-family:Fraunces,Georgia,serif}
   .quote small{display:block;font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;margin-top:12px}
@@ -237,8 +240,10 @@
     footer.site .fin{grid-template-columns:1fr 1fr} .news{grid-template-columns:1fr}
   }
   @media(max-width:600px){ .grid.c3,.grid.c2,.grid.c4{grid-template-columns:1fr}
-    footer.site .fin{grid-template-columns:1fr} .hero{min-height:480px}
-    .hero .txt{padding:34px 22px 70px} .hero .pillars span{padding:8px 14px;font-size:12px}
+    footer.site .fin{grid-template-columns:1fr} .hero{min-height:0}
+    .hero .txt{padding:28px 20px 66px} .hero h1{font-size:32px} .hero p{font-size:16px}
+    .hero .btnrow{margin-top:16px} .hero .btn{padding:11px 22px;font-size:14px}
+    .hero .pillars{margin-top:14px} .hero .pillars span{padding:8px 14px;font-size:12px}
     .wideimg img{aspect-ratio:16/10} }
   /* ===== v2 world-class layer ===== */
   :root{--focus:#0b5fff}
@@ -256,7 +261,7 @@
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:170;background:var(--night);color:#FFF8EE;border:1px solid rgba(255,200,90,.45);border-radius:14px;padding:12px 20px;font-size:14px;font-family:"Public Sans",Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:min(92vw,560px);text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .crumbs{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted);margin:2px 0 12px}
-  .crumbs a{color:var(--saffron2);text-decoration:none}
+  .crumbs a{color:var(--saffron2);text-decoration:none;padding:6px 4px;margin:-2px 0}
   .crumbs a:hover{text-decoration:underline}
   #searchBtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,200,90,.45);background:rgba(255,200,90,.10);color:var(--gold);font-size:18px;cursor:pointer;flex:none;line-height:1}
   #searchBtn:hover{background:rgba(255,200,90,.22)}
@@ -741,6 +746,13 @@ window.__DIST__ = true;
       '<div class="btnrow"><a class="btn gold" href="#/events">Upcoming Events</a><a class="btn ghost" href="#/philosophy">Know More · Philosophy</a><a class="btn ghost" href="#/upanishads">Explore Upanishads</a></div>'+
       '<div class="pillars"><span>Bhakti</span><span>Vedanta</span><span>Seva</span></div></div>'+
       '<button class="cue" onclick="window.scrollTo({top:window.innerHeight,behavior:\'smooth\'})" aria-label="Scroll to explore"><b>﹀</b>Scroll to enter</button></div>'+
+      '<section class="block"><div class="sec-head"><h2>Find your way in</h2><div class="rule"></div><a href="#/sitemap">Full sitemap →</a></div>'+
+      '<div class="grid c4">'+
+      '<article class="card"><div class="pad"><span class="pill">Meet Devi Ji</span><h3>Her life &amp; mission</h3><p class="golinks"><a href="#/about">About</a> · <a href="#/childhood">Childhood</a> · <a href="#/preaching">Preaching</a> · <a href="#/foundation">BGSM</a> · <a href="#/guruji">Guruji</a> · <a href="#/philosophy">Philosophy</a></p></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Learn</span><h3>Upanishads &amp; study</h3><p class="golinks"><a href="#/upanishads">Upanishads hub</a> · <a href="#/katha-upanishad">Katha guide</a> · <a href="#/upanishads-database">Database</a> · <a href="#/study-dashboard">Study Dashboard</a> · <a href="#/blog-explorer">Blog Explorer</a></p></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Watch &amp; read</span><h3>Satsang &amp; blogs</h3><p class="golinks"><a href="#/satsang-sangrah">Satsang Sangrah</a> · <a href="#/blogs">Blogs</a> · <a href="#/library">Library</a> · <a href="#/manav-deh-ka-mahatva">Manav Deh</a></p></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Join</span><h3>Gather &amp; celebrate</h3><p class="golinks"><a href="#/events">Events</a> · <a href="#/calendar">Calendar · Panchang</a> · <a href="#/upasana-bhawan">Upasana Bhawan</a> · <a href="#/connect">Connect</a></p></div></article>'+
+      '</div></section>'+
       '<section class="block"><div class="sec-head"><h2>Events</h2><div class="rule"></div><a href="#/events">Event schedule →</a></div>'+
       '<div class="grid c3">'+
       '<article class="card"><div class="pad"><span class="pill">Upcoming</span><h3>Annual Sadhana Shivir 2025 · Ujjain</h3><div class="meta">19–25 May 2025 · Ujjain, Madhya Pradesh</div><p>Divine satsangs &amp; pravachans, naam sankirtan, personal guidance, maha-arati, abhishek and rare darshan moments at the sacred city of Ujjain.</p><a class="more" href="#/events">Explore and register →</a></div></article>'+
