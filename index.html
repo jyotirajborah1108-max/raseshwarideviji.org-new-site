@@ -52,47 +52,44 @@
   nav.desk .drop a span{display:block;font-size:12px;color:#D8CBB8}
   #burger{display:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#FFF8EE;border-radius:50%;
     font-size:18px;width:42px;height:42px;cursor:pointer}
-  #drawer{display:none;border:1px solid rgba(255,200,90,.25);background:#211B16;border-radius:22px;padding:10px 18px 18px;
+  #drawer{display:none;border:1px solid rgba(255,200,90,.25);background:#211B16;border-radius:20px;padding:10px 18px 18px;
     font-family:"Public Sans",Arial,sans-serif;font-size:15px;margin-top:8px;color:#FFF8EE}
   #drawer.open{display:block}
   #drawer a{display:block;padding:9px 4px;color:#FFF8EE;text-decoration:none;border-bottom:1px dashed rgba(255,200,90,.2)}
   #drawer .grp{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:12px 0 2px;font-weight:700}
   /* ---------- hero ---------- */
-  .hero{position:relative;border-radius:30px;overflow:hidden;margin:22px 0;box-shadow:0 28px 60px rgba(20,13,6,.40);
-    border:1px solid rgba(255,200,90,.25);min-height:520px;display:flex;align-items:flex-end;background:var(--night)}
+  .hero{position:relative;border-radius:20px;overflow:hidden;margin:22px 0;box-shadow:0 18px 44px rgba(20,13,6,.30);
+    border:1px solid rgba(255,200,90,.22);min-height:520px;display:flex;align-items:flex-end;background:var(--night)}
   .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
   .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,6,.62) 0%,rgba(20,13,6,.28) 45%,rgba(20,13,6,.90) 100%)}
   .hero .txt{position:relative;color:#FFF8EE;padding:60px 40px 46px;max-width:780px}
   .hero .kicker{display:flex;align-items:center;gap:12px;font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
-  .hero .kicker::before{content:"";width:40px;height:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-  .hero h1{font-size:clamp(38px,5.4vw,64px);margin:.35em 0 .3em;line-height:1.02;font-weight:500;text-shadow:0 14px 40px rgba(0,0,0,.65)}
+  .hero .kicker::before{content:"";width:40px;height:2px;background:var(--gold);border-radius:2px}
+  .hero h1{font-size:clamp(38px,5.4vw,64px);margin:.35em 0 .3em;line-height:1.02;font-weight:500;text-shadow:0 2px 18px rgba(0,0,0,.55)}
   .hero h1 .gold-text{font-style:italic}
   .hero p{font-size:18px;color:#EADDC8;max-width:640px}
-  .hero .goldrule{height:3px;width:160px;background:linear-gradient(90deg,var(--gold),transparent);box-shadow:0 0 24px var(--gold);margin:18px 0 4px;border-radius:2px}
+  .hero .goldrule{height:2px;width:160px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 4px;border-radius:2px}
   .pillars{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-  .pillars span{border:1px solid rgba(255,200,90,.45);background:rgba(20,13,6,.45);color:#FFE8AE;
-    border-radius:999px;padding:9px 20px;font-size:13px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px);animation:bob 5s ease-in-out infinite}
-  .pillars span:nth-child(2){animation-delay:.7s}.pillars span:nth-child(3){animation-delay:1.4s}
+  .pillars span{border:1px solid rgba(255,200,90,.4);background:rgba(20,13,6,.5);color:#FFE8AE;
+    border-radius:999px;padding:9px 20px;font-size:13px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px)}
   .cue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;
     background:none;border:0;cursor:pointer;color:#FFE8AE;font-family:"Public Sans",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
-  .cue b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,200,90,.7);
-    background:rgba(20,13,6,.5);color:var(--gold);font-size:18px;box-shadow:0 0 26px rgba(255,200,90,.45)}
-  .dots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-  .dots span{position:absolute;top:-4vh;border-radius:50%;background:rgba(255,232,174,.9);box-shadow:0 0 14px rgba(255,200,90,.8);animation:fall linear infinite}
+  .cue b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,200,90,.5);
+    background:rgba(20,13,6,.5);color:var(--gold);font-size:18px}
+  .dots{display:none}
   .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
   .btn{font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:15px;border-radius:999px;padding:13px 28px;cursor:pointer;
     text-decoration:none;display:inline-block;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .18s ease}
   .btn:hover{transform:scale(1.03)}
-  .btn.gold{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:0 0 38px rgba(255,200,90,.5)}
-  .btn.gold::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s ease-in-out infinite}
+  .btn.gold{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:0 10px 24px rgba(122,84,50,.30)}
   .btn.ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
-  .btn.maroon{background:var(--saffron);color:#fff;border-color:var(--saffron2);box-shadow:0 0 26px rgba(230,126,34,.45)}
+  .btn.maroon{background:var(--saffron);color:#fff;border-color:var(--saffron2);box-shadow:0 10px 24px rgba(122,31,31,.25)}
   .btn.line{background:transparent;color:var(--teal);border-color:var(--teal)}
-  .gold-text{background:linear-gradient(100deg,#FFE8AE 0%,#FFC85A 28%,#E67E22 52%,#FFF2C4 76%,#FFC85A 100%);
-    background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+  .gold-text{background:linear-gradient(100deg,#FFE8AE 0%,#FFC85A 45%,#E8963F 70%,#FFE8AE 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
   .reveal.in{opacity:1;transform:none}
-  .wideimg{border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0}
+  .wideimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0}
   .wideimg img{display:block;width:100%;aspect-ratio:21/7;object-fit:cover}
   @media(prefers-reduced-motion:reduce){
     .hero img.bg{animation:none}.reveal{opacity:1;transform:none;transition:none}
@@ -102,16 +99,16 @@
   section.block{margin:40px 0}
   .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
   .sec-head h2{font-size:clamp(30px,4vw,42px);margin:0;font-weight:500}
-  .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);min-width:60px;border-radius:2px;box-shadow:0 0 12px rgba(255,200,90,.5)}
+  .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);min-width:60px;border-radius:2px}
   .sec-head a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2)}
   .grid{display:grid;gap:20px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2{grid-template-columns:repeat(2,1fr)}
   .grid.c4{grid-template-columns:repeat(4,1fr)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
     box-shadow:0 4px 14px rgba(31,26,20,.06);display:flex;flex-direction:column;
-    transition:transform .25s ease,box-shadow .3s ease}
-  .card:hover{transform:translateY(-6px);box-shadow:0 34px 70px rgba(20,13,6,.20)}
+    transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,13,6,.14);border-color:#E4CFA8}
   .card img{width:100%;height:200px;object-fit:cover;display:block;background:var(--cream2)}
   .card .pad{padding:22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
   .pill{font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;background:#FFF3D9;border:1px solid #F0D9AE;
@@ -123,11 +120,11 @@
   .card .pad .golinks{margin:0;font-size:15px;line-height:2.1}
   .card .pad .golinks a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2);text-decoration:none;white-space:nowrap;padding:6px 8px;margin:-2px -2px;border-radius:8px}
   .card .pad .golinks a:hover{text-decoration:none;background:#F8EDDC}
-  .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.28);color:#FFF8EE;border-radius:30px;
-    padding:44px 34px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:0 0 70px rgba(255,200,90,.14);font-family:Fraunces,Georgia,serif}
+  .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:20px;
+    padding:44px 34px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:0 18px 44px rgba(20,13,6,.28);font-family:Fraunces,Georgia,serif}
   .quote small{display:block;font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;margin-top:12px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px;text-align:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 10px;text-align:center}
   .stat b{font-size:34px;color:var(--saffron2);display:block;font-family:Fraunces,Georgia,serif;font-weight:600}
   .stat span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)}
   .ashrams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -136,12 +133,31 @@
   .ashram h3{margin:.2em 0;font-size:21px}
   .ashram p{font-size:14px;color:var(--muted)}
   .page-hero{background:linear-gradient(180deg,var(--paper),var(--cream2));border:1px solid var(--line);
-    border-top:4px solid var(--gold);border-radius:24px;padding:38px 34px;margin:22px 0;box-shadow:var(--shadow)}
+    border-top:4px solid var(--gold);border-radius:20px;padding:38px 34px;margin:22px 0;box-shadow:var(--shadow)}
   .page-hero h1{margin:0 0 6px;font-size:clamp(30px,4vw,44px);font-weight:500}
   .page-hero p{margin:0;color:#4c4234;max-width:70ch}
-  .prose{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px 30px;box-shadow:0 4px 14px rgba(31,26,20,.05)}
+  .prose{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 30px;box-shadow:0 4px 14px rgba(31,26,20,.05)}
   .prose p{max-width:75ch;color:#3d332a}
   .prose h3{font-size:24px;margin:1.4em 0 .4em}
+  /* ---------- trust / authority layer ---------- */
+  .trustbar{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)}
+  .trustbar b{color:var(--ink)} .trustbar .dot{width:4px;height:4px;border-radius:50%;background:var(--gold2);flex:none}
+  .trustgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .trustgrid .tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .trustgrid .tcard b{display:block;font-size:16px;margin-bottom:4px}
+  .trustgrid .tcard p{margin:0;font-size:13.5px;color:#4c4234;font-family:"Public Sans",Arial,sans-serif}
+  .citebox{background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:#4c4234}
+  .citebox code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px;white-space:normal}
+  .covtable{width:100%;border-collapse:collapse;font-family:"Public Sans",Arial,sans-serif;font-size:14px;margin:12px 0}
+  .covtable td,.covtable th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .covtable th{background:#F8EDDC}
+  .faqbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;margin-bottom:10px}
+  .covwrap{overflow-x:auto;margin:12px -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+  .covwrap .covtable{margin:0;min-width:560px}
+  .faqbox b{display:block;margin-bottom:4px}
+  .faqbox span{font-family:"Public Sans",Arial,sans-serif;font-size:14.5px;color:#3d332a}
+  @media(max-width:960px){.trustgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.trustgrid{grid-template-columns:1fr}}
   .two{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
   .side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px}
   .side h3{margin-top:0;font-size:21px}
@@ -192,7 +208,7 @@
   .qhead span{font-family:"Public Sans",Arial,sans-serif;font-size:11.5px;opacity:.75;letter-spacing:2px;text-transform:uppercase}
   .qhead b{font-family:Fraunces,Georgia,serif;font-size:31px;display:block;line-height:1.1}
   .mvgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-  .mv{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.30);color:#FFF8EE;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 0 60px rgba(255,200,90,.12)}
+  .mv{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:20px;padding:30px 22px;text-align:center}
   .mv b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;display:block;line-height:1.2;color:var(--gold)}
   .mv span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;display:block;margin-top:8px}
   .storyPt{background:#F8EDDC;border:1px solid var(--line);border-radius:10px;padding:10px 14px;
@@ -201,15 +217,15 @@
   .tl p{margin:0 0 14px}
   @media(max-width:700px){.mvgrid{grid-template-columns:1fr}}
   /* newsletter + footer */
-  .news{background:linear-gradient(135deg,#1E6B6B,#144E4E);border:1px solid rgba(255,200,90,.30);border-radius:32px;padding:36px 32px;
-    display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;box-shadow:0 0 70px rgba(30,107,107,.35)}
-  .news h2{color:#fff}
-  .news p{color:#D7EDEB !important}
-  .news label{color:#D7EDEB !important}
-  .news input[type=email]{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;
-    font-size:16px;font-family:"Public Sans",Arial,sans-serif;background:rgba(255,255,255,.10);color:#fff}
-  .news input[type=email]::placeholder{color:#BFD9D6}
-  .news input[type=email]:focus{outline:2px solid #fff}
+  .news{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px 32px;
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;box-shadow:0 4px 14px rgba(31,26,20,.06)}
+  .news h2{color:var(--ink)}
+  .news p{color:var(--muted) !important}
+  .news label{color:var(--muted) !important}
+  .news input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:16px;font-family:"Public Sans",Arial,sans-serif;background:#fff;color:var(--ink)}
+  .news input[type=email]::placeholder{color:var(--muted)}
+  .news input[type=email]:focus{outline:2px solid var(--saffron2)}
   footer.site{margin-top:44px;border-top:1px solid rgba(255,200,90,.25);background:var(--night);color:#e9dcc4}
   footer.site .fin{max-width:1180px;margin:0 auto;padding:34px 18px 10px;display:grid;
     grid-template-columns:1.3fr 1fr 1fr 1fr;gap:22px}
@@ -317,34 +333,30 @@
   .hero{border-color:rgba(224,163,135,.4)}
   .hero .veil{background:linear-gradient(180deg,rgba(32,16,22,.58) 0%,rgba(20,13,6,.26) 45%,rgba(20,13,6,.88) 100%)}
   .hero .kicker,.qhead span{font-family:var(--seriff);font-style:italic;font-size:16px;letter-spacing:.22em;text-transform:none}
-  .hero h1 .gold-text,.gold-text{font-family:var(--seriff);font-style:italic;font-weight:600;background:linear-gradient(100deg,#FFE8AE 0%,#EFC9A8 26%,#E59AA8 48%,#FFE8AE 70%,#EFC9A8 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .goldrule{background:linear-gradient(90deg,var(--gold),var(--rose),transparent);box-shadow:0 0 24px rgba(217,154,166,.7)}
+  .hero h1 .gold-text,.gold-text{font-family:var(--seriff);font-style:italic;font-weight:600}
+  /* restrained gold rules (no glow, no flower, no rose) */
   .hero .pillars span{border-color:rgba(224,163,135,.55);background:rgba(32,16,22,.45)}
-  .sec-head .rule{position:relative;overflow:visible;background:linear-gradient(90deg,var(--gold),rgba(183,110,121,.6),transparent)}
-  .sec-head .rule::after{content:"\2761";position:absolute;left:2px;top:50%;transform:translateY(-58%);color:var(--rose);background:var(--cream);padding:0 7px;font-size:13px}
-  .quote{font-family:var(--seriff);font-style:italic;font-weight:500;font-size:clamp(22px,2.8vw,29px);background:linear-gradient(150deg,#2B1A10,#140D06 60%,#2A1420);border-color:rgba(224,163,135,.38);box-shadow:0 0 80px rgba(224,163,135,.16),inset 0 0 60px rgba(183,110,121,.08)}
+  /* (sec-head rule: base gold rule applies) */
+  .quote{font-family:var(--seriff);font-style:italic;font-weight:500;font-size:clamp(22px,2.8vw,29px);background:linear-gradient(150deg,#2B1A10,#140D06 60%,#241019)}
   .quote small{font-family:var(--seriff);font-style:italic;font-size:17px}
   .mv{background:linear-gradient(150deg,#2B1A10,#140D06 60%,#26111D);border-color:rgba(224,163,135,.38)}
   .mv b{font-family:var(--seriff);font-style:italic;font-weight:600}
   .votd{border-color:rgba(224,163,135,.4)}
   .votd .vk{font-family:var(--seriff);font-style:italic}
   .votd span{font-family:var(--seriff);font-style:italic;font-size:14px;letter-spacing:.28em}
-  .page-hero{background:linear-gradient(180deg,#FFFCF6,#F9E9DC);border-color:#EBD3BC;border-top-color:transparent;border-radius:26px;position:relative}
-  .page-hero::before{content:"";position:absolute;top:-1px;left:26px;right:26px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--rose) 50%,var(--gold) 78%,transparent)}
-  .card{border-radius:30px;border-color:#EDD9C2;box-shadow:0 6px 22px rgba(122,84,50,.09)}
-  .card::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--rose),var(--gold),transparent)}
-  .card:hover{box-shadow:0 30px 60px rgba(183,110,121,.22)}
-  .pill{background:#FBEFE4;border-color:#EAC9A8;color:#8a5a2b;letter-spacing:.05em}
+  .page-hero{background:linear-gradient(180deg,#FFFCF6,#F9E9DC);border-color:#EBD3BC;border-top-color:transparent;border-radius:20px;position:relative}
+  .page-hero::before{content:"";position:absolute;top:-1px;left:26px;right:26px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold) 75%,transparent)}
+  .card{border-radius:20px;border-color:#EDD9C2;box-shadow:0 6px 22px rgba(122,84,50,.09)}
+  .card:hover{box-shadow:0 18px 40px rgba(20,13,6,.14)}
   .stat b{font-family:var(--seriff);font-style:italic;font-weight:600}
   .journeynav b{font-family:var(--seriff);font-style:italic;font-weight:600}
-  .btn.gold{background:linear-gradient(135deg,#FFD98A,#E8A85C 55%,#D99AA6);color:#3A2410;border-color:transparent;box-shadow:0 12px 32px rgba(217,154,166,.45)}
   .btn.maroon{background:linear-gradient(135deg,#E98A3D,#C05F16);border-color:#A94E12}
   .btn.line{border-color:#D9A98F}
-  .prose{border-radius:26px;border-color:#EBD5BE}
+  .prose{border-radius:20px;border-color:#EBD5BE}
   .side{border-radius:18px;border-color:#EBD5BE}
   .news{border-color:rgba(224,163,135,.4)}
   .upil.on{background:linear-gradient(135deg,#2A1A0A,#3A1B26);border-color:var(--night)}
-  .vedtile.on{box-shadow:0 0 26px rgba(217,154,166,.5)}
+  .vedtile.on{box-shadow:0 12px 30px rgba(122,84,50,.28)}
   #progress{background:linear-gradient(90deg,var(--gold),var(--rose))}
   #toTop{border-color:rgba(224,163,135,.6)}
   #toast{border-color:rgba(224,163,135,.5)}
@@ -740,7 +752,7 @@
     "/events": function(){ return ''+
       '<div class="page-hero"><h1>Events · Event Schedule</h1><p>Shivirs, yatras, discourses and celebrations — open for all age groups. Prior registration is mandatory for residential shivirs.</p></div>'+
       '<section class="block"><div class="sec-head"><h2>Upcoming &amp; recent</h2><div class="rule"></div></div><div class="grid c2">'+
-      '<article class="card"><div class="pad"><span class="pill">Annual Sadhana Shivir 2025 · Ujjain</span><h3>19–25 May 2025 · Ujjain, MP</h3><p>🌺 Radhe Radhe 🌺 — divine satsangs &amp; pravachans, naam sankirtan, personal guidance, maha-arati, abhishek, yatra &amp; seva opportunities, rare darshan. “Sadhana hi jeevan hai. Bhakti hi param lakshya hai.” Contact: +91 8280342310 · contactus@bgsm.org</p><a class="more" href="#/connect">Register via Connect →</a></div></article>'+
+      '<article class="card"><div class="pad"><span class="pill">Annual Sadhana Shivir 2025 · Ujjain</span><h3>19–25 May 2025 · Ujjain, MP</h3><p>Radhe Radhe — divine satsangs &amp; pravachans, naam sankirtan, personal guidance, maha-arati, abhishek, yatra &amp; seva opportunities, rare darshan. “Sadhana hi jeevan hai. Bhakti hi param lakshya hai.” Contact: +91 8280342310 · contactus@bgsm.org</p><a class="more" href="#/connect">Register via Connect →</a></div></article>'+
       '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit · Janjgir 2026</span><h3>Sep 25 – Oct 11, 2026 · Chhattisgarh</h3><p>A unique philosophical discourse series by Pujaniya Devi Ji — the profound wisdom of the Upanishads for modern seekers, with three special sessions Oct 9–11.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/upanishad-gyanamrit-janjgir-chhattisgarh-2026">Report ↗</a></div></article>'+
       '<article class="card"><div class="pad"><span class="pill">Upanishad Gyanamrit · Rohtak 2026</span><h3>2026 · Haryana</h3><p>The Gyanamrit yatra continues in the north — discourses, meditation and satsang.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/rohtak-upanishad-gyanamrit-2026">Details ↗</a></div></article>'+
       '<article class="card"><div class="pad"><span class="pill">Rath Yatra Shivir · Puri 2026</span><h3>Four days of devotion at Puri</h3><p>Jagannath Ji\'s car festival as sadhana — darshan, kirtan, seva in the holy dham.</p><a class="more" target="_blank" rel="noopener" href="'+ORIG+'/post/rath-yatra-shivir-2026-four-days-of-devotion-at-puri">Report ↗</a></div></article></div></section>'+
@@ -795,6 +807,7 @@
       '<div class="pillars"><span>Question</span><span>Dialogue</span><span>Realisation</span></div></div>'+
       '<button class="cue" onclick="window.scrollTo({top:window.innerHeight,behavior:\'smooth\'})" aria-label="Scroll to explore"><b>﹀</b>Scroll to enter</button></div>'+
       '<div class="stats"><div class="stat"><b>108</b><span>Upanishads in tradition</span></div><div class="stat"><b>13</b><span>main gateways</span></div><div class="stat"><b>4</b><span>great sayings</span></div><div class="stat"><b>1</b><span>question: Who am I?</span></div></div>'+
+      '<div class="trustbar" aria-label="Why you can trust this guide"><b>Edited by Braj Gopika Seva Mission</b><span class="dot"></span><span>Lineage: Jagadguru Shri Kripalu Ji Maharaj \u2192 H. H. Raseshwari Devi Ji</span><span class="dot"></span><span>Sanskrit from public-domain printed editions</span><span class="dot"></span><span>English compared across 3 translations</span><span class="dot"></span><span>Last reviewed Dec 2026</span></div>'+
       '<section class="block"><div class="prose"><h3 style="margin-top:0">“Sitting down near”</h3>'+
       '<p>That is what the word means — <i>upa</i> (near) + <i>ni</i> (down) + <i>shad</i> (sit): the student settling at the teacher’s feet. No lecture hall, no pulpit. A question, asked honestly, and an answer earned. The German philosopher Schopenhauer kept a copy by his bed and called the Upanishads the most elevating reading in the world.</p></div></section>'+
       '<section class="block"><div class="sec-head"><h2>First, what each thing is</h2><div class="rule"></div></div>'+
@@ -805,6 +818,16 @@
       '<p><b>1. Hymns</b> — collections of verses praising nature and the gods (Agni, Indra, Surya and others), sung and chanted.<br><b>2. Ritual manuals</b> — prose instructions for the priests: which verse to say, when, while doing what in the sacrifice.<br><b>3. Forest teachings</b> — for those who retired to the forest: less ritual, more reflection on what the sacrifice means inwardly.<br><b>4. Philosophy (the Upanishads)</b> — sitting at the very end, which is why they are also called <b>Vedanta, “the end of the Veda.”</b></p>'+
       '<h3>The helper sciences: Upavedas and Vedangas</h3>'+
       '<p>Two more sets of texts grew around the Vedas. The four <b>Upavedas</b> are applied sciences — healing (Ayurveda), warfare and statecraft (Dhanurveda), music and the arts (Gandharvaveda), architecture and craft (Shilpaveda) — each traditionally linked to one Veda. The six <b>Vedangas</b> (“limbs of the Veda”) are helper subjects for studying it correctly: pronunciation, ritual procedure, grammar, word meanings, poetic metre, and astronomy for timing the rites. Later, the same truths were retold as stories in the Ramayana, Mahabharata and Puranas.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Why you can trust this guide</h2><div class="rule"></div><a href="#/upanishads-database">sources \u2192</a></div>'+
+      '<div class="trustgrid">'+
+      '<div class="tcard"><b>Living lineage</b><p>Taught from Jagadguru Shri Kripalu Ji Maharaj through H. H. Raseshwari Devi Ji and BGSM \u2014 not assembled from random web pages.</p></div>'+
+      '<div class="tcard"><b>Checkable sources</b><p>Every Sanskrit line follows a named public-domain printed edition. Every English line names its translator. Full list in the Database Sources tab.</p></div>'+
+      '<div class="tcard"><b>Three translations, side by side</b><p>Hume (1921) for all thirteen, M\u00fcller (1879\u201384) for twelve, Paramananda (1919) for Isha, Kena and Katha \u2014 compare, don\u2019t take our word.</p></div>'+
+      '<div class="tcard"><b>No AI invention</b><p>Summaries are short human glosses. Verse numbers were checked against the printed texts. Mistakes are corrected \u2014 write via <a href="#/connect">Connect</a>.</p></div>'+
+      '</div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Sources \u0026 method, in brief</h2><div class="rule"></div></div>'+
+      '<div class="prose"><p>The Database carries the Devanagari of all 13 principal Upanishads with word-by-word English, plus complete published translations to compare. Sanskrit follows the received printed editions named in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a> (Anandashrama series and other 19th-century Indian press editions, all public-domain, each linked to a free scan). Verse labels use the standard chapter scheme (Katha adhyaya.valli.verse; Brihadaranyaka adhyaya.brahmana.verse) and were checked line by line \u2014 but numbering differs between books, so always compare the verse itself, not just its number.</p>'+
+      '<p>Dates are given as Early, Middle or Late (roughly 700\u2013500 BCE for the great prose texts, later for verse texts), following the broad scholarly consensus. The four \u201cgreat sayings\u201d are a later Advaita teaching convention; this site labels each source so you can see which are classical and which are added in their spirit.</p></div></section>'+
       '<section class="block"><div class="sec-head"><h2>Four lines that shook the world</h2><div class="rule"></div></div>'+
       '<div class="mvgrid">'+
       '<div class="mv"><b>“Thou art That”</b><span>Chandogya 6 · a father to his son Shvetaketu</span></div>'+
@@ -848,7 +871,33 @@
       '<div class="grid c2">'+POSTS.filter(function(p){return p.c==="The Upanishads"}).slice(0,4).map(postCard).join("")+'</div></section>'+
       '<section class="block"><div class="sec-head"><h2>Upanishads Database</h2><div class="rule"></div><a href="#/upanishads-database">full screen →</a></div>'+
       '<p style="font-family:"Public Sans",Arial,sans-serif;color:var(--muted)">The original Sanskrit of the 13 main Upanishads, key verses with word-by-word English, the great sayings, glossary and timeline.</p>'+
-      '<p><a class="btn maroon" href="#/upanishads-database">Open Upanishads Database</a></p></section>';
+      '<p><a class="btn maroon" href="#/upanishads-database">Open Upanishads Database</a></p>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Sanskrit from named public-domain printed editions \u00b7 English: Hume (1921) for all 13, M\u00fcller (1879\u201384) for 12, Paramananda (1919) for Isha, Kena, Katha \u00b7 Full method in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a>.</p></section>'+
+      '<section class="block"><div class="sec-head"><h2>Complete coverage: all thirteen</h2><div class="rule"></div></div>'+
+      '<div class="prose" style="padding:18px 20px"><div class="covwrap"><table class="covtable"><thead><tr><th>Upanishad</th><th>Veda</th><th>In the Database</th></tr></thead><tbody>'+
+      '<tr><td>Isha</td><td>Shukla Yajurveda</td><td>Sanskrit + 3 translations + key verses</td></tr>'+
+      '<tr><td>Kena</td><td>Samaveda</td><td>Sanskrit + 3 translations + key verses</td></tr>'+
+      '<tr><td>Katha</td><td>Krishna Yajurveda</td><td>Sanskrit + 3 translations + <a href="#/katha-upanishad">full guide</a></td></tr>'+
+      '<tr><td>Prashna</td><td>Atharvaveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Mundaka</td><td>Atharvaveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Mandukya</td><td>Atharvaveda</td><td>Sanskrit + Hume + key verses</td></tr>'+
+      '<tr><td>Taittiriya</td><td>Krishna Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Aitareya</td><td>Rigveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Chandogya</td><td>Samaveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Brihadaranyaka</td><td>Shukla Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Shvetashvatara</td><td>Krishna Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Kaushitaki</td><td>Rigveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '<tr><td>Maitri (Maitrayani)</td><td>Krishna Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
+      '</tbody></table></div><p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Nothing is \u201ccoming soon\u201d: all thirteen are readable verse-by-verse today. Start anywhere; the three reading paths above order them for you.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>How to cite \u0026 corrections</h2><div class="rule"></div></div>'+
+      '<div class="citebox"><b>How to cite this hub.</b> Braj Gopika Seva Mission, \u201cThe Upanishads,\u201d H. H. Raseshwari Devi Ji \u2014 Official Site, last reviewed Dec 2026. For a verse, cite the text and translator you used, e.g. Katha 1.2.18, tr. Hume (1921), as displayed in the Database reader.'+
+      '<code>BGSM (Dec 2026). The Upanishads hub. https://raseshwarideviji.com/upanishads \u2014 Sanskrit per named printed editions; English per Hume / M\u00fcller / Paramananda as labelled.</code>'+
+      '<p style="margin:10px 0 0">Found a wrong number, reading or translation? Check it against the scan named in <a href="#/upanishads-database/sources">Sources</a> and tell us through <a href="#/connect">Connect</a> \u2014 corrections are folded back into the next revision.</p></div></section>'+
+      '<section class="block"><div class="sec-head"><h2>Upanishads \u2014 questions people ask</h2><div class="rule"></div></div>'+
+      '<div class="faqbox"><b>Which translation should I trust?</b><span>None alone. Read Hume for closeness, M\u00fcller for literal Vedic movement, Paramananda (where available) for readability \u2014 then check the Sanskrit. That is why the reader keeps a version switch on every text.</span></div>'+
+      '<div class="faqbox"><b>Why do verse numbers differ between books?</b><span>Numbering is a convention, not a fact. Editors divide the same text differently. This site follows the edition it displays and checked each label; when comparing with a printed book, match the verse itself.</span></div>'+
+      '<div class="faqbox"><b>I am new. Where do I actually start?</b><span>Read Nachiketa\u2019s story in the <a href="#/katha-upanishad">Katha guide</a> (30 minutes), then Isha v.1 in the Database, then Mandukya\u2019s twelve verses. One text at a time beats skimming all thirteen.</span></div>'+
+      '<div class="faqbox"><b>May I quote or share this?</b><span>Yes \u2014 share any page link freely. Sanskrit and the three translations are public-domain; our own plain-English glosses ask only for attribution and a link back.</span></div></section>';
     },
     "/manav-deh-ka-mahatva": function(){ return ''+
       '<div class="page-hero"><h1>Manav Deh Ka Mahatva</h1><p>Why human life is so precious — a spiritual perspective you cannot ignore.</p></div>'+
@@ -860,7 +909,7 @@
       '<article class="prose" style="margin:22px 0 6px" itemscope itemtype="https://schema.org/Article">'+
       '<p class="pill">Katha branch · Krishna Yajurveda · also spelled Katho / Kathopanishad</p>'+
       '<h1 style="font-size:clamp(30px,4vw,44px);margin:.2em 0" itemprop="headline">Katha Upanishad (Katho Upanishad): Story, Verses and Teaching</h1>'+
-      '<p style="color:var(--muted);font-family:"Public Sans",Arial,sans-serif;font-size:14px">By H. H. Raseshwari Devi Ji · Braj Gopika Seva Mission · Krishna Yajurveda, Katha branch · 2 books · 6 sections · 119 verses · <span itemprop="datePublished" content="2026-04-01">Companion to the <a target="_blank" rel="noopener" href="'+ORIG+'/post/katha-upanishad-story-translation-life-lessons">original article ↗</a></span></p>'+
+      '<p style="color:var(--muted);font-family:"Public Sans",Arial,sans-serif;font-size:14px">By H. H. Raseshwari Devi Ji · Braj Gopika Seva Mission · Reviewed Dec 2026 · About 30 min read · Krishna Yajurveda, Katha branch · 2 books · 6 sections · 119 verses · <span itemprop="datePublished" content="2026-04-01">Companion to the <a target="_blank" rel="noopener" href="'+ORIG+'/post/katha-upanishad-story-translation-life-lessons">original article ↗</a></span> · <span itemprop="dateModified" content="2026-12-11">Last updated Dec 2026</span></p>'+
       '<p itemprop="description"><b>In short:</b> the <b>Katha Upanishad</b> — also written <b>“katho upanishad”</b> — is a dialogue between a boy, <b>Nachiketa</b>, and <b>Death himself (Yama)</b>: what happens after we die, what the Self is, and how to realise it. It belongs to the Krishna Yajurveda and gives us the famous chariot image, the call <i>“arise, awake,”</i> and the teaching that the Self is never born and never dies.</p>'+
       '<nav style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0"><b>Contents:</b> '+
       'the story · the six sections · six key verses · practice · devotion · <a href="#/upanishads-database">verses in the Database</a> · questions &amp; answers</nav><div class="shareRow"><button class="vcopy" data-action="share">Share this guide</button><button class="vcopy" data-action="copy-verses">Copy key verses</button><button class="vcopy" data-action="goto" data-target="s-faq">Jump to Q&amp;A</button></div><nav class="tocbox" aria-label="On this page"><b>On this page:</b> <button class="vcopy" data-action="goto" data-target="s-story">Story</button> <button class="vcopy" data-action="goto" data-target="s-sections">Sections</button> <button class="vcopy" data-action="goto" data-target="s-verses">Verses</button> <button class="vcopy" data-action="goto" data-target="s-practice">Practice</button> <button class="vcopy" data-action="goto" data-target="s-devotion">Devotion</button> <button class="vcopy" data-action="goto" data-target="s-further">Study</button></nav>'+
@@ -901,7 +950,9 @@
       '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What happens after death, according to it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The body dies; the Self does not (1.2.18). Those who do not know pass on shaped by their knowledge and desires; the one who knows the all-present Self reaches lasting peace (2.2–2.3).</span></div>'+
       '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Where should I begin?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Read the first section for the story. Learn 1.2.20, 1.3.3–4 and 1.3.14 by heart. Then study the text with a teacher. The <a href="#/upanishads-database">Database</a> gives the original Sanskrit with word-by-word English; the <a href="#/blog-explorer">Blog Explorer</a> has Devi Ji’s talks.</span></div>'+
       '</div>'+
-      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Sources: the Krishna Yajurveda, Katha branch (standard edition; Sanskrit text as at SanskritDocuments.org); translations compared with Gambhirananda and Radhakrishnan; the devotional reading follows Jagadguru Shri Kripalu Ji Maharaj as taught by H. H. Raseshwari Devi Ji. Verse numbers follow the standard edition.</p>'+
+      '<div class="citebox" style="margin-top:14px"><b>Sources \u0026 how this guide was made.</b> Sanskrit: the received Katha text per the Anandashrama printed edition named in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a> (public-domain scan linked there). English: Hume (1921), M\u00fcller (1879\u201384) and Paramananda (1919) compared verse by verse in the Database reader; the plain-English renderings above are short human glosses, not a new translation. Devotional reading follows Jagadguru Shri Kripalu Ji Maharaj as taught by H. H. Raseshwari Devi Ji. No AI was used to write or translate anything. Verse labels follow the standard adhyaya.valli.verse scheme and were checked \u2014 numbering differs between books, so compare the verse itself.'+
+      '<code>Katha Upanishad guide. BGSM, reviewed Dec 2026. Sanskrit per Anandashrama ed.; English per Hume / M\u00fcller / Paramananda as labelled in the Database reader.</code>'+
+      '<p style="margin:10px 0 0">Spotted a mistake? Check the scan in <a href="#/upanishads-database/sources">Sources</a> and report it via <a href="#/connect">Connect</a> \u2014 every correction improves the next revision.</p></div>'+
       '<p><a class="btn maroon" href="#/upanishads-database">Study verses in the Database</a> <a class="btn line" href="#/upanishads">← All Upanishads</a></p>'+
       '</article>';
     },
@@ -948,7 +999,12 @@
   };
 
   var TITLES = {"/home":"H.H. Raseshwari Devi Ji | Official Site","/about":"About Raseshwari Devi Ji","/childhood":"Childhood & Pre-Renunciation","/preaching":"Initiation & Preaching","/foundation":"Founding BGSM","/empowerment":"Philanthropy & Empowerment","/guruji":"Guruji's Presence in Braj Gopika Dham","/philosophy":"Devi Ji's Philosophy","/events":"Events","/upasana-bhawan":"Upasana Bhawan","/upanishads":"Explore the Upanishads","/katha-upanishad":"Katha Upanishad (Katho Upanishad): Story, Verses and Teaching | Raseshwari Devi Ji","/manav-deh-ka-mahatva":"Manav Deh Ka Mahatva","/upanishads-database":"Upanishads Database","/blogs":"Blogs","/blog-explorer":"Blog Explorer","/calendar":"Devi Ji's Calendar","/panchang":"Hindu Calendar - Daily Panchang","/satsang-sangrah":"Satsang Sangrah (YT)","/library":"Library","/study-dashboard":"Study Dashboard","/connect":"Get in Touch","/careers":"Careers","/sitemap":"Sitemap","/terms-conditions":"Terms & Conditions","/privacy-policy":"Privacy Policy","/cookie-policy":"Cookie Policy"};
-  var DESCS = {"/home":"Authentic Upanishadic wisdom, satsang and sadhana with H. H. Raseshwari Devi Ji \u2014 following Jagadguru Shri Kripalu Ji Maharaj. Events, Upanishads, blogs, calendar and library.","/about":"About H. H. Raseshwari Devi Ji \u2014 famous spiritual mentor of India, 35+ years of Shri Krishna Bhakti, 500+ discourses, Braj Gopika Seva Mission.","/childhood":"Childhood and pre-renunciation years of Raseshwari Devi Ji \u2014 the prophecy at 21 days old, Bhilai, education and surrender to Shri Kripalu Ji Maharaj.","/preaching":"Initiation and preaching since 1989 \u2014 from Durg to 150+ centres across 130 cities and overseas, carrying Shri Kripalu Ji Maharaj\u2019s message.","/foundation":"Founding of Braj Gopika Seva Mission (1998) \u2014 Braj Gopika Dham, Jagadguru Kripalu Dham Puri, Bhakti Dham Nabadwip and Kripalu Kunj Darjeeling.","/empowerment":"Philanthropy and empowerment through BGSM \u2014 seva, education, youth and women\u2019s upliftment, Bal Sanskar and Sadhana Shivirs.","/guruji":"Guruji\u2019s presence in Braj Gopika Dham \u2014 Jagadguru Shri Kripalu Ji Maharaj\u2019s visits, blessings and the monuments of divine love.","/philosophy":"Devi Ji\u2019s philosophy \u2014 the authentic manual for human life from Sanatan Dharma, simplified by Jagadguru Shri Kripalu Ji Maharaj.","/events":"Events and event schedule \u2014 Sadhana Shivirs, Upanishad Gyanamrit yatras, Rath Yatra, Janmashtami; registration via Connect.","/upasana-bhawan":"Upasana Bhawan \u2014 integrated Yoga, Meditation and Cultural Education Centre: meditation hall, yoga, music, library, kitchen and stay.","/upanishads":"Explore the Upanishads with H. H. Raseshwari Devi Ji: texts, translations, Katha, Isha, Mundaka and more \u2014 story, verses, commentary and study tools.","/katha-upanishad":"Katha Upanishad (also written Katho Upanishad): Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, FAQ.","/manav-deh-ka-mahatva":"Manav Deh Ka Mahatva \u2014 why this human birth is precious: sadhana, karma and rebirth, ethics and the purpose of life.","/upanishads-database":"Upanishads Database: the original Sanskrit of the 13 main Upanishads with word-by-word English, the great sayings, glossary and the concept timeline.","/blogs":"Blogs by H. H. Raseshwari Devi Ji and BGSM \u2014 teachings for daily life, Upanishadic wisdom and reports from yatras and shivirs.","/blog-explorer":"Blog Explorer \u2014 Devi Ji\u2019s digital archive: every article with full text, search, filters and a reader, live-synced with the original site.","/calendar":"Devi Ji\u2019s calendar \u2014 programs, shivirs and yatras on the month grid, with Panchang and festival overlays.","/panchang":"Daily Hindu Panchang and muhurat \u2014 tithi, nakshatra, yoga, karana, sunrise and moon, Vikram and Shaka samvat, computed live in your browser.","/satsang-sangrah":"Satsang Sangrah \u2014 the complete discourse library of @RaseshwariDeviJi: searchable bilingual discourses, playlists, shorts and learning paths.","/library":"Library \u2014 watch selected playlists, read books by Devi Ji including An Unfinished Pursuit, and listen to bhajans and kirtans.","/study-dashboard":"Study Dashboard \u2014 read An Unfinished Pursuit chapter by chapter, with full-text search, read-aloud and printed pages, right here on this site","/connect":"Connect with Braj Gopika Seva Mission \u2014 ashrams, contact, social wall and yearly calendar.","/careers":"Careers and seva opportunities with BGSM \u2014 content, video, events, teaching and ashram operations.","/sitemap":"Every page on this site in one place.","/terms-conditions":"Terms and conditions for using this site and its embedded dashboards.","/privacy-policy":"Privacy policy \u2014 what we store, on-device preferences, and how to reach us.","/cookie-policy":"Cookie policy \u2014 minimal on-device storage, no advertising cookies."};
+  var DESCS = {"/home":"Authentic Upanishadic wisdom, satsang and sadhana with H. H. Raseshwari Devi Ji \u2014 following Jagadguru Shri Kripalu Ji Maharaj. Events, Upanishads, blogs, calendar and library.","/about":"About H. H. Raseshwari Devi Ji \u2014 famous spiritual mentor of India, 35+ years of Shri Krishna Bhakti, 500+ discourses, Braj Gopika Seva Mission.","/childhood":"Childhood and pre-renunciation years of Raseshwari Devi Ji \u2014 the prophecy at 21 days old, Bhilai, education and surrender to Shri Kripalu Ji Maharaj.","/preaching":"Initiation and preaching since 1989 \u2014 from Durg to 150+ centres across 130 cities and overseas, carrying Shri Kripalu Ji Maharaj\u2019s message.","/foundation":"Founding of Braj Gopika Seva Mission (1998) \u2014 Braj Gopika Dham, Jagadguru Kripalu Dham Puri, Bhakti Dham Nabadwip and Kripalu Kunj Darjeeling.","/empowerment":"Philanthropy and empowerment through BGSM \u2014 seva, education, youth and women\u2019s upliftment, Bal Sanskar and Sadhana Shivirs.","/guruji":"Guruji\u2019s presence in Braj Gopika Dham \u2014 Jagadguru Shri Kripalu Ji Maharaj\u2019s visits, blessings and the monuments of divine love.","/philosophy":"Devi Ji\u2019s philosophy \u2014 the authentic manual for human life from Sanatan Dharma, simplified by Jagadguru Shri Kripalu Ji Maharaj.","/events":"Events and event schedule \u2014 Sadhana Shivirs, Upanishad Gyanamrit yatras, Rath Yatra, Janmashtami; registration via Connect.","/upasana-bhawan":"Upasana Bhawan \u2014 integrated Yoga, Meditation and Cultural Education Centre: meditation hall, yoga, music, library, kitchen and stay.","/upanishads":"Explore the Upanishads with H. H. Raseshwari Devi Ji: all 13 principal texts with Sanskrit, 3 translations compared, Katha guide, stories, reading paths and study tools \u2014 sources named, verse numbers checked.","/katha-upanishad":"Katha Upanishad (also written Katho Upanishad): Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, FAQ.","/manav-deh-ka-mahatva":"Manav Deh Ka Mahatva \u2014 why this human birth is precious: sadhana, karma and rebirth, ethics and the purpose of life.","/upanishads-database":"Upanishads Database: the original Sanskrit of the 13 main Upanishads with word-by-word English, the great sayings, glossary and the concept timeline.","/blogs":"Blogs by H. H. Raseshwari Devi Ji and BGSM \u2014 teachings for daily life, Upanishadic wisdom and reports from yatras and shivirs.","/blog-explorer":"Blog Explorer \u2014 Devi Ji\u2019s digital archive: every article with full text, search, filters and a reader, live-synced with the original site.","/calendar":"Devi Ji\u2019s calendar \u2014 programs, shivirs and yatras on the month grid, with Panchang and festival overlays.","/panchang":"Daily Hindu Panchang and muhurat \u2014 tithi, nakshatra, yoga, karana, sunrise and moon, Vikram and Shaka samvat, computed live in your browser.","/satsang-sangrah":"Satsang Sangrah \u2014 the complete discourse library of @RaseshwariDeviJi: searchable bilingual discourses, playlists, shorts and learning paths.","/library":"Library \u2014 watch selected playlists, read books by Devi Ji including An Unfinished Pursuit, and listen to bhajans and kirtans.","/study-dashboard":"Study Dashboard \u2014 read An Unfinished Pursuit chapter by chapter, with full-text search, read-aloud and printed pages, right here on this site","/connect":"Connect with Braj Gopika Seva Mission \u2014 ashrams, contact, social wall and yearly calendar.","/careers":"Careers and seva opportunities with BGSM \u2014 content, video, events, teaching and ashram operations.","/sitemap":"Every page on this site in one place.","/terms-conditions":"Terms and conditions for using this site and its embedded dashboards.","/privacy-policy":"Privacy policy \u2014 what we store, on-device preferences, and how to reach us.","/cookie-policy":"Cookie policy \u2014 minimal on-device storage, no advertising cookies."};
+  var UPAN_FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Which translation should I trust?","acceptedAnswer":{"@type":"Answer","text":"None alone. Compare Hume (1921), M\u00fcller (1879-84) and Paramananda (1919) in the Database reader, then check the Sanskrit."}},
+    {"@type":"Question","name":"Why do verse numbers differ between books?","acceptedAnswer":{"@type":"Answer","text":"Numbering is a convention. Editors divide the same text differently; this site follows the edition it displays and checked each label."}},
+    {"@type":"Question","name":"Where should a beginner start?","acceptedAnswer":{"@type":"Answer","text":"Read the Katha guide first, then Isha verse 1, then the twelve verses of Mandukya \u2014 one text at a time."}},
+    {"@type":"Question","name":"May I quote or share this?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sanskrit and the three translations are public-domain; the site\u2019s own glosses ask only for attribution and a link back."}}]};
   var KATHA_FAQ_LD = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is Katho Upanishad the same as Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"Yes. Katho is just another way of writing the Sanskrit name Katha. Both mean the same text — the dialogue of Nachiketa with Death."}},
     {"@type":"Question","name":"What is the main teaching of the Katha Upanishad?","acceptedAnswer":{"@type":"Answer","text":"Choose the good over the pleasant. Know yourself as different from body, senses, mind and intellect. Steady them through clear thinking and yoga. Realise the One living in the heart, and be free from death."}},
@@ -996,7 +1052,12 @@
     } else if (h === "/blogs"){
       var _items = POSTS.map(function(p, i){ return {"@type":"BlogPosting","position":i+1,"headline":p.t,"description":p.x,"url":ORIG+"/post/"+p.u}; });
       ld = {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":d},{"@type":"ItemList","itemListElement":_items},{"@type":"BreadcrumbList","itemListElement":crumbs}]};
-    } else if (h === "/upanishads" || h === "/upanishads-database"){
+    } else if (h === "/upanishads"){
+      ld = {"@context":"https://schema.org","@graph":[
+        {"@type":"CollectionPage","name":title,"description":d,"publisher":{"@type":"Organization","name":"Braj Gopika Seva Mission"}},
+        UPAN_FAQ_LD,
+        {"@type":"BreadcrumbList","itemListElement":crumbs}]};
+    } else if (h === "/upanishads-database"){
       ld = {"@context":"https://schema.org","@graph":[
         {"@type":"CollectionPage","name":title,"description":d,"publisher":{"@type":"Organization","name":"Braj Gopika Seva Mission"}},
         {"@type":"BreadcrumbList","itemListElement":crumbs}]};

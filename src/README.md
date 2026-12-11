@@ -15,6 +15,13 @@ Routing contract (`window.__HASHMODE`, `window.__routePath()`, `window.__goRoute
 - Perchance preview / `file:` / `blob:` (or `sessionStorage __ROUTE_MODE=hash`, the `clean` value forces the other way for testing): classic `#/…` hash routing, unchanged. `.htaccess` is irrelevant there.
 - Legacy `#/…` URLs on the live domain self-migrate: `__routePath()` replaces them with the clean equivalent once (old shares/bookmarks keep working).
 - Requires repo root = web root (Apache `mod_rewrite` fallback in root `.htaccess`: non-file/non-dir → `dist/index.html`; `<base href="/">` keeps `src/…` assets resolving). Crawlers get per-route titles/descriptions (no prerender).
+
+## Visual design rules (expert restraint pass, 2026-12-11)
+- Motion: only the slow hero kenburns + scroll-reveal + skeleton shimmer animate. No falling dots, bobbing pills, button shine sweeps, or shimmering headlines — perpetual motion is what read as childish.
+- Light, not glow: soft neutral shadows (`0 18px 44px rgba(20,13,6,.28)` hero/quote, `0 10px 24px` buttons, `0 4px 14px` cards); zero `0 0 Npx` neon glows. Card hover is a 3px lift, not a leap.
+- One accent family: gold for eyebrows/rules/markers, solid maroon/saffron CTAs. No pink/rose gradients, no rainbow stripes, no flower dingbats in section headers.
+- Radius system: 20px large surfaces (hero, cards, quote, page-hero, prose, news, wideimg), 18px stats, 12–14px small boxes, 999px pills/buttons. Newsletter is a quiet paper card, not a third dark/teal band.
+- Kept character: cinematic hero photo + veil, Fraunces italic serif accents, kicker eyebrows, cream/paper surfaces, dark footer. Restraint applies to effects, not warmth.
 `#/katha-upanishad` is the SEO pillar page for "katha / katho upanishad": Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, Q&A + FAQPage/Article JSON-LD, dynamic title/meta via `setSEO()`. Interlinked from `#/upanishads`, nav dropdown, footer Study, and `<noscript>` fallback.
 `#/upanishads` hub: cinematic hero (src/images/upanishads-hero.jpg) + stats → etymology hook → "what each thing is" overview → four great sayings banner → "Meet the thirteen" card grid (`upanCard()`: photos where available, colored name-plates otherwise) → five stories → three reading paths → interactive Vedic map → timeline → studies → Database. State in `vedSel`, paint in `paintVedMap()` (re-run on `#vedMapBox` after each render; `vedPickVeda`/`vedPickUp` on window for inline onclick).
 
@@ -120,3 +127,9 @@ in the build session): home, about, childhood, preaching, foundation, guruji,
 philosophy, events, library, upanishads, connect + RSS `blog-feed.xml`.
 Images hotlink the site's own `static.wixstatic.com` CDN (stable); blog cards link
 out to the original articles. `src/` holds no large assets by design.
+
+## Trust / authority layer (Upanishads as last destination, Dec 2026)
+- Hub `#/upanishads`: trustbar (lineage, Sanskrit editions, 3 translations, reviewed Dec 2026), "Why you can trust" cards, "Sources & method in brief", complete 13-text coverage table, "How to cite & corrections" box, 4-question FAQ + FAQPage JSON-LD.
+- Katha `#/katha-upanishad`: reviewed/reading-time byline + dateModified, "Sources & how this guide was made" box (Anandashrama ed., Hume/Muller/Paramananda, no-AI note, numbering caveat), citation string, corrections via Connect.
+- Database: library subtitle carries provenance line; full method stays in Sources tab; footer links "Sources & method" to `#/upanishads-database/sources`.
+- CSS: `.trustbar/.trustgrid/.citebox/.covtable/.faqbox/.covwrap` (restrained paper cards; coverage table scrolls via existing `.tscroll` on phones).

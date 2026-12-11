@@ -71,7 +71,7 @@ export function renderLibrary() {
   return h("div", { class: "view" },
     h("section", { class: "section" },
       h("div", { class: "section-head" }, h("h2", {}, "The thirteen principal Upaniṣads"), count),
-      h("p", { class: "muted", style: { marginTop: 0 } }, "The Mukhya Upaniṣads — the core canon commented on by Śaṅkara, traditionally arranged with the older prose Upaniṣads first."),
+      h("p", { class: "muted", style: { marginTop: 0 } }, "The Mukhya Upaniṣads — the core canon commented on by Śaṅkara, traditionally arranged with the older prose Upaniṣads first. Sanskrit from named public-domain printed editions; English: Hume (1921), Müller (1879–84), Paramananda (1919) where available — full method in the Sources tab."),
       h("div", { style: { display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", margin: "14px 0" } }, fSearch),
       h("div", { style: { display: "flex", gap: "20px", flexWrap: "wrap" } },
         h("div", { style: { display: "flex", gap: "8px", alignItems: "center" } }, h("span", { class: "eyebrow" }, "Veda"), fVeda),
