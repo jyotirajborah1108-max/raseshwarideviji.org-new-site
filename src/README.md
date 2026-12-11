@@ -24,6 +24,11 @@ Hash-routed (`#/about`, `#/events`, …), responsive, no build step.
 
 Old embed machinery (`E`/`EMBT`/`embedPage()`/`mountEmbeds()`, main.pjs `embeds`) is deleted. The only iframe left anywhere is the YouTube-nocookie player inside the Satsang detail view.
 
+## Blog Explorer restyle (site-matched UI)
+- Rewrote `src/blog/blog.css` from the old orange/Marcellus/Inter look (whose scoping transform had produced broken selectors like `.card-.card-title` and dead dark-mode rules) into the site design language: cream/paper, Fraunces titles, maroon + gold accents, proper `.card-body` padding, maroon badges, site-style reader modal.
+- Removed the dead light/dark toggle (button + font loader + guarded JS; site is light-only), moved reader modal/scrim/toast inside `#blogRoot` so the scoped CSS actually applies. Verified: 12 cards, BM25 search (25 hits), category filter, grid/list toggle, reader modal with full text; desktop + 390px mobile (0 overflow).
+- Note: the snapshot helper cannot capture the open fixed-position modal (hangs) — modal verified via computed styles + content instead.
+
 ## Hostinger / standalone hosting (`dist/`, `.htaccess`)
 - `index.html` is a Perchance body-fragment (no doctype/head/charset). Served raw by a static host, browsers fall back to Latin-1 and every non-ASCII character breaks (`mā`→`mÄ`, `ṛ`→`rÃ`, `↗`→`ât'`, Devanagari/❁ garbled) — plus quirks mode, no viewport/title. The Perchance preview is unaffected (platform supplies the document shell).
 - Fix: `dist/index.html` is a build of the same sources as a complete standalone document (doctype at byte 0, `<meta charset="utf-8">`, viewport, title/SEO, `<base href="/">`, Google Fonts, combined styles, body, `window.root` shim with `lockedFromChapter = 11` + site contacts, then the original scripts in order; canonical URLs use `location.origin` instead of perchance.org). Zero `[...]` engine templates and zero `evaluateItem`/`{import}` remain; all asset refs are relative `src/...` / `./src/...`.
