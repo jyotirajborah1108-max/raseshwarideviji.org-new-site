@@ -1,0 +1,65 @@
+/* ============ native Satsang Sangrah (part of the site) ============ */
+#satsRoot{max-width:1180px;margin:0 auto}
+.sats-kicker{color:var(--maroon);font-weight:700;letter-spacing:.1em;font-size:12.5px;margin:0 0 4px;text-transform:uppercase}
+.sats-head h2{margin:0 0 6px}
+.sats-handle{font-size:14px;color:var(--muted);font-weight:400;font-family:"Public Sans",Arial,sans-serif}
+.sats-head p{color:var(--muted);max-width:70ch}
+.sats-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.sats-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow);font-size:13.5px;color:var(--muted)}
+.sats-stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--maroon)}
+.sats-tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);margin:14px 0;flex-wrap:wrap}
+.sats-tabs button{flex:1;border:0;background:none;border-radius:999px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.sats-tabs button[aria-selected="true"]{background:var(--maroon);color:#fff;font-weight:700}
+.sats-toolbar{margin:6px 0 4px}
+.sats-search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font:inherit;font-size:15.5px;background:var(--card);box-shadow:var(--shadow)}
+.sats-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sats-f{font-size:12.5px;color:var(--muted)}
+.sats-f select{border:1px solid var(--line);border-radius:999px;padding:7px 10px;font:inherit;font-size:13px;background:var(--card);color:inherit;max-width:190px}
+.sats-count{font-size:13.5px;color:var(--muted)}
+.sats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 26px}
+.sats-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s ease;text-align:left;width:100%;font:inherit;color:inherit;padding:0;display:block;text-decoration:none}
+.sats-card:hover{transform:translateY(-2px)}
+.sats-thumb{position:relative;display:block;aspect-ratio:16/9;background:#100b06;overflow:hidden}
+.sats-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sats-dur{position:absolute;right:8px;bottom:8px;background:rgba(10,6,3,.85);color:#FFE9B8;font-size:12px;border-radius:8px;padding:2px 8px}
+.sats-short{position:absolute;left:8px;top:8px;background:var(--maroon);color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px;letter-spacing:.06em}
+.sats-cbody{display:block;padding:12px 14px}
+.sats-ctitle{display:block;font-size:15px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.sats-cmeta{display:block;font-size:12.5px;color:var(--muted)}
+.sats-ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sats-tag{font-size:11.5px;border:1px solid var(--line);border-left:3px solid var(--tc,#94a3b8);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--paper)}
+.sats-cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sats-cbtns .btn{font-size:13px;padding:7px 14px}
+.sats-more{text-align:center;margin:4px 0 26px}
+.sats-empty{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted);margin:12px 0 26px}
+.sats-detail{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin:6px 0 26px}
+.sats-detail h2{margin:12px 0 4px}
+.sats-player{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.sats-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sats-know{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.sats-know h4{margin:0 0 8px;font-size:15.5px}
+.sats-know dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0;font-size:14px}
+.sats-know dt{color:var(--maroon);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.sats-know dd{margin:0}
+.sats-ytlink{margin:12px 0 4px}
+.sats-shorts{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.sats-shorts .sats-thumb{aspect-ratio:9/14}
+.sats-shorts .sats-thumb img{object-fit:cover}
+.sats-steps{display:grid;gap:14px;margin:12px 0 26px}
+.sats-step{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.sats-step.done{border-color:var(--teal)}
+.sats-steph{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.sats-stepn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:15px}
+.sats-step.done .sats-stepn{background:var(--teal)}
+.sats-steph>div{flex:1;min-width:0}
+.sats-steph .btn{flex:none;font-size:13px;padding:7px 14px}
+.sats-mini{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:10px 0 4px}
+.sats-prog{display:block;height:6px;background:var(--cream2);border-radius:99px;margin:10px 0 6px;overflow:hidden}
+.sats-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--maroon))}
+.st-back{display:inline-block;margin-bottom:10px;font-size:14px}
+@media(max-width:640px){
+  .sats-know dl{grid-template-columns:1fr;gap:2px}
+  .sats-know dd{margin-bottom:8px}
+  .sats-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .sats-shorts{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}

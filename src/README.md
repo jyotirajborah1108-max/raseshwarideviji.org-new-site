@@ -1,38 +1,100 @@
-# Raseshwari Devi Ji — official-site rebuild
+# Raseshwari Devi Ji — official-site rebuild (v2 world-class pass)
 
 Perchance SPA clone of https://www.raseshwarideviji.org/ (Braj Gopika Seva Mission).
 Hash-routed (`#/about`, `#/events`, …), responsive, no build step.
 
 ## Files
-- `main.pjs` — `$meta` + `site` contact info + `embeds` (the 6 tool URLs, read by the page via `root.embeds`).
-- `index.html` — the whole site: CSS, nav, all page templates, hash router, lazy iframes, footer.
+- `main.pjs` — `$meta` (title, description, tags, social `image`) + `site` contact info + `lockedFromChapter = 11` (Study free-preview cutoff). No plugin imports, no embeds.
+- `index.html` — the whole site: CSS, nav, all page templates, hash router (`render()` + `bootRoute()` for direct-load), footer. No iframes — every dashboard is native.
+- `src/images/` — local artwork (`re-*.webp` heroes, `logo.png`, blog cards, `social-share.jpg` social card).
 
 ## Routes (hash-routed SPA)
 `#/katha-upanishad` is the SEO pillar page for "katha / katho upanishad": Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, Q&A + FAQPage/Article JSON-LD, dynamic title/meta via `setSEO()`. Interlinked from `#/upanishads`, nav dropdown, footer Study, and `<noscript>` fallback.
 `#/upanishads` hub: cinematic hero (src/images/upanishads-hero.jpg) + stats → etymology hook → "what each thing is" overview → four great sayings banner → "Meet the thirteen" card grid (`upanCard()`: photos where available, colored name-plates otherwise) → five stories → three reading paths → interactive Vedic map → timeline → studies → Database. State in `vedSel`, paint in `paintVedMap()` (re-run on `#vedMapBox` after each render; `vedPickVeda`/`vedPickUp` on window for inline onclick).
 
-## The 6 embeds (NOT rebuilt — iframed)
-| Route | Iframe |
+## All dashboards are native — zero iframes (v12)
+| Route | Implementation |
 |---|---|
-| `#/blog-explorer` | `deviji-blogposts` |
-| `#/satsang-sangrah` | `deviji-yt-dashboard` |
-| `#/upanishads-database` | `upanishads-database` |
-| `#/calendar`, `#/panchang` | `calender-deviji-final` |
-| `#/study-dashboard` | `study-dashboard` |
-| `#/upasana-bhawan` | GitHub Pages `upasana-sadhana-hall-bhawan` (+ subpage cards) |
+| `#/blog-explorer` | native: `blogHTML()` + `blogEnsure()` in index.html, data in `src/blog/` |
+| `#/satsang-sangrah` | native: `src/satsang/js/{kind,learning,lib,shell}.js` + `sats.css`, data in `src/satsang/data/` (957 videos, 958 knowledge entries, 81 playlists, formats map) |
+| `#/upanishads-database` | native: `src/upanishads/` (13 texts × 3 translations, key verses, sayings, concepts, timeline) |
+| `#/calendar`, `#/panchang` | native: `calHTML()` + `calEnsure()` in index.html |
+| `#/study-dashboard` | native Study section in index.html + `src/study/data/book.json` + `src/study/book.pdf` |
+| `#/upasana-bhawan` | native page in index.html (`src/images/upasana*`) |
 
-Embeds use `https://null.perchance.org/<name>` (the only host built for framing).
-If a generator is renamed, update `main.pjs → embeds`.
+Old embed machinery (`E`/`EMBT`/`embedPage()`/`mountEmbeds()`, main.pjs `embeds`) is deleted. The only iframe left anywhere is the YouTube-nocookie player inside the Satsang detail view.
 
 ## Design language (from `scratch/message-attachments/Raseshwari_Devi_Ji_Reimagined.tar.gz`)
 Reimagined-style tokens: cream `#FFF8EE` / paper `#FFFCF6`, saffron `#E67E22`, gold `#FFC85A`,
 ink `#1F1A14`, teal `#1E6B6B`, night `#140D06`. Fonts: **Fraunces** display + **Public Sans** body
-(Google Fonts import at top of `<style>`). Signature effects: ken-burns dark heroes with gold
+(Google Fonts `<link>` + preconnect before `<style>`; hero image preloaded). Signature effects: ken-burns dark heroes with gold
 kicker rule + `.gold-text` shimmer headings + `.pillars` (Bhakti/Vedanta/Seva) + falling-gold
 `.dots` particles + `.cue` scroll button; floating dark pill nav; 28px cards with lift-on-hover;
 night `.quote`/`.mv` panels with gold glow; teal `.news` panel; scroll `.reveal` (painted by
 `paintDots()` + `paintReveal()` on every render). Artwork in `src/images/re-*.webp`
 (hero = golden temple + peacock feather, manuscript + diya, meditation hall, courtyard shrine).
+
+## v12 static-site rebuild: all AI removed, all dashboards native (verified end-to-end + shots)
+- Option (c): static content only, no AI anywhere. `generateText`/`generateImage`/`kv` plugin imports are gone from main.pjs; no `generateText`/`generateImage`/`root.kv` calls remain in index.html or `src/` (only data-provenance strings and historical notes mention them). No chat, guide, flashcards, quiz, audio/video overviews, Ask Maa, or summaries anywhere.
+- What each dashboard keeps: readers, BM25 search (site search + Study + Satsang synonyms), browser speechSynthesis Listen/TTS, PDF page view, local raga/instrumental playback, localStorage persistence (`st_*`, `rdj_*` keys). Direct-load race fixed by `bootRoute()` (render runs before section scripts — boot ensures CSS/data on load as well as hashchange).
+- Verified this pass: all 11 routes render with 0 iframes on library views; Study home/search/locks/reader (26 sections, 13 locked markers, ch11 lock card, free-chapter `.st-body`); Satsang 48 cards, 207-result synonym search, detail iframe + 8 related, 81 playlists; Blog 12 cards; Upanishads 6 tabs; console has only expected offline live-sync fetch warnings; desktop + mobile (390×844, 0 overflow) screenshots in `scratch/shots/final-*`.
+
+## v11 Study rebuilt native — no more "booting the real app" (AI version, superseded by v12)
+- The ported dashboard shell is gone (`src/study/app/*`, app.css/html, passphrase/words deleted; old mount/scrub machinery removed; `E.study`/EMBT + main.pjs `study` embed refs removed). What remains: `src/study/data/book.json`, `src/study/book.pdf`, `src/study/lib/{raga,instruments}.js` (pure music-theory/synth engines, no UI).
+- Study was first-class site UI (own `<style>` + `<script>`, site tokens/classes): home (ask box, instant BM25 search, chapter grid, progress, timeline card), reader (text blocks, epigraph, prev/next, A±, studied, Text/Page toggle with pdf.js canvas pages), Chat, Guide, Learn, Listen, Video (all AI — removed in v12). v12 keeps: home (static arc-of-book list, instant BM25 search, chapter grid, studied progress), reader (text blocks incl. epigraph, prev/next, A±, studied toggle, Text/Page toggle with pdf.js canvas pages, Listen TTS bar).
+- Locks 11+ preserved everywhere incl. search/retrieval (`lockedFromChapter = 11` in main.pjs); v12 stores progress in localStorage (`st_*` keys). No per-chapter AI artefacts remain.
+- Fixed along the way: direct-load race (main render runs before study script — one hashchange re-dispatch), TTS bar staying visible after natural finish, duplicate TITLES/DESCS edit.
+- v11 verified (AI version): 26 sections, search jump w/ highlight, grounded chat (4 cites), summary/flashcards/quiz gen, TTS bar, PDF canvas 1180px, video storyboard+6 stills+playback, lock, leave/revisit, desktop+mobile shots. v12 re-verified after the AI strip (see v12 note above).
+
+## v10 Study Dashboard native (first port — superseded by v11)
+- `#/study-dashboard` is now the real dashboard, not an iframe: full app vendored to `src/study/` (22 `app/*.js` modules, `data/book.json` 26 sections, `book.pdf` page view; dev `tools/` + dashboard README intentionally not copied).
+- v10 integration (AI version, superseded): plugin imports + `lockedFromChapter = 11` in main.pjs; route mounted a persistent `#studyRoot` sibling. v12: no plugin imports; route renders `STUDY.route()` into `#view` and wires via `STUDY.wire()`; leaving halts readaloud via `STUDY.halt()` + cancels speech.
+- Collisions fixed by transform: dashboard CSS scoped under `#studyRoot` (`:root`→wrapper, `html[data-theme]`→wrapper, bare `html/body` dropped, element selectors prefixed); ids renamed (`app`→`stApp`, `toast`→`stToast`, `searchInput`→`stSearchInput`); theme/boot attrs now set on the wrapper; global `/`, j/k, Alt-arrows and `.cite` handlers run only on the study route (site search unaffected).
+- Verified: 26 sections/22 chapters, BM25 search, ch11+ lock panel, grounded cited chat answer, citation jump, `/` opens site search on other routes, revisit instant. Book files ship with the Trust's permission (same as standalone dashboard).
+- Server said one copied file was "deleted (pending)" mid-task: it was my own file-list bug (boot-overlay.js never copied). If a src file ever 404s as "deleted (pending)", first check it exists in the workspace.
+
+## v9 topstrip removed (verified: 0 refs, desktop shot)
+- The shouting black announcement bar is gone (HTML + all 5 CSS refs + print rule). Page opens straight into the slim cream header — contact lives in Connect + footer where it belongs.
+- Lesson applied: announcement bars earn their place only for time-bound info (event countdown, live satsang); permanent shouting strips train visitors to ignore the header.
+
+## v8 tablet/mobile header solidity + touch (verified @768/@390: row fits, buttons right, 44px targets)
+- `#searchBtn{margin-left:auto}` ≤1120px pins search+burger right in burger mode; `flex:none` everywhere so the row can never push past the viewport; `html{overflow-x:clip}` kills page-level sideways shift on all browsers.
+- 44px touch targets (≤600px + `pointer:coarse`); tap-highlight removed; Katha fact table wrapped in `.tscroll` swipe container.
+- Your clipped-pill screenshot traced to content wider than the viewport shifting the bar on real tablets — harness audits show zero overflow now on home/katha/upanishads/connect/blogs/calendar/library.
+
+## v7 logo-only mark, centered menu (verified: 42px logo box, nav 3px off-center, desktop shot)
+- Brand text removed; logo-only link with `aria-label`; `nav.desk` centered via `margin:0 auto`; `.brand{flex:none}` so it can't stretch.
+- Mobile keeps logo + search + burger row; caption rules retired with the text.
+
+## v6 brand lockup that never collapses (verified: 1 line @390px, nav 51px)
+- `.brand` gets `min-width:0` + nowrap/ellipsis; caption hidden ≤600px (desktop keeps full caption); logo 32px + tighter buttons on mobile.
+- The 5-line wrap from your screenshot can't recur at any width.
+
+## v5 slim feminine header + element polish (verified: light pill, rose caption, cream dropdown/drawer, burger ≤1120px, desktop+mobile shots)
+- Killed the bulky dark pill: slim frosted-cream bar (20px radius, gold hairline, soft warm shadow), 36px logo, 17px espresso serif brand + rose letterspaced caption.
+- Nav links small espresso caps with blush hover + rose active; dropdowns rebuilt as ivory cards (ink text); drawer rebuilt cream with rose group labels; burger/search become delicate outline buttons.
+- Burger breakpoint 960px → 1120px so the 10-item nav never cramps; `.btn.line` given solid ivory bg (can never render dark); stats count-up 900ms → 700ms.
+## v4 feminine premium layer (same brand tokens, softer hand)
+- Type: Cormorant Garamond italic for kickers, hero shimmer words, quotes, mahavakyas, VOTD verse, stats, journey titles; Fraunces + Public Sans retained.
+- Rose-gold (`#B76E79`/`#E0A387`) woven into the gold shimmer, buttons (gold→rose gradient), progress bar, ornaments — blush (`#F9E9DC`) panel tints, never replacing brand cream/gold/saffron.
+- Falling petals (not dots) in heroes; ❁ ornaments capping every section rule + footer; gradient bar crowning each `page-hero`; hairline gold→rose thread atop every card; faint lotus-sprig stationery pattern on `body`; airier 1.76 line-height; softer warm shadows.
+## v3 engagement + depth pass (all inside `index.html`, no build step)
+- Journey chain nav (`journeyNav()`): previous/next cards across the 7 Devi Ji pages, appended by `render()`.
+- Home Verse of the Day (`homeVerse()`): date-deterministic pick from `UPAN` key verses, dark gold panel after hero, links to Database.
+- Katha study aids (`kathaAids()` + `spySections()`): reading time, Print/PDF button, per-verse Copy buttons (parsed from `VERSES_TXT`), scrollspy active state on the TOC.
+- Animated stat count-ups (`animStats()`): IO-triggered, reduced-motion aware, exact final text restored.
+- Search keyboard nav: ↑↓ to move, Enter to open (first hit if none selected), result count via hits.
+- `#/sitemap` route (from `drawerGroups`) + footer link; richer `#/404` with search button + popular links; unknown routes get "Page not found" title.
+- Ashram cards link Google Maps search URLs (fixed nested-quote concat bug — verify with grep).
+- `ItemList` BlogPosting JSON-LD on `#/blogs`.
+- Polish CSS: `::selection` gold, styled scrollbar, `.journeynav`/`.votd`/`.readtime`/TOC-active styles, card `:focus-within`, `.reveal` safety timeout (1600ms) so content can never stick hidden.
+- Fixed: hero image `preload`, font `<link>`s moved out of `<style>`, instant scroll-to-top on route change.
+## v2 world-class layer (all inside `index.html`, no build step)
+- **SEO/meta**: full per-route titles + descriptions (`TITLES`/`DESCS`), OG + Twitter + canonical (hash URL) + theme-color via `ensureMeta()` in `setSEO()`; JSON-LD per route (Article+FAQ+Breadcrumb on katha, CollectionPage on upanishads hubs, WebPage+Breadcrumb elsewhere); `$meta.image` social card (`src/images/social-share.jpg`, uploaded copy in `$meta`).
+- **Perf**: non-blocking font links, hero `fetchpriority="high"`, lazy+async-decoded images everywhere (post-render pass fills missing `alt` from card headings), IO-lazy dashboard iframes (700px rootMargin) with shimmer skeleton + named titles, dots honoured under reduced-motion.
+- **A11y**: skip link, `<main id="view">`, `aria-current`, `aria-haspopup/expanded` dropdowns (click + hover + Esc/outside-close), grouped mobile drawer with `aria-expanded`, focus-visible ring, 44px+ targets, toast `role="status"`, print stylesheet.
+- **UX**: site search (`⌕` button or `/`, overlay over pages/Upanishads/blogs, Esc closes), scroll progress + back-to-top + header shadow, breadcrumbs with parent trails, Katha study aids (anchor TOC, share via Web Share/clipboard, copy-verses), validated newsletter with stored timestamp, grouped drawer (Devi Ji / Wisdom / Gather), instant scroll-to-top on route change (CSS smooth-scroll would otherwise animate it).
+- **Robustness**: single delegated `[data-action]` click handler (`goto/totop/search-open/search-close/search-go/share/copy-verses/copy-verse/print`); `render()` re-applies crumbs, img hygiene, dropdown reset, SEO, embeds, dots, reveal. Known harness quirk: programmatic `scrollTo` fires no `scroll` event in the editor preview (smooth-scroll appears frozen there) — verified handler logic via synthetic events; real browsers unaffected. Second harness quirk: `getComputedStyle` reports frozen CSS-transition values (opacity 0) while screenshots prove correct rendering — trust screenshots over computed transition values here.
 
 ## Content sources
 Copy distilled from the live Wix pages (Nov 2026 fetch, see `scratch/extract*.txt`

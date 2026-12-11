@@ -6,8 +6,17 @@ $meta
   shortTitle = Raseshwari Devi Ji
   description = Katha Upanishad (Katho Upanishad) story, meaning, Sanskrit verses & life lessons, plus authentic teachings on the Upanishads with H.H. Raseshwari Devi Ji. Satsangs, events, library and study tools of Braj Gopika Seva Mission.
   tags = raseshwari devi ji, katha upanishad, katho upanishad, kathopanishad, nachiketa, upanishads, bhakti, krishna, satsang, bgsm, sanatan dharma
+  image = https://user.uploads.dev/file/33a573997f50588663b111a9aaaf5da0.jpg
   header
     mode = minimal
+
+// Static site: no AI, no storage plugins. All dashboards (calendar, blog,
+// Upanishads DB, Satsang Sangrah, Study) are native first-class routes in
+// index.html + src/ with on-device localStorage only.
+
+// Study Dashboard: chapters from here to the book's end are a free preview
+// cutoff (locked = everyone).
+lockedFromChapter = 11
 
 // Contact / org — read by index.html via root.site
 site
@@ -18,11 +27,4 @@ site
   originalSite = https://www.raseshwarideviji.org
   donateNote = It is not how much we give, but how much love we put into giving.
 
-// Embedded tools (the 6 pages we must NOT rebuild — shown as iframes)
-embeds
-  blogExplorer = https://null.perchance.org/deviji-blogposts
-  satsang = https://null.perchance.org/deviji-yt-dashboard
-  upanishadsDb = https://null.perchance.org/upanishads-database
-  calendar = https://null.perchance.org/calender-deviji-final
-  study = https://null.perchance.org/study-dashboard
-  upasanaHall = https://jyotirajborah1108-max.github.io/upasana-sadhana-hall-bhawan/
+// All dashboards are native routes now (no iframes); old embed URLs retired.

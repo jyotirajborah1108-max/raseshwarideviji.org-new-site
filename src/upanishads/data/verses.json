@@ -1,0 +1,551 @@
+[
+ {
+  "k": "isha-1",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 1",
+  "theme": "Renunciation",
+  "sk": "ॐ ईशा वास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् । तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम् ॥",
+  "en": "All this — whatever moves in this moving world — is enveloped by the Lord. Enjoy through renunciation; covet no one's wealth.",
+  "iast": "oṃ īśā vāsyamidaṃ sarvaṃ yatkiñca jagatyāṃ jagat । tena tyaktena bhuñjīthā mā gṛdhaḥ kasyasviddhanam ॥"
+ },
+ {
+  "k": "isha-2",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 2",
+  "theme": "Action",
+  "sk": "कुर्वन्नेवेह कर्माणि जिजीविषेच्छतं समाः । एवं त्वयि नान्यथेतोऽस्ति न कर्म लिप्यते नरे ॥",
+  "en": "Living thus, one should wish to live a hundred years, doing one's work. To you who act so, there is no other way: action does not stain you.",
+  "iast": "kurvanneveha karmāṇi jijīviṣecchataṃ samāḥ । evaṃ tvayi nānyatheto'sti na karma lipyate nare ॥"
+ },
+ {
+  "k": "isha-5",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 5",
+  "theme": "The Self",
+  "sk": "तदेजति तन्नैजति तद्दूरे तद्वन्तिके । तदन्तरस्य सर्वस्य तदु सर्वस्यास्य बाह्यतः ॥",
+  "en": "It moves — yet it moves not. It is far — yet it is near. It is within all things, and it is outside all things.",
+  "iast": "tadejati tannaijati taddūre tadvantike । tadantarasya sarvasya tadu sarvasyāsya bāhyataḥ ॥"
+ },
+ {
+  "k": "isha-7",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 7",
+  "theme": "Non-duality",
+  "sk": "यस्मिन्सर्वाणि भूतान्यात्मैवाभूद्विजानतः । तत्र को मोहः कः शोक एकत्वमनुपश्यतः ॥",
+  "en": "When all beings have become the Self itself for the one who knows, what delusion, what grief can remain for one who sees oneness?",
+  "iast": "yasminsarvāṇi bhūtānyātmaivābhūdvijānataḥ । tatra ko mohaḥ kaḥ śoka ekatvamanupaśyataḥ ॥"
+ },
+ {
+  "k": "isha-8",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 8",
+  "theme": "Brahman",
+  "sk": "स पर्यगाच्छुक्रमकायमव्रणमस्नाविरं शुद्धमपापविद्धम् । कविर्मनीषी परिभूः स्वयम्भूर्याथातथ्यतोऽर्थान्व्यदधाच्छाश्वतीभ्यः समाभ्यः ॥",
+  "en": "He is all-pervading — radiant, bodiless, woundless, sinewless, pure, untouched by evil. A seer, a sage, omnipresent, self-born, he has ordered all things rightly through endless ages.",
+  "iast": "sa paryagācchukramakāyamavraṇamasnāviraṃ śuddhamapāpaviddham । kavirmanīṣī paribhūḥ svayambhūryāthātathyato'rthānvyadadhācchāśvatībhyaḥ samābhyaḥ ॥"
+ },
+ {
+  "k": "isha-15",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 15",
+  "theme": "Truth",
+  "sk": "हिरण्मयेन पात्रेण सत्यस्यापिहितं मुखम् । तत्त्वं पूषन्नपावृणु सत्यधर्माय दृष्टये ॥",
+  "en": "The face of truth is hidden by a golden vessel. Uncover it, O Sun, for me who longs to see the truth.",
+  "iast": "hiraṇmayena pātreṇa satyasyāpihitaṃ mukham । tattvaṃ pūṣannapāvṛṇu satyadharmāya dṛṣṭaye ॥"
+ },
+ {
+  "k": "isha-16",
+  "id": "isha",
+  "source": "Īśā Upaniṣad 16",
+  "theme": "Unity",
+  "sk": "पूषन्नेकर्षे यम सूर्य प्राजापत्य व्यूह रश्मीन्समूह तेजः । यत्ते रूपं कल्याणतमं तत्ते पश्यामि योऽसावसौ पुरुषः सोऽहमस्मि ॥",
+  "en": "O Sun, sole seer, controller, offspring of Prajāpati — withdraw your rays, gather in your light. That fairest form of yours I behold. That Person there — that am I.",
+  "iast": "pūṣannekarṣe yama sūrya prājāpatya vyūha raśmīnsamūha tejaḥ । yatte rūpaṃ kalyāṇatamaṃ tatte paśyāmi yo'sāvasau puruṣaḥ so'hamasmi ॥"
+ },
+ {
+  "k": "kena-1.1",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.1",
+  "theme": "The Unknowable",
+  "sk": "ॐ केनेषितं पतति प्रेषितं मनः केन प्राणः प्रथमः प्रैति युक्तः । केनेषितां वाचमिमां वदन्ति चक्षुः श्रोत्रं क उ देवो युनक्ति ॥",
+  "en": "By whom is the mind impelled to fly? By whom is the first breath sent forth? By whom is this speech made to speak? Who is the god that joins eye and ear?",
+  "iast": "oṃ keneṣitaṃ patati preṣitaṃ manaḥ kena prāṇaḥ prathamaḥ praiti yuktaḥ । keneṣitāṃ vācamimāṃ vadanti cakṣuḥ śrotraṃ ka u devo yunakti ॥"
+ },
+ {
+  "k": "kena-1.2",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.2",
+  "theme": "Brahman",
+  "sk": "श्रोत्रस्य श्रोत्रं मनसो मनो यद्वाचो ह वाचं स उ प्राणस्य प्राणः । चक्षुषश्चक्षुरतिमुच्य धीराः प्रेत्यास्माल्लोकादमृता भवन्ति ॥",
+  "en": "It is the ear of the ear, the mind of the mind, the speech of speech, the breath of breath, the eye of the eye. The wise, releasing themselves, pass beyond this world and become immortal.",
+  "iast": "śrotrasya śrotraṃ manaso mano yadvāco ha vācaṃ sa u prāṇasya prāṇaḥ । cakṣuṣaścakṣuratimucya dhīrāḥ pretyāsmāllokādamṛtā bhavanti ॥"
+ },
+ {
+  "k": "kena-1.3",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.3",
+  "theme": "The Unknowable",
+  "sk": "न तत्र चक्षुर्गच्छति न वाग्गच्छति नो मनः । न विद्मो न विजानीमो यथैतदनुशिष्यात् ॥",
+  "en": "There the eye does not go, nor speech, nor mind. We do not know, we cannot understand how it might be taught.",
+  "iast": "na tatra cakṣurgacchati na vāggacchati no manaḥ । na vidmo na vijānīmo yathaitadanuśiṣyāt ॥"
+ },
+ {
+  "k": "kena-1.5",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.5",
+  "theme": "Brahman",
+  "sk": "यद्वाचाऽनभ्युदितं येन वागभ्युद्यते । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते ॥",
+  "en": "What speech does not reveal, but by which speech itself is revealed — know that alone to be Brahman, not what is worshipped here.",
+  "iast": "yadvācā'nabhyuditaṃ yena vāgabhyudyate । tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate ॥"
+ },
+ {
+  "k": "kena-1.6",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.6",
+  "theme": "Brahman",
+  "sk": "यन्मनसा न मनुते येनाहुर्मनो मतम् । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते ॥",
+  "en": "What the mind cannot think, but by which the mind is said to think — know that alone to be Brahman, not what is worshipped here.",
+  "iast": "yanmanasā na manute yenāhurmano matam । tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate ॥"
+ },
+ {
+  "k": "kena-1.7",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.7",
+  "theme": "Brahman",
+  "sk": "यच्चक्षुषा न पश्यति येन चक्षूंषि पश्यति । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते ॥",
+  "en": "What the eye does not see, but by which the eyes see — know that alone to be Brahman, not what is worshipped here.",
+  "iast": "yaccakṣuṣā na paśyati yena cakṣūṃṣi paśyati । tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate ॥"
+ },
+ {
+  "k": "kena-1.8",
+  "id": "kena",
+  "source": "Kena Upaniṣad 1.8",
+  "theme": "Brahman",
+  "sk": "यच्छ्रोत्रेण न शृणोति येन श्रोत्रमिदं श्रुतम् । तदेव ब्रह्म त्वं विद्धि नेदं यदिदमुपासते ॥",
+  "en": "What the ear does not hear, but by which the ear hears — know that alone to be Brahman, not what is worshipped here.",
+  "iast": "yacchrotreṇa na śṛṇoti yena śrotramidaṃ śrutam । tadeva brahma tvaṃ viddhi nedaṃ yadidamupāsate ॥"
+ },
+ {
+  "k": "kena-2.1",
+  "id": "kena",
+  "source": "Kena Upaniṣad 2.1",
+  "theme": "Humility",
+  "sk": "यदि मन्यसे सुवेदेति दहरमेवापि नूनं त्वं वेत्थ ब्रह्मणो रूपम् । यदस्य त्वं यदस्य देवेष्वथ नु मीमांस्यमेव ते मन्ये विदितम् ॥",
+  "en": "If you think you know it well, then you know but little of Brahman's form. What you know of it, and what of it among the gods — even that remains to be inquired into.",
+  "iast": "yadi manyase suvedeti daharamevāpi nūnaṃ tvaṃ vettha brahmaṇo rūpam । yadasya tvaṃ yadasya deveṣvatha nu mīmāṃsyameva te manye viditam ॥"
+ },
+ {
+  "k": "kena-2.4",
+  "id": "kena",
+  "source": "Kena Upaniṣad 2.4",
+  "theme": "Awakening",
+  "sk": "प्रतिबोधविदितं मतममृतत्वं हि विन्दते । आत्मना विन्दते वीर्यं विद्यया विन्दतेऽमृतम् ॥",
+  "en": "It is known through awakening; thereby one finds immortality. By the Self one wins strength; by knowledge one finds the deathless.",
+  "iast": "pratibodhaviditaṃ matamamṛtatvaṃ hi vindate । ātmanā vindate vīryaṃ vidyayā vindate'mṛtam ॥"
+ },
+ {
+  "k": "katha-1.2.2",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.2.2",
+  "theme": "Discernment",
+  "sk": "श्रेयश्च प्रेयश्च मनुष्यमेतः तौ सम्परीत्य विविनक्ति धीरः । श्रेयो हि धीरोऽभि प्रेयसो वृणीते प्रेयो मन्दो योगक्षेमाद्वृणीते ॥",
+  "en": "The good and the pleasant come to a person; the wise one, pondering, tells them apart. The wise chooses the good over the pleasant; the fool chooses the pleasant for the sake of gain.",
+  "iast": "śreyaśca preyaśca manuṣyametaḥ tau samparītya vivinakti dhīraḥ । śreyo hi dhīro'bhi preyaso vṛṇīte preyo mando yogakṣemādvṛṇīte ॥"
+ },
+ {
+  "k": "katha-1.2.18",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.2.18",
+  "theme": "Immortality",
+  "sk": "न जायते म्रियते वा विपश्चिन्नायं कुतश्चिन्न बभूव कश्चित् । अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे ॥",
+  "en": "The wise one is never born, nor does he ever die. He has not come from anywhere, nor has he become anyone. Unborn, eternal, everlasting, ancient — he is not slain when the body is slain.",
+  "iast": "na jāyate mriyate vā vipaścinnāyaṃ kutaścinna babhūva kaścit । ajo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre ॥"
+ },
+ {
+  "k": "katha-1.2.20",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.2.20",
+  "theme": "The Self",
+  "sk": "अणोरणीयान्महतो महीयानात्माऽस्य जन्तोर्निहितो गुहायाम् । तमक्रतुः पश्यति वीतशोको धातुप्रसादान्महिमानमात्मनः ॥",
+  "en": "Subtler than the subtlest, greater than the greatest, the Self lies hidden in the cave of the heart. Free from desire and sorrow, one sees the Self's greatness by the grace of the Creator.",
+  "iast": "aṇoraṇīyānmahato mahīyānātmā'sya jantornihito guhāyām । tamakratuḥ paśyati vītaśoko dhātuprasādānmahimānamātmanaḥ ॥"
+ },
+ {
+  "k": "katha-1.2.23",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.2.23",
+  "theme": "Grace",
+  "sk": "नायमात्मा प्रवचनेन लभ्यो न मेधया न बहुना श्रुतेन । यमेवैष वृणुते तेन लभ्यस्तस्यैष आत्मा विवृणुते तनूं स्वाम् ॥",
+  "en": "This Self is not won by instruction, nor by intellect, nor by much learning. It is won by the one whom it chooses; to that one the Self reveals its own true form.",
+  "iast": "nāyamātmā pravacanena labhyo na medhayā na bahunā śrutena । yamevaiṣa vṛṇute tena labhyastasyaiṣa ātmā vivṛṇute tanūṃ svām ॥"
+ },
+ {
+  "k": "katha-1.3.3",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.3.3",
+  "theme": "Self-mastery",
+  "sk": "आत्मानं रथिनं विद्धि शरीरं रथमेव तु । बुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च ॥",
+  "en": "Know the Self as the rider, the body as the chariot; know the intellect as the charioteer, and the mind as the reins.",
+  "iast": "ātmānaṃ rathinaṃ viddhi śarīraṃ rathameva tu । buddhiṃ tu sārathiṃ viddhi manaḥ pragrahameva ca ॥"
+ },
+ {
+  "k": "katha-1.3.4",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.3.4",
+  "theme": "Self-mastery",
+  "sk": "इन्द्रियाणि हयानाहुर्विषयांस्तेषु गोचरान् । आत्मेन्द्रियमनोयुक्तं भोक्तेत्याहुर्मनीषिणः ॥",
+  "en": "The senses are the horses, the sense-objects their roads. The wise call the Self joined with senses and mind the enjoyer.",
+  "iast": "indriyāṇi hayānāhurviṣayāṃsteṣu gocarān । ātmendriyamanoyuktaṃ bhoktetyāhurmanīṣiṇaḥ ॥"
+ },
+ {
+  "k": "katha-1.3.9",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.3.9",
+  "theme": "The Path",
+  "sk": "विज्ञानसारथिर्यस्तु मनः प्रग्रहवान्नरः । सोऽध्वनः पारमाप्नोति तद्विष्णोः परमं पदम् ॥",
+  "en": "One whose charioteer is knowledge, who holds the reins of the mind, reaches the end of the journey — that supreme abode of Viṣṇu.",
+  "iast": "vijñānasārathiryastu manaḥ pragrahavānnaraḥ । so'dhvanaḥ pāramāpnoti tadviṣṇoḥ paramaṃ padam ॥"
+ },
+ {
+  "k": "katha-2.2.12",
+  "id": "katha",
+  "source": "Kaṭha Upaniṣad 2.2.12",
+  "theme": "Non-duality",
+  "sk": "एको वशी सर्वभूतान्तरात्मा एकं रूपं बहुधा यः करोति । तमात्मस्थं येऽनुपश्यन्ति धीरास्तेषां सुखं शाश्वतं नेतरेषाम् ॥",
+  "en": "The one controller, the inner Self of all beings, who makes his single form manifold — the wise who behold him present in themselves have lasting joy, and none else.",
+  "iast": "eko vaśī sarvabhūtāntarātmā ekaṃ rūpaṃ bahudhā yaḥ karoti । tamātmasthaṃ ye'nupaśyanti dhīrāsteṣāṃ sukhaṃ śāśvataṃ netareṣām ॥"
+ },
+ {
+  "k": "katha-1.3.14",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.3.14",
+  "theme": "Awakening",
+  "sk": "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत । क्षुरस्य धारा निशिता दुरत्यया दुर्गं पथस्तत्कवयो वदन्ति ॥",
+  "en": "Arise! Awake! Having reached the great ones, learn. The sages say the path is sharp and narrow like the razor's edge, hard to cross.",
+  "iast": "uttiṣṭhata jāgrata prāpya varānnibodhata । kṣurasya dhārā niśitā duratyayā durgaṃ pathastatkavayo vadanti ॥"
+ },
+ {
+  "k": "katha-1.3.15",
+  "id": "katha",
+  "source": "Katha Upaniṣad 1.3.15",
+  "theme": "The Self",
+  "sk": "अशब्दमस्पर्शमरूपमव्ययं तथाऽरसं नित्यमगन्धवच्च यत् । अनाद्यनन्तं महतः परं ध्रुवं निचाय्य तन्मृत्युमुखात्प्रमुच्यते ॥",
+  "en": "Soundless, touchless, formless, imperishable, tasteless, eternal, odorless, beginningless, endless, beyond the great, unchanging — perceiving That, one is freed from the jaws of death.",
+  "iast": "aśabdamasparśamarūpamavyayaṃ tathā'rasaṃ nityamagandhavacca yat । anādyanantaṃ mahataḥ paraṃ dhruvaṃ nicāyya tanmṛtyumukhātpramucyate ॥"
+ },
+ {
+  "k": "katha-2.3.14",
+  "id": "katha",
+  "source": "Katha Upaniṣad 2.3.14",
+  "theme": "Freedom",
+  "sk": "यदा सर्वे प्रमुच्यन्ते कामा येऽस्य हृदि श्रिताः । अथ मर्त्योऽमृतो भवत्यत्र ब्रह्म समश्नुते ॥",
+  "en": "When all the desires that dwell in the heart are released, then the mortal becomes immortal — here one attains Brahman.",
+  "iast": "yadā sarve pramucyante kāmā ye'sya hṛdi śritāḥ । atha martyo'mṛto bhavatyatra brahma samaśnute ॥"
+ },
+ {
+  "k": "prashna-1.5",
+  "id": "prashna",
+  "source": "Praśna Upaniṣad 1.5",
+  "theme": "Prāṇa",
+  "sk": "आदित्यो ह वै प्राणो रयिरेव चन्द्रमा रयिर्वा एतत्सर्वं यन्मूर्तं चामूर्तं च तस्मान्मूर्तिरेव रयिः ॥",
+  "en": "The sun is verily prāṇa, and the moon is food (rayi). All this — the formed and the formless — is food; therefore the formed alone is food.",
+  "iast": "ādityo ha vai prāṇo rayireva candramā rayirvā etatsarvaṃ yanmūrtaṃ cāmūrtaṃ ca tasmānmūrtireva rayiḥ ॥"
+ },
+ {
+  "k": "prashna-3.12",
+  "id": "prashna",
+  "source": "Praśna Upaniṣad 3.12",
+  "theme": "Prāṇa",
+  "sk": "उत्पत्तिमायतिं स्थानं विभुत्वं चैव पञ्चधा । अध्यात्मं चैव प्राणस्य विज्ञायामृतमश्नुते ॥",
+  "en": "Knowing the origin, the coming, the abiding, the fivefold pervasion, and the inwardness of prāṇa — one attains the deathless.",
+  "iast": "utpattimāyatiṃ sthānaṃ vibhutvaṃ caiva pañcadhā । adhyātmaṃ caiva prāṇasya vijñāyāmṛtamaśnute ॥"
+ },
+ {
+  "k": "mundaka-1.1.4",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 1.1.4",
+  "theme": "Knowledge",
+  "sk": "द्वे विद्ये वेदितव्ये इति ह स्म यद्ब्रह्मविदो वदन्ति परा चैवापरा च ॥",
+  "en": "Two kinds of knowledge are to be known — so say the knowers of Brahman: the higher and the lower.",
+  "iast": "dve vidye veditavye iti ha sma yadbrahmavido vadanti parā caivāparā ca ॥"
+ },
+ {
+  "k": "mundaka-1.1.6",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 1.1.6",
+  "theme": "The Imperishable",
+  "sk": "यत्तदद्रेश्यमग्राह्यमगोत्रमवर्णमचक्षुःश्रोत्रं तदपाणिपादम् । नित्यं विभुं सर्वगतं सुसूक्ष्मं तदव्ययं यद्भूतयोनिं परिपश्यन्ति धीराः ॥",
+  "en": "That which is unseen, ungraspable, without lineage or color, without eye or ear, without hands or feet — eternal, all-pervading, omnipresent, exceedingly subtle, imperishable — that the wise behold as the source of beings.",
+  "iast": "yattadadreśyamagrāhyamagotramavarṇamacakṣuḥśrotraṃ tadapāṇipādam । nityaṃ vibhuṃ sarvagataṃ susūkṣmaṃ tadavyayaṃ yadbhūtayoniṃ paripaśyanti dhīrāḥ ॥"
+ },
+ {
+  "k": "mundaka-2.2.5",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 2.2.5",
+  "theme": "Brahman",
+  "sk": "यस्मिन् द्यौः पृथिवी चान्तरिक्षमोतं मनः सह प्राणैश्च सर्वैः । तमेवैकं जानथ आत्मानमन्या वाचो विमुञ्चथामृतस्यैष सेतुः ॥",
+  "en": "In whom heaven, earth, and the mid-region are woven — together with the mind and all the breaths — know that One alone as the Self; let go of all other words. That is the bridge to immortality.",
+  "iast": "yasmin dyauḥ pṛthivī cāntarikṣamotaṃ manaḥ saha prāṇaiśca sarvaiḥ । tamevaikaṃ jānatha ātmānamanyā vāco vimuñcathāmṛtasyaiṣa setuḥ ॥"
+ },
+ {
+  "k": "mundaka-3.1.1",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 3.1.1",
+  "theme": "Witness",
+  "sk": "द्वा सुपर्णा सयुजा सखाया समानं वृक्षं परिषस्वजाते । तयोरन्यः पिप्पलं स्वाद्वत्त्यनश्नन्नन्यो अभिचाकशीति ॥",
+  "en": "Two birds, inseparable companions, cling to the same tree. One eats the sweet fruit; the other, not eating, looks on.",
+  "iast": "dvā suparṇā sayujā sakhāyā samānaṃ vṛkṣaṃ pariṣasvajāte । tayoranyaḥ pippalaṃ svādvattyanaśnannanyo abhicākaśīti ॥"
+ },
+ {
+  "k": "mundaka-3.1.6",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 3.1.6",
+  "theme": "Truth",
+  "sk": "सत्यमेव जयते नानृतं सत्येन पन्था विततो देवयानः । येनाक्रमन्त्यृषयो ह्याप्तकामा यत्र तत्सत्यस्य परमं निधानम् ॥",
+  "en": "Truth alone triumphs, not falsehood. By truth the divine path is spread out, on which the sages, their desires fulfilled, ascend to where the highest treasure of truth lies.",
+  "iast": "satyameva jayate nānṛtaṃ satyena panthā vitato devayānaḥ । yenākramantyṛṣayo hyāptakāmā yatra tatsatyasya paramaṃ nidhānam ॥"
+ },
+ {
+  "k": "mundaka-3.2.9",
+  "id": "mundaka",
+  "source": "Muṇḍaka Upaniṣad 3.2.9",
+  "theme": "Liberation",
+  "sk": "स यो ह वै तत्परमं ब्रह्म वेद ब्रह्मैव भवति नास्याब्रह्मवित्कुले भवति । तरति शोकं तरति पाप्मानं गुहाग्रन्थिभ्यो विमुक्तोऽमृतो भवति ॥",
+  "en": "Whoever knows that supreme Brahman becomes Brahman itself. In his family no one ignorant of Brahman is born. He crosses sorrow, crosses sin; released from the knots of the heart, he becomes immortal.",
+  "iast": "sa yo ha vai tatparamaṃ brahma veda brahmaiva bhavati nāsyābrahmavitkule bhavati । tarati śokaṃ tarati pāpmānaṃ guhāgranthibhyo vimukto'mṛto bhavati ॥"
+ },
+ {
+  "k": "mandukya-2",
+  "id": "mandukya",
+  "source": "Māṇḍūkya Upaniṣad 2",
+  "theme": "Brahman",
+  "sk": "सर्वं ह्येतद् ब्रह्मायमात्मा ब्रह्म सोऽयमात्मा चतुष्पात् ॥",
+  "en": "All this is verily Brahman. This Self is Brahman. And this Self has four quarters.",
+  "iast": "sarvaṃ hyetad brahmāyamātmā brahma so'yamātmā catuṣpāt ॥"
+ },
+ {
+  "k": "mandukya-3",
+  "id": "mandukya",
+  "source": "Māṇḍūkya Upaniṣad 3",
+  "theme": "States",
+  "sk": "जागरितस्थानो बहिष्प्रज्ञः सप्ताङ्ग एकोनविंशतिमुखः स्थूलभुग्वैश्वानरः प्रथमः पादः ॥",
+  "en": "The first quarter is Vaiśvānara — whose place is the waking state, conscious of outward things, with seven limbs and nineteen mouths, the enjoyer of the gross.",
+  "iast": "jāgaritasthāno bahiṣprajñaḥ saptāṅga ekonaviṃśatimukhaḥ sthūlabhugvaiśvānaraḥ prathamaḥ pādaḥ ॥"
+ },
+ {
+  "k": "mandukya-7",
+  "id": "mandukya",
+  "source": "Māṇḍūkya Upaniṣad 7",
+  "theme": "Turīya",
+  "sk": "नान्तःप्रज्ञं न बहिष्प्रज्ञं नोभयतःप्रज्ञं न प्रज्ञानघनं न प्रज्ञं नाप्रज्ञम् । अदृष्टमव्यवहार्यमग्राह्यमलक्षणमचिन्त्यमव्यपदेश्यमेकात्मप्रत्ययसारं प्रपञ्चोपशमं शान्तं शिवमद्वैतं चतुर्थं मन्यन्ते स आत्मा स विज्ञेयः ॥",
+  "en": "Not inwardly conscious, not outwardly conscious, not both, not a mass of consciousness, not conscious, not unconscious. Unseen, beyond transaction, ungraspable, without mark, unthinkable, unnameable — the essence of the certainty of the one Self, the stilling of all becoming, peaceful, benign, non-dual: that is the fourth, that is the Self, and that is to be known.",
+  "iast": "nāntaḥprajñaṃ na bahiṣprajñaṃ nobhayataḥprajñaṃ na prajñānaghanaṃ na prajñaṃ nāprajñam । adṛṣṭamavyavahāryamagrāhyamalakṣaṇamacintyamavyapadeśyamekātmapratyayasāraṃ prapañcopaśamaṃ śāntaṃ śivamadvaitaṃ caturthaṃ manyante sa ātmā sa vijñeyaḥ ॥"
+ },
+ {
+  "k": "mandukya-12",
+  "id": "mandukya",
+  "source": "Māṇḍūkya Upaniṣad 12",
+  "theme": "Self-realization",
+  "sk": "अमात्रश्चतुर्थोऽव्यवहार्यः प्रपञ्चोपशमः शिवोऽद्वैत एवमोङ्कार आत्मैव संविशत्यात्मनाऽऽत्मानं य एवं वेद ॥",
+  "en": "The fourth is without measure, beyond all transaction, the stilling of all becoming, peaceful, benign, non-dual. Thus Om is verily the Self; he who knows this enters the Self by the Self.",
+  "iast": "amātraścaturtho'vyavahāryaḥ prapañcopaśamaḥ śivo'dvaita evamoṅkāra ātmaiva saṃviśatyātmanā''tmānaṃ ya evaṃ veda ॥"
+ },
+ {
+  "k": "chandogya-3.14.1",
+  "id": "chandogya",
+  "source": "Chāndogya Upaniṣad 3.14.1",
+  "theme": "Brahman",
+  "sk": "सर्वं खल्विदं ब्रह्म तज्जलानिति शान्त उपासीत । अथ खलु क्रतुमयः पुरुषो यथाक्रतुरस्मिँल्लोके पुरुषो भवति तथेतः प्रेत्य भवति ॥",
+  "en": "All this is indeed Brahman. From it all things spring, into it they return, in it they breathe. One should worship it with a calm mind. A person is made of intention: as his intention here, so does he become hereafter.",
+  "iast": "sarvaṃ khalvidaṃ brahma tajjalāniti śānta upāsīta । atha khalu kratumayaḥ puruṣo yathākraturasmi~lloke puruṣo bhavati tathetaḥ pretya bhavati ॥"
+ },
+ {
+  "k": "chandogya-6.1.4",
+  "id": "chandogya",
+  "source": "Chāndogya Upaniṣad 6.1.4",
+  "theme": "Non-duality",
+  "sk": "यथा सोम्यैकेन मृत्पिण्डेन सर्वं मृन्मयं विज्ञातं स्याद्वाचारम्भणं विकारो नामधेयं मृत्तिकेत्येव सत्यम् ॥",
+  "en": "Just as, my dear, by a single clod of clay all that is made of clay becomes known — the transformation is but a name, a play of words; the clay alone is real.",
+  "iast": "yathā somyaikena mṛtpiṇḍena sarvaṃ mṛnmayaṃ vijñātaṃ syādvācārambhaṇaṃ vikāro nāmadheyaṃ mṛttiketyeva satyam ॥"
+ },
+ {
+  "k": "chandogya-6.2.1",
+  "id": "chandogya",
+  "source": "Chāndogya Upaniṣad 6.2.1",
+  "theme": "One Reality",
+  "sk": "सदेव सोम्येदमग्र आसीदेकमेवाद्वितीयम् । तद्धैक आहुरसदेवेदमग्र आसीदेकमेवाद्वितीयम् ॥",
+  "en": "In the beginning, my dear, this was Being alone — one without a second. Some say it was non-being alone, one without a second, and that being was born from non-being.",
+  "iast": "sadeva somyedamagra āsīdekamevādvitīyam । taddhaika āhurasadevedamagra āsīdekamevādvitīyam ॥"
+ },
+ {
+  "k": "chandogya-6.8.7",
+  "id": "chandogya",
+  "source": "Chāndogya Upaniṣad 6.8.7",
+  "theme": "Mahāvākya",
+  "sk": "स य एषोऽणिमैतदात्म्यमिदं सर्वं तत्सत्यं स आत्मा तत्त्वमसि श्वेतकेतो इति ॥",
+  "en": "That which is the finest essence — this whole world has that as its Self. That is Reality. That is the Self. Thou art That, O Śvetaketu.",
+  "iast": "sa ya eṣo'ṇimaitadātmyamidaṃ sarvaṃ tatsatyaṃ sa ātmā tattvamasi śvetaketo iti ॥"
+ },
+ {
+  "k": "taittiriya-2.1.1",
+  "id": "taittiriya",
+  "source": "Taittirīya Upaniṣad 2.1.1",
+  "theme": "Brahman",
+  "sk": "सत्यं ज्ञानमनन्तं ब्रह्म । यो वेद निहितं गुहायां परमे व्योमन् । सोऽश्नुते सर्वान्कामान्सह ब्रह्मणा विपश्चितेति ॥",
+  "en": "Brahman is truth, knowledge, infinity. One who knows it hidden in the cave of the heart, in the highest heaven, enjoys all desires together with the all-knowing Brahman.",
+  "iast": "satyaṃ jñānamanantaṃ brahma । yo veda nihitaṃ guhāyāṃ parame vyoman । so'śnute sarvānkāmānsaha brahmaṇā vipaściteti ॥"
+ },
+ {
+  "k": "taittiriya-2.6.1",
+  "id": "taittiriya",
+  "source": "Taittirīya Upaniṣad 2.6.1",
+  "theme": "Being",
+  "sk": "असन्नेव स भवति । असद्ब्रह्मेति वेद चेत् । अस्ति ब्रह्मेति चेद्वेद । सन्तमेनं ततो विदुः ॥",
+  "en": "Non-being does he become who knows Brahman as non-being. But if one knows Brahman as being, then they know him as being.",
+  "iast": "asanneva sa bhavati । asadbrahmeti veda cet । asti brahmeti cedveda । santamenaṃ tato viduḥ ॥"
+ },
+ {
+  "k": "taittiriya-2.7.1",
+  "id": "taittiriya",
+  "source": "Taittirīya Upaniṣad 2.7.1",
+  "theme": "Bliss",
+  "sk": "असद्वा इदमग्र आसीत् । ततो वै सदजायत । तदात्मानं स्वयमकुरुत । तस्मात्तत्सुकृतमुच्यत इति । रसो वै सः रसं ह्येवायं लब्ध्वाऽऽनन्दी भवति ॥",
+  "en": "This was non-being in the beginning; from it being was born. It made itself by itself; therefore it is called the well-made. That indeed is essence (rasa); having obtained this essence, one becomes blissful.",
+  "iast": "asadvā idamagra āsīt । tato vai sadajāyata । tadātmānaṃ svayamakuruta । tasmāttatsukṛtamucyata iti । raso vai saḥ rasaṃ hyevāyaṃ labdhvā''nandī bhavati ॥"
+ },
+ {
+  "k": "aitareya-1.1.1",
+  "id": "aitareya",
+  "source": "Aitareya Upaniṣad 1.1.1",
+  "theme": "Creation",
+  "sk": "ॐ आत्मा वा इदमेक एवाग्र आसीन्नान्यत्किञ्चन मिषत् । स ईक्षत लोकान्नु सृजा इति ॥",
+  "en": "In the beginning all this was but the Self — one only. Nothing else whatsoever was blinking. He thought: let me create the worlds.",
+  "iast": "oṃ ātmā vā idameka evāgra āsīnnānyatkiñcana miṣat । sa īkṣata lokānnu sṛjā iti ॥"
+ },
+ {
+  "k": "aitareya-3.3",
+  "id": "aitareya",
+  "source": "Aitareya Upaniṣad 3.3",
+  "theme": "Mahāvākya",
+  "sk": "एष ब्रह्मैष इन्द्र एष प्रजापतिरेते सर्वे देवा इमानि च पञ्चमहाभूतानि पृथिवी वायुराकाश आपो ज्योतींषि । एतदेव जगत् । प्रज्ञानं ब्रह्म ॥",
+  "en": "This is Brahman, this is Indra, this is Prajāpati; these are all the gods, and the five great elements — earth, air, space, water, fire. This whole world is that. Consciousness is Brahman.",
+  "iast": "eṣa brahmaiṣa indra eṣa prajāpatirete sarve devā imāni ca pañcamahābhūtāni pṛthivī vāyurākāśa āpo jyotīṃṣi । etadeva jagat । prajñānaṃ brahma ॥"
+ },
+ {
+  "k": "brihadaranyaka-1.3.28",
+  "id": "brihadaranyaka",
+  "source": "Bṛhadāraṇyaka Upaniṣad 1.3.28",
+  "theme": "Prayer",
+  "sk": "असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥",
+  "en": "Lead me from the unreal to the real. Lead me from darkness to light. Lead me from death to immortality.",
+  "iast": "asato mā sadgamaya । tamaso mā jyotirgamaya । mṛtyormā amṛtaṃ gamaya ॥"
+ },
+ {
+  "k": "brihadaranyaka-1.4.10",
+  "id": "brihadaranyaka",
+  "source": "Bṛhadāraṇyaka Upaniṣad 1.4.10",
+  "theme": "Mahāvākya",
+  "sk": "अहं ब्रह्मास्मीति ह ब्रह्मविद आत्मानमित्युपासते तस्मात्तत्सर्वमभवत् ॥",
+  "en": "'I am Brahman' — thus the knowers of Brahman worship the Self; therefore it has become all this.",
+  "iast": "ahaṃ brahmāsmīti ha brahmavida ātmānamityupāsate tasmāttatsarvamabhavat ॥"
+ },
+ {
+  "k": "brihadaranyaka-2.4.5",
+  "id": "brihadaranyaka",
+  "source": "Bṛhadāraṇyaka Upaniṣad 2.4.5",
+  "theme": "Self-inquiry",
+  "sk": "आत्मा वा अरे द्रष्टव्यः श्रोतव्यो मन्तव्यो निदिध्यासितव्यः । मैत्रेय्यात्मनो वा अरे दर्शनेन श्रवणेन मत्या विज्ञानेनेदं सर्वं विदितम् ॥",
+  "en": "The Self, my dear, is to be seen, heard, reflected upon, and deeply contemplated. By seeing, hearing, thinking of, and knowing the Self, all this is known.",
+  "iast": "ātmā vā are draṣṭavyaḥ śrotavyo mantavyo nididhyāsitavyaḥ । maitreyyātmano vā are darśanena śravaṇena matyā vijñānenedaṃ sarvaṃ viditam ॥"
+ },
+ {
+  "k": "brihadaranyaka-2.3.6",
+  "id": "brihadaranyaka",
+  "source": "Bṛhadāraṇyaka Upaniṣad 2.3.6",
+  "theme": "Neti Neti",
+  "sk": "अथात आदेशो नेति नेति । न ह्येतस्मादिति नेत्यन्यत् परमस्ति । अथ नामधेयं सत्यस्य सत्यमिति ॥",
+  "en": "Now therefore the teaching: 'Not this, not this.' For there is nothing higher beyond this. And its name is the truth of truth.",
+  "iast": "athāta ādeśo neti neti । na hyetasmāditi netyanyat paramasti । atha nāmadheyaṃ satyasya satyamiti ॥"
+ },
+ {
+  "k": "brihadaranyaka-4.4.5",
+  "id": "brihadaranyaka",
+  "source": "Bṛhadāraṇyaka Upaniṣad 4.4.5",
+  "theme": "Mahāvākya",
+  "sk": "स वा अयमात्मा ब्रह्म विज्ञानमयो मनोमयः प्राणमयः ॥",
+  "en": "This Self is Brahman — made of consciousness, made of mind, made of breath.",
+  "iast": "sa vā ayamātmā brahma vijñānamayo manomayaḥ prāṇamayaḥ ॥"
+ },
+ {
+  "k": "svetasvatara-3.8",
+  "id": "svetasvatara",
+  "source": "Śvetāśvatara Upaniṣad 3.8",
+  "theme": "The Person",
+  "sk": "वेदाहमेतं पुरुषं महान्तमादित्यवर्णं तमसः परस्तात् । तमेव विदित्वातिमृत्युमेति नान्यः पन्था विद्यतेऽयनाय ॥",
+  "en": "I know this great Person, radiant as the sun, beyond darkness. Knowing him alone one crosses beyond death; there is no other path to go by.",
+  "iast": "vedāhametaṃ puruṣaṃ mahāntamādityavarṇaṃ tamasaḥ parastāt । tameva viditvātimṛtyumeti nānyaḥ panthā vidyate'yanāya ॥"
+ },
+ {
+  "k": "svetasvatara-4.3",
+  "id": "svetasvatara",
+  "source": "Śvetāśvatara Upaniṣad 4.3",
+  "theme": "Non-duality",
+  "sk": "त्वं स्त्री त्वं पुमानसि त्वं कुमार उत वा कुमारी । त्वं जीर्णो दण्डेन वञ्चसि त्वं जातो भवसि विश्वतोमुखः ॥",
+  "en": "You are woman, you are man; you are youth and maiden too. You, as an old man, totter with a staff; born anew, you face all directions.",
+  "iast": "tvaṃ strī tvaṃ pumānasi tvaṃ kumāra uta vā kumārī । tvaṃ jīrṇo daṇḍena vañcasi tvaṃ jāto bhavasi viśvatomukhaḥ ॥"
+ },
+ {
+  "k": "svetasvatara-6.11",
+  "id": "svetasvatara",
+  "source": "Śvetāśvatara Upaniṣad 6.11",
+  "theme": "God",
+  "sk": "एको देवः सर्वभूतेषु गूढः सर्वव्यापी सर्वभूतान्तरात्मा । कर्माध्यक्षः सर्वभूताधिवासः साक्षी चेता केवलो निर्गुणश्च ॥",
+  "en": "One God, hidden in all beings, all-pervading, the inner Self of all, the overseer of action, the dwelling of all beings, the witness, the knower, the alone, without qualities.",
+  "iast": "eko devaḥ sarvabhūteṣu gūḍhaḥ sarvavyāpī sarvabhūtāntarātmā । karmādhyakṣaḥ sarvabhūtādhivāsaḥ sākṣī cetā kevalo nirguṇaśca ॥"
+ },
+ {
+  "k": "svetasvatara-6.23",
+  "id": "svetasvatara",
+  "source": "Śvetāśvatara Upaniṣad 6.23",
+  "theme": "Devotion",
+  "sk": "यस्य देवे परा भक्तिः यथा देवे तथा गुरौ । तस्यैते कथिता ह्यर्थाः प्रकाशन्ते महात्मनः ॥",
+  "en": "For one who has supreme devotion to God, and as much devotion to the teacher as to God, the truths here told shine forth — for that great soul.",
+  "iast": "yasya deve parā bhaktiḥ yathā deve tathā gurau । tasyaite kathitā hyarthāḥ prakāśante mahātmanaḥ ॥"
+ },
+ {
+  "k": "kaushitaki-2.1",
+  "id": "kaushitaki",
+  "source": "Kauṣītaki Upaniṣad 2.1",
+  "theme": "Prāṇa",
+  "sk": "प्राणो ब्रह्मेति ह स्माह कौषीतकिः ॥",
+  "en": "'Prāṇa is Brahman' — so said Kauṣītaki.",
+  "iast": "prāṇo brahmeti ha smāha kauṣītakiḥ ॥"
+ },
+ {
+  "k": "kaushitaki-3.2",
+  "id": "kaushitaki",
+  "source": "Kauṣītaki Upaniṣad 3.2",
+  "theme": "The Self",
+  "sk": "स होवाच प्राणोऽस्मि प्रज्ञात्मा तं मामायुरमृतमित्युपास्व ॥",
+  "en": "He said: 'I am prāṇa, the conscious self. Worship me as life, as immortality.'",
+  "iast": "sa hovāca prāṇo'smi prajñātmā taṃ māmāyuramṛtamityupāsva ॥"
+ },
+ {
+  "k": "maitrayani-5.8",
+  "id": "maitrayani",
+  "source": "Maitrāyaṇī Upaniṣad 5.8",
+  "theme": "The One",
+  "sk": "एष हि खल्वात्मेशानः शंभुर्भवो रुद्रः प्रजापतिर्विश्वसृड्ढिरण्यगर्भः सत्यं प्राणो हंसः शान्तो विष्णुर्नारायणोऽर्कः सविता धाता सम्राडिन्द्र इन्दुरिति ॥",
+  "en": "This Self is the lord: benign, existence, Rudra, Prajāpati, the maker of the universe, Hiraṇyagarbha, truth, prāṇa, the swan, the peaceful one, Viṣṇu, Nārāyaṇa, the sun, Savitṛ, the sustainer, the universal king, Indra, the moon.",
+  "iast": "eṣa hi khalvātmeśānaḥ śaṃbhurbhavo rudraḥ prajāpatirviśvasṛḍḍhiraṇyagarbhaḥ satyaṃ prāṇo haṃsaḥ śānto viṣṇurnārāyaṇo'rkaḥ savitā dhātā samrāḍindra induriti ॥"
+ },
+ {
+  "k": "maitrayani-4.15",
+  "id": "maitrayani",
+  "source": "Maitrāyaṇī Upaniṣad 4.15",
+  "theme": "Prayer",
+  "sk": "नमः शान्तात्मने तुभ्यं नमो गुह्यतमाय च । अचिन्त्यायाप्रमेयाय अनादिनिधनाय च ॥",
+  "en": "Salutation to you, O peaceful Self; salutation to the most hidden, the unthinkable, the immeasurable, the one without beginning or end.",
+  "iast": "namaḥ śāntātmane tubhyaṃ namo guhyatamāya ca । acintyāyāprameyāya anādinidhanāya ca ॥"
+ }
+]
