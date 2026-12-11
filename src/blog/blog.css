@@ -59,6 +59,8 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  margin: 0;
+  color: var(--ink);
 }
 #blogRoot .brand-mark{
   width: 32px;
@@ -87,6 +89,8 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: var(--ink);
+  text-shadow: none;
 }
 #blogRoot .topbar-actions{
   margin-left: auto;
@@ -127,10 +131,19 @@
   border-color: var(--accent-2);
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (reset site-global .hero: dark bg/min-height/flex) ---------- */
 #blogRoot .hero{
+  display: block;
+  min-height: 0;
+  margin: 0;
   padding: 28px 0 6px;
   text-align: center;
+  background: transparent none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  align-items: normal;
 }
 #blogRoot .hero-eyebrow{
   display: inline-block;
@@ -144,6 +157,10 @@
 #blogRoot .hero h1{
   font-size: clamp(30px, 4.6vw, 46px);
   line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: none;
+  font-weight: 600;
 }
 #blogRoot .hero h1 em{
   font-style: italic;
@@ -158,6 +175,7 @@
   color: var(--ink-soft);
   font-size: 15.5px;
   line-height: 1.65;
+  text-shadow: none;
 }
 
 /* ---------- search ---------- */
