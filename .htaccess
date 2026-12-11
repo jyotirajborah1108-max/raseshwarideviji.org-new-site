@@ -1,2 +1,8 @@
 AddDefaultCharset UTF-8
 DirectoryIndex dist/index.html index.html
+# Clean URLs (/blogs, /blog-explorer?q=..): serve the SPA for any path
+# that is not a real file or directory. Assets (src/..., dist/...) pass through.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ dist/index.html [L]

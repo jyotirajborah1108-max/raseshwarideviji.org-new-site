@@ -6,12 +6,19 @@ export const state = {
   route: () => {},
 };
 
-const UD_BASE = "#/upanishads-database";
+const UD_BASE = "/upanishads-database";
 export function go(sub) {
   const clean = String(sub).replace(/^#?\/?/, "").replace(/^upanishads-database\/?/, "");
   const t = clean ? UD_BASE + "/" + clean : UD_BASE;
-  if (location.hash === t) { try { state.route(); } catch (e) {} }
-  else location.hash = t;
+  if (window.__HASHMODE) {
+    const h = "#" + t;
+    if (location.hash === h) { try { state.route(); } catch (e) {} }
+    else location.hash = h;
+  } else if (window.__goRoute) window.__goRoute(t);
+  else {
+    try { history.pushState(null, "", t); } catch (e) {}
+    try { state.route(); } catch (e2) {}
+  }
 }
 
 export function parseRoute(sub) {

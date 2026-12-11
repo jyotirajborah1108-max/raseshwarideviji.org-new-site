@@ -1048,8 +1048,7 @@ window.__DIST__ = true;
     ensureMeta("name", "twitter:title", title);
     ensureMeta("name", "twitter:description", d);
     try {
-      var gen = (window.generatorName || "");
-      var curl = location.origin + location.pathname + "#" + h;
+      var curl = location.origin + (h === "/home" ? "/" : h);
       ensureMeta("property", "og:url", curl);
       var lc = document.querySelector('link[rel="canonical"]');
       if(!lc){ lc = document.createElement("link"); lc.setAttribute("rel","canonical"); document.head.appendChild(lc); }
@@ -1058,7 +1057,7 @@ window.__DIST__ = true;
     var old = document.getElementById("seo-ld");
     if (old) old.remove();
     var ld = null;
-    var crumbs = [{"@type":"ListItem","position":1,"name":"Home","item":"#/home"}];
+    var crumbs = [{"@type":"ListItem","position":1,"name":"Home","item": location.origin + "/"}];
     if (h && h !== "/home") crumbs.push({"@type":"ListItem","position":2,"name":title});
     if (h === "/katha-upanishad"){
       ld = {"@context":"https://schema.org","@graph":[
@@ -1116,10 +1115,57 @@ window.__DIST__ = true;
       }
     }, 1200);
   }
-  function render(){
-    var raw = (location.hash || "");
-    var h = raw.replace(/^#/,"").split("?")[0];
+  /* ---------- route mode: clean paths on the live domain, hash inside Perchance/file previews ----------
+     On raseshwarideviji.com (Hostinger, Apache fallback to dist/index.html) the
+     address bar shows /blogs, /blog-explorer?q=.., etc. Inside Perchance
+     (subdomain iframe) and file:// previews, pushState paths would not resolve,
+     so the classic #/routes stay. Override: sessionStorage __ROUTE_MODE. */
+  window.__HASHMODE = (function(){
+    try {
+      var ov = null; try { ov = sessionStorage.getItem("__ROUTE_MODE"); } catch(e0) {}
+      if (ov === "clean") return false;
+      if (ov === "hash") return true;
+      if (location.protocol === "file:" || location.protocol === "blob:") return true;
+      var hn = String(location.hostname || "");
+      if (!hn) return true;
+      if (/(^|\.)perchance\.org$/i.test(hn)) return true;
+    } catch(e) { return true; }
+    return false;
+  })();
+  window.__routePath = function(){
+    var h;
+    if (window.__HASHMODE){
+      h = ((location.hash || "").replace(/^#/, "").split("?")[0] || "/home");
+    } else {
+      /* Migrate legacy #/ links (old shares/bookmarks) to clean URLs once. */
+      try {
+        var lh = location.hash || "";
+        if (lh.indexOf("#/") === 0) history.replaceState(null, "", lh.slice(1));
+      } catch(eM) {}
+      h = (location.pathname || "/").split("?")[0];
+      if (h.length > 1) h = h.replace(/\/+$/, "");
+      if (!h) h = "/";
+      if (h === "/") h = "/home";
+    }
     if (h.charAt(0) !== "/") h = "/home";
+    return h;
+  };
+  window.__goRoute = function(h){
+    h = String(h == null ? "" : h);
+    if (h.charAt(0) !== "/") h = "/" + h;
+    if (window.__HASHMODE){
+      var t = "#" + h;
+      if (location.hash === t){ try { render(); } catch(e) {} }
+      else location.hash = t;
+    } else {
+      try { history.pushState(null, "", h); }
+      catch(eP){ location.hash = "#" + h; return; }
+      try { render(); } catch(eR) {}
+      try { window.scrollTo(0, 0); } catch(eS) {}
+    }
+  };
+  function render(){
+    var h = window.__routePath();
     var udSub = "";
     if (h.indexOf("/upanishads-database/") === 0){ udSub = h.slice("/upanishads-database/".length); h = "/upanishads-database"; }
     var fn = ROUTES[h] || ROUTES["/404"];
@@ -1287,7 +1333,7 @@ window.__DIST__ = true;
         if (selIdx >= 0 && _links[selIdx].scrollIntoView) _links[selIdx].scrollIntoView({block:"nearest"});
       } else if (ev.key === "Enter"){
         var _go = selIdx >= 0 ? _links[selIdx] : _links[0];
-        if (_go && document.activeElement === document.getElementById("searchInput")){ ev.preventDefault(); closeSearch(); location.hash = _go.getAttribute("href"); }
+        if (_go && document.activeElement === document.getElementById("searchInput")){ ev.preventDefault(); closeSearch(); window.__goRoute(_go.getAttribute("href").replace(/^#/, "")); }
       }
     }
   });
@@ -1322,8 +1368,8 @@ window.__DIST__ = true;
   }, {passive:true});
     var JOURNEY = ["/about","/childhood","/preaching","/foundation","/empowerment","/guruji","/philosophy"];
   function homeVerse(){
-    var hh = (location.hash || "").replace(/^#/g, "");
-    if (hh !== "/home" && hh !== "") return;
+    var hh = window.__routePath();
+    if (hh !== "/home") return;
     var hero = document.querySelector("#view .hero");
     if (!hero || document.querySelector("#view .votd")) return;
     var keys = Object.keys(UPAN);
@@ -1406,6 +1452,18 @@ window.__DIST__ = true;
     document.getElementById("view").appendChild(nav);
   }
   window.addEventListener("hashchange", render);
+  window.addEventListener("popstate", function(){ if (!window.__HASHMODE) render(); });
+  /* Clean-URL mode: "#/route" links navigate via pushState so the bar stays clean. */
+  document.addEventListener("click", function(ev){
+    if (window.__HASHMODE) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#/"]') : null;
+    if (!a) return;
+    if (ev.defaultPrevented || ev.button > 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var t = a.getAttribute("target");
+    if (t && t !== "_self") return;
+    ev.preventDefault();
+    window.__goRoute(a.getAttribute("href").slice(1));
+  });
   render();
 })();
 /* Direct loads (first paint on a #/route, incl. crawlers) must boot the route's
@@ -1413,7 +1471,7 @@ window.__DIST__ = true;
    Each ensure is idempotent; the CSS-link check skips already-booted routes. */
 function bootRoute(){
   try{
-    var h=((location.hash||"").replace(/^#/,"").split("?")[0]||"/home");
+    var h=(window.__routePath()||"/home");
     if(h==="/satsang-sangrah"&&!document.getElementById("satsCss")&&window.satsEnsure)satsEnsure();
     if(h==="/blog-explorer"&&!document.getElementById("blogCss")&&window.blogEnsure)blogEnsure();
     if((h==="/calendar"||h==="/panchang")&&!document.getElementById("calCss")&&window.calEnsure)calEnsure();
@@ -3134,14 +3192,21 @@ function syncUrl() {
   const defaultLang = state.langs.size === 1 && state.langs.has(DEFAULT_LANG);
   if (!defaultLang) parts.push("lang=" + encodeURIComponent([...state.langs].join(",")));
   if (state.sort !== "newest") parts.push("sort=" + state.sort);
-  const hash = parts.join("&");
-  history.replaceState(null, "", hash ? "#/blog-explorer?" + hash : "#/blog-explorer");
+  const q = parts.join("&");
+  if (window.__HASHMODE) history.replaceState(null, "", q ? "#/blog-explorer?" + q : "#/blog-explorer");
+  else history.replaceState(null, "", "/blog-explorer" + (q ? "?" + q : ""));
 }
 
 function readUrl() {
-  const _h = location.hash.replace(/^#/, "");
-  const _q = _h.indexOf("?") >= 0 ? _h.slice(_h.indexOf("?") + 1) : (/^\//.test(_h) ? "" : _h);
-  const params = new URLSearchParams(_q);
+  let params;
+  if (window.__HASHMODE) {
+    const _h = location.hash.replace(/^#/, "");
+    const _q = _h.indexOf("?") >= 0 ? _h.slice(_h.indexOf("?") + 1) : (/^\//.test(_h) ? "" : _h);
+    params = new URLSearchParams(_q);
+  } else {
+    try { params = new URLSearchParams(location.search || ""); }
+    catch (e) { params = new URLSearchParams(""); }
+  }
   const q = params.get("q");
   const cat = params.get("cat");
   const year = params.get("year");
@@ -3198,21 +3263,25 @@ function isPlatformHost(url) {
 }
 
 /* Only our own state belongs in a share link — the host may append its own
-   marker (e.g. #edit) which must not travel with it. */
-function stateHash() {
-  const raw = location.hash.replace(/^#/, "");
-  if (!raw) return "";
-  const params = new URLSearchParams(raw);
+   marker (e.g. #edit) which must not travel with it. Shared links are always
+   clean (/blog-explorer?...) so they work as pasted anywhere. */
+function stateQuery() {
+  const src = window.__HASHMODE ? location.hash.replace(/^#/, "") : String(location.search || "").replace(/^\?/, "");
+  if (!src) return "";
+  let params = null;
+  try { params = new URLSearchParams(src); } catch (e) { return ""; }
+  const keep = new URLSearchParams();
   for (const key of ["q", "cat", "year", "lang", "sort"]) {
-    if (params.has(key)) return "#" + raw;
+    if (params.has(key)) keep.set(key, params.get(key));
   }
-  return "";
+  const s = keep.toString();
+  return s ? "?" + s : "";
 }
 
 function shareUrl() {
-  const hash = stateHash();
-  const host = shareHostUrl();
-  return host ? host + hash : location.href.split("#")[0] + hash;
+  const path = "/blog-explorer" + stateQuery();
+  const host = String(shareHostUrl() || "").replace(/\/+$/, "");
+  return host ? host + path : location.origin + path;
 }
 
 async function copyText(text) {
@@ -3691,7 +3760,7 @@ function ensureBook(){
   return bookPromise;
 }
 /* ============ native Study views: home + reader ============ */
-function onStudyRoute(){ try { return (location.hash||"").indexOf("#/study-dashboard")===0; } catch(e){ return false; } }
+function onStudyRoute(){ try { return window.__routePath()==="/study-dashboard"; } catch(e){ return false; } }
 function paint(scroll){
   if(!onStudyRoute()) return;
   draftSave();

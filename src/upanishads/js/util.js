@@ -84,9 +84,11 @@ export function shareLink(hash = "") {
   // Standalone hosts (Hostinger dist build) have no Perchance page URL —
   // share the real origin. On Perchance keep the top-level generator URL
   // (subdomain iframe URLs are not directly navigable).
-  if (window.__DIST__) return location.origin + location.pathname + (hash || "");
+  const h = String(hash || "");
+  if (window.__DIST__ && !window.__HASHMODE && h.charAt(0) === "#") return location.origin + (h.slice(1) || "/");
+  if (window.__DIST__) return location.origin + location.pathname + h;
   const name = window.generatorName || "";
-  return `https://perchance.org/${name}${hash || ""}`;
+  return `https://perchance.org/${name}${h || ""}`;
 }
 
 /* Fullscreen — a distraction-free reading mode, and the only thing that hides

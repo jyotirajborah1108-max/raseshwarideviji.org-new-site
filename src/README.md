@@ -1,14 +1,20 @@
 # Raseshwari Devi Ji — official-site rebuild (v2 world-class pass)
 
 Perchance SPA clone of https://www.raseshwarideviji.org/ (Braj Gopika Seva Mission).
-Hash-routed (`#/about`, `#/events`, …), responsive, no build step.
+Clean URLs on the live domain (`/about`, `/blog-explorer?q=…`), hash fallback (`#/about`) inside Perchance/file previews. Responsive, no build step.
 
 ## Files
 - `main.pjs` — `$meta` (title, description, tags, social `image`) + `site` contact info + `lockedFromChapter = 11` (Study free-preview cutoff). No plugin imports, no embeds.
-- `index.html` — the whole site: CSS, nav, all page templates, hash router (`render()` + `bootRoute()` for direct-load), footer. No iframes — every dashboard is native.
+- `index.html` — the whole site: CSS, nav, all page templates, dual-mode router (`render()` + `bootRoute()` for direct-load; clean paths live, hash in previews), footer. No iframes — every dashboard is native.
 - `src/images/` — local artwork (`re-*.webp` heroes, `logo.png`, blog cards, `social-share.jpg` social card).
 
-## Routes (hash-routed SPA)
+## Routes (clean URLs on live domain, hash fallback in previews)
+
+Routing contract (`window.__HASHMODE`, `window.__routePath()`, `window.__goRoute(h)` in index.html/dist):
+- Live domain (any non-Perchance host, e.g. raseshwarideviji.com): `__HASHMODE === false`. Address bar shows `/blogs`, `/blog-explorer?q=krishna`, `/upanishads-database/isha`. Link clicks on `href="#/…"` are intercepted → `pushState` + render; `popstate` re-renders. Blog filter state lives in `location.search` (`syncUrl`/`readUrl`); share links are always clean (`shareUrl()` → `origin + /blog-explorer?…`). Upanishads sub-nav goes through `window.__goRoute` (`src/upanishads/js/state.js`). Canonical + `og:url` + JSON-LD breadcrumb home are absolute clean URLs (`location.origin + path`, home = `/`).
+- Perchance preview / `file:` / `blob:` (or `sessionStorage __ROUTE_MODE=hash`, the `clean` value forces the other way for testing): classic `#/…` hash routing, unchanged. `.htaccess` is irrelevant there.
+- Legacy `#/…` URLs on the live domain self-migrate: `__routePath()` replaces them with the clean equivalent once (old shares/bookmarks keep working).
+- Requires repo root = web root (Apache `mod_rewrite` fallback in root `.htaccess`: non-file/non-dir → `dist/index.html`; `<base href="/">` keeps `src/…` assets resolving). Crawlers get per-route titles/descriptions (no prerender).
 `#/katha-upanishad` is the SEO pillar page for "katha / katho upanishad": Nachiketa and Death, six sections, six key verses in plain English, the chariot image, the good vs the pleasant, Q&A + FAQPage/Article JSON-LD, dynamic title/meta via `setSEO()`. Interlinked from `#/upanishads`, nav dropdown, footer Study, and `<noscript>` fallback.
 `#/upanishads` hub: cinematic hero (src/images/upanishads-hero.jpg) + stats → etymology hook → "what each thing is" overview → four great sayings banner → "Meet the thirteen" card grid (`upanCard()`: photos where available, colored name-plates otherwise) → five stories → three reading paths → interactive Vedic map → timeline → studies → Database. State in `vedSel`, paint in `paintVedMap()` (re-run on `#vedMapBox` after each render; `vedPickVeda`/`vedPickUp` on window for inline onclick).
 
@@ -33,7 +39,7 @@ Old embed machinery (`E`/`EMBT`/`embedPage()`/`mountEmbeds()`, main.pjs `embeds`
 - `index.html` is a Perchance body-fragment (no doctype/head/charset). Served raw by a static host, browsers fall back to Latin-1 and every non-ASCII character breaks (`mā`→`mÄ`, `ṛ`→`rÃ`, `↗`→`ât'`, Devanagari/❁ garbled) — plus quirks mode, no viewport/title. The Perchance preview is unaffected (platform supplies the document shell).
 - Fix: `dist/index.html` is a build of the same sources as a complete standalone document (doctype at byte 0, `<meta charset="utf-8">`, viewport, title/SEO, `<base href="/">`, Google Fonts, combined styles, body, `window.root` shim with `lockedFromChapter = 11` + site contacts, then the original scripts in order; canonical URLs use `location.origin` instead of perchance.org). Zero `[...]` engine templates and zero `evaluateItem`/`{import}` remain; all asset refs are relative `src/...` / `./src/...`.
 - Rebuild: the builder lives in the agent session (reads `index.html`, splits links/styles/body/scripts, string-replaces the canonical line, syntax-checks each classic script with `new Function`, writes `dist/index.html`). Re-run it after any `index.html` change; `src/` edits need no rebuild (loaded live at runtime). Per-file check: doctype first, charset < 1024 bytes, `window.__DIST__` shim present.
-- Deployment (repo root = Hostinger web root): root `.htaccess` sets `AddDefaultCharset UTF-8` and `DirectoryIndex dist/index.html index.html`, so `/` serves the standalone doc and `/src/...` assets resolve. If `.htaccess`/DirectoryIndex is ignored, set the domain's index file to `dist/index.html` manually.
+- Deployment (repo root = Hostinger web root): root `.htaccess` sets `AddDefaultCharset UTF-8` and `DirectoryIndex dist/index.html index.html`, plus a `mod_rewrite` SPA fallback (any path that is not a real file/dir → `dist/index.html`), so `/` serves the standalone doc, `/src/...` assets resolve, and clean URLs (`/blogs`, `/upanishads-database/isha`, `/blog-explorer?q=..`) load on direct visit/refresh. If `.htaccess`/DirectoryIndex is ignored, set the domain's index file to `dist/index.html` manually.
 - `shareLink()` in `src/upanishads/js/util.js` is origin-aware: `__DIST__` → real origin, Perchance → top-level generator URL.
 
 ## Design language (from `scratch/message-attachments/Raseshwari_Devi_Ji_Reimagined.tar.gz`)
@@ -102,7 +108,7 @@ night `.quote`/`.mv` panels with gold glow; teal `.news` panel; scroll `.reveal`
 - Polish CSS: `::selection` gold, styled scrollbar, `.journeynav`/`.votd`/`.readtime`/TOC-active styles, card `:focus-within`, `.reveal` safety timeout (1600ms) so content can never stick hidden.
 - Fixed: hero image `preload`, font `<link>`s moved out of `<style>`, instant scroll-to-top on route change.
 ## v2 world-class layer (all inside `index.html`, no build step)
-- **SEO/meta**: full per-route titles + descriptions (`TITLES`/`DESCS`), OG + Twitter + canonical (hash URL) + theme-color via `ensureMeta()` in `setSEO()`; JSON-LD per route (Article+FAQ+Breadcrumb on katha, CollectionPage on upanishads hubs, WebPage+Breadcrumb elsewhere); `$meta.image` social card (`src/images/social-share.jpg`, uploaded copy in `$meta`).
+- **SEO/meta**: full per-route titles + descriptions (`TITLES`/`DESCS`), OG + Twitter + canonical (absolute clean URL) + theme-color via `ensureMeta()` in `setSEO()`; JSON-LD per route (Article+FAQ+Breadcrumb on katha, CollectionPage on upanishads hubs, WebPage+Breadcrumb elsewhere); `$meta.image` social card (`src/images/social-share.jpg`, uploaded copy in `$meta`).
 - **Perf**: non-blocking font links, hero `fetchpriority="high"`, lazy+async-decoded images everywhere (post-render pass fills missing `alt` from card headings), IO-lazy dashboard iframes (700px rootMargin) with shimmer skeleton + named titles, dots honoured under reduced-motion.
 - **A11y**: skip link, `<main id="view">`, `aria-current`, `aria-haspopup/expanded` dropdowns (click + hover + Esc/outside-close), grouped mobile drawer with `aria-expanded`, focus-visible ring, 44px+ targets, toast `role="status"`, print stylesheet.
 - **UX**: site search (`⌕` button or `/`, overlay over pages/Upanishads/blogs, Esc closes), scroll progress + back-to-top + header shadow, breadcrumbs with parent trails, Katha study aids (anchor TOC, share via Web Share/clipboard, copy-verses), validated newsletter with stored timestamp, grouped drawer (Devi Ji / Wisdom / Gather), instant scroll-to-top on route change (CSS smooth-scroll would otherwise animate it).
