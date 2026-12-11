@@ -133,3 +133,11 @@ out to the original articles. `src/` holds no large assets by design.
 - Katha `#/katha-upanishad`: reviewed/reading-time byline + dateModified, "Sources & how this guide was made" box (Anandashrama ed., Hume/Muller/Paramananda, no-AI note, numbering caveat), citation string, corrections via Connect.
 - Database: library subtitle carries provenance line; full method stays in Sources tab; footer links "Sources & method" to `#/upanishads-database/sources`.
 - CSS: `.trustbar/.trustgrid/.citebox/.covtable/.faqbox/.covwrap` (restrained paper cards; coverage table scrolls via existing `.tscroll` on phones).
+
+## Design-system pass from GitHub skills (Dec 2026)
+- Sources (public, fetched to scratch/design-skills/): Ralpberry-Labs/ui-ux-design-skill (MIT: tokens, type scale, spacing grid, contrast, review checklist), BekhruzTursunboev/Bexa FORGE skill (editorial dials, eyebrows, one-accent, section anatomy, banned-patterns), jpoindexter/design-engineering-canon (Tesler, progressive disclosure, Gestalt, UX laws). Dials chosen: SPATIAL_TENSION 5, MOTION_DEPTH 2 (restraint kept), STRUCTURE_CHAOS 2.
+- Tokens added to :root in both builds: --space-1..16, --link (#8A4B0E, 6.6:1 on paper), --radius-lg/md/sm/xs, --shadow-1/2/btn, --z-sticky/top/toast/skip. Radius/shadow/z repointed at tokens.
+- Contrast fixes (all AA now): .btn.maroon text white->night (6.8:1); saffron2 text-links -> --link (5.9-6.8:1); v5 maroon gradient dark end lifted to #D2731F. Kept: saffron2 for large display only (3.8:1, 3.0 needed).
+- Type: fractional sizes collapsed to scale (10/11/11.5->12, 12.5->13, 13.5->14, 14.5->15, 15.5->16); Cormorant dropped (2-family rule, --seriff now Fraunces; font file no longer loaded); prose 75ch->65ch; stat numerals tabular.
+- Spacing: section 40->48px, card/prose/hero/page-hero/news/side/ashram/stat paddings onto 4px grid; gaps 10->12, 6->8, 7->8.
+- Section anatomy: .sec-eyebrow kickers on all 14 Upanishads-hub sections. Banned glows removed (.upil.on, .vedtile.on keep outline/bg). Exceptions: mobile hero/button padding kept (tuned tap targets); light-only brand (deliberate, dark hero zones give contrast range).

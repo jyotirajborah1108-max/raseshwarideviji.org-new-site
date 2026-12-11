@@ -13,9 +13,14 @@
 <link rel="preload" as="image" href="src/images/re-hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+    --link:#8A4B0E;
+    --radius-lg:20px;--radius-md:16px;--radius-sm:12px;--radius-xs:8px;
+    --shadow-1:0 4px 14px rgba(31,26,20,.06);--shadow-2:0 18px 44px rgba(20,13,6,.28);--shadow-btn:0 10px 24px rgba(20,13,6,.22);
+    --z-sticky:50;--z-top:95;--z-toast:170;--z-skip:200;
     --cream:#FFF8EE; --cream2:#F8EDDC; --paper:#FFFCF6; --ink:#1F1A14; --muted:#5D5247;
     --gold:#FFC85A; --gold2:#d9a441; --saffron:#E67E22; --saffron2:#C96A1A;
     --maroon:#7a1f1f; --maroon2:#5c1616;
@@ -42,171 +47,172 @@
   a{color:var(--maroon)}
   #app{max-width:1180px;margin:0 auto;padding:0 18px}
   /* ---------- header ---------- */
-  header.site{position:sticky;top:0;z-index:50;background:transparent;padding:12px 12px 0}
-  .navrow{max-width:1060px;margin:0 auto;padding:8px 8px 8px 18px;display:flex;gap:14px;align-items:center;
+  header.site{position:sticky;top:0;z-index:var(--z-sticky);background:transparent;padding:12px 12px 0}
+  .navrow{max-width:1060px;margin:0 auto;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;
     background:rgba(27,19,11,.85);border:1px solid rgba(255,200,90,.35);border-radius:999px;
     box-shadow:0 18px 50px rgba(0,0,0,.40);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#FFF8EE;margin-right:auto}
   .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);
     background:var(--gold)}
   .brand b{font-family:Fraunces,Georgia,serif;font-size:19px;display:block;line-height:1.1;color:#FFF8EE;font-weight:600}
-  .brand small{font-family:"Public Sans",Arial,sans-serif;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1.5px}
-  nav.desk{display:flex;gap:2px;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;font-weight:600}
+  .brand small{font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1.5px}
+  nav.desk{display:flex;gap:2px;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:600}
   nav.desk>div{position:relative}
   nav.desk a.nl, nav.desk button.nl{background:none;border:0;cursor:pointer;color:#FFF8EE;
-    text-decoration:none;padding:9px 11px;border-radius:999px;font-size:13.5px;font-weight:600;font-family:inherit;white-space:nowrap;transition:color .2s,background .2s}
+    text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;font-family:inherit;white-space:nowrap;transition:color .2s,background .2s}
   nav.desk a.nl:hover, nav.desk button.nl:hover, nav.desk a.nl.on{background:rgba(255,200,90,.14);color:var(--gold)}
   nav.desk .drop{position:absolute;top:110%;right:0;min-width:260px;background:#211B16;color:#FFF8EE;
-    border:1px solid rgba(255,200,90,.25);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.45);padding:6px;display:none}
+    border:1px solid rgba(255,200,90,.25);border-radius:var(--radius-md);box-shadow:0 28px 60px rgba(0,0,0,.45);padding:6px;display:none}
   nav.desk div:hover .drop, nav.desk div:focus-within .drop{display:block}
-  nav.desk .drop a{display:block;padding:9px 12px;border-radius:12px;text-decoration:none;color:#FFF8EE}
+  nav.desk .drop a{display:block;padding:8px 12px;border-radius:12px;text-decoration:none;color:#FFF8EE}
   nav.desk .drop a:hover{background:rgba(255,200,90,.12)}
   nav.desk .drop a span{display:block;font-size:12px;color:#D8CBB8}
   #burger{display:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#FFF8EE;border-radius:50%;
-    font-size:18px;width:42px;height:42px;cursor:pointer}
-  #drawer{display:none;border:1px solid rgba(255,200,90,.25);background:#211B16;border-radius:20px;padding:10px 18px 18px;
+    font-size:18px;width:44px;height:44px;cursor:pointer}
+  #drawer{display:none;border:1px solid rgba(255,200,90,.25);background:#211B16;border-radius:var(--radius-lg);padding:12px 16px 16px;
     font-family:"Public Sans",Arial,sans-serif;font-size:15px;margin-top:8px;color:#FFF8EE}
   #drawer.open{display:block}
-  #drawer a{display:block;padding:9px 4px;color:#FFF8EE;text-decoration:none;border-bottom:1px dashed rgba(255,200,90,.2)}
+  #drawer a{display:block;padding:8px 4px;color:#FFF8EE;text-decoration:none;border-bottom:1px dashed rgba(255,200,90,.2)}
   #drawer .grp{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin:12px 0 2px;font-weight:700}
   /* ---------- hero ---------- */
-  .hero{position:relative;border-radius:20px;overflow:hidden;margin:22px 0;box-shadow:0 18px 44px rgba(20,13,6,.30);
+  .hero{position:relative;border-radius:var(--radius-lg);overflow:hidden;margin:24px 0;box-shadow:var(--shadow-2);
     border:1px solid rgba(255,200,90,.22);min-height:520px;display:flex;align-items:flex-end;background:var(--night)}
   .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
   .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,6,.62) 0%,rgba(20,13,6,.28) 45%,rgba(20,13,6,.90) 100%)}
-  .hero .txt{position:relative;color:#FFF8EE;padding:60px 40px 46px;max-width:780px}
+  .hero .txt{position:relative;color:#FFF8EE;padding:64px 40px 48px;max-width:780px}
   .hero .kicker{display:flex;align-items:center;gap:12px;font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
   .hero .kicker::before{content:"";width:40px;height:2px;background:var(--gold);border-radius:2px}
   .hero h1{font-size:clamp(38px,5.4vw,64px);margin:.35em 0 .3em;line-height:1.02;font-weight:500;text-shadow:0 2px 18px rgba(0,0,0,.55)}
   .hero h1 .gold-text{font-style:italic}
   .hero p{font-size:18px;color:#EADDC8;max-width:640px}
   .hero .goldrule{height:2px;width:160px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 4px;border-radius:2px}
-  .pillars{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .pillars{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
   .pillars span{border:1px solid rgba(255,200,90,.45);background:rgba(20,13,6,.45);color:#FFE8AE;
-    border-radius:999px;padding:9px 20px;font-size:13px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px)}
+    border-radius:999px;padding:8px 24px;font-size:13px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(6px)}
   .cue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;
-    background:none;border:0;cursor:pointer;color:#FFE8AE;font-family:"Public Sans",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
-  .cue b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,200,90,.7);
+    background:none;border:0;cursor:pointer;color:#FFE8AE;font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+  .cue b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,200,90,.7);
     background:rgba(20,13,6,.5);color:var(--gold);font-size:18px}
   .dots{display:none}
-  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .btn{font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:15px;border-radius:999px;padding:13px 28px;cursor:pointer;
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:15px;border-radius:999px;padding:12px 24px;cursor:pointer;
     text-decoration:none;display:inline-block;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .18s ease}
   .btn:hover{transform:scale(1.03)}
-  .btn.gold{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:0 10px 24px rgba(122,84,50,.30)}
+  .btn.gold{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:var(--shadow-btn)}
   .btn.ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
-  .btn.maroon{background:var(--saffron);color:#fff;border-color:var(--saffron2);box-shadow:0 10px 24px rgba(122,31,31,.25)}
+  .btn.maroon{background:var(--saffron);color:var(--night);border-color:var(--saffron2);box-shadow:var(--shadow-btn)}
   .btn.line{background:transparent;color:var(--teal);border-color:var(--teal)}
   .gold-text{background:linear-gradient(100deg,#FFE8AE 0%,#FFC85A 45%,#E8963F 70%,#FFE8AE 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
   .reveal.in{opacity:1;transform:none}
-  .wideimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0}
+  .wideimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin:16px 0}
   .wideimg img{display:block;width:100%;aspect-ratio:21/7;object-fit:cover}
   @media(prefers-reduced-motion:reduce){
     .hero img.bg{animation:none}.reveal{opacity:1;transform:none;transition:none}
     .btn.gold::after,.pillars span{animation:none}.dots{display:none}
   }
   /* ---------- sections / cards ---------- */
-  section.block{margin:40px 0}
+  section.block{margin:48px 0}
   .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
   .sec-head h2{font-size:clamp(30px,4vw,42px);margin:0;font-weight:500}
   .sec-head .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent);min-width:60px;border-radius:2px}
-  .sec-head a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2)}
+  .sec-head a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--link)}
   .grid{display:grid;gap:20px}
   .grid.c3{grid-template-columns:repeat(3,1fr)}
   .grid.c2{grid-template-columns:repeat(2,1fr)}
   .grid.c4{grid-template-columns:repeat(4,1fr)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
-    box-shadow:0 4px 14px rgba(31,26,20,.06);display:flex;flex-direction:column;
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+    box-shadow:var(--shadow-1);display:flex;flex-direction:column;
     transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease}
   .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,13,6,.14);border-color:#E4CFA8}
   .card img{width:100%;height:200px;object-fit:cover;display:block;background:var(--cream2)}
-  .card .pad{padding:22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card .pad{padding:24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
   .pill{font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;background:#FFF3D9;border:1px solid #F0D9AE;
     border-radius:999px;padding:3px 12px;display:inline-block;width:fit-content;color:#7a5a17}
   .card h3{margin:0;font-size:24px;line-height:1.2;font-weight:500}
-  .card p{margin:0;color:#4c4234;font-size:15.5px}
-  .card .meta{font-family:"Public Sans",Arial,sans-serif;font-size:12.5px;color:var(--muted)}
-  .card a.more{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;margin-top:auto;padding-top:6px;color:var(--saffron2)}
+  .card p{margin:0;color:#4c4234;font-size:16px}
+  .card .meta{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .card a.more{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;margin-top:auto;padding-top:6px;color:var(--link)}
   .card .pad .golinks{margin:0;font-size:15px;line-height:2.1}
-  .card .pad .golinks a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--saffron2);text-decoration:none;white-space:nowrap;padding:6px 8px;margin:-2px -2px;border-radius:8px}
+  .card .pad .golinks a{font-family:"Public Sans",Arial,sans-serif;font-size:14px;font-weight:700;color:var(--link);text-decoration:none;white-space:nowrap;padding:8px;margin:-2px -2px;border-radius:8px}
   .card .pad .golinks a:hover{text-decoration:none;background:#F8EDDC}
-  .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:20px;
-    padding:44px 34px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:0 18px 44px rgba(20,13,6,.28);font-family:Fraunces,Georgia,serif}
+  .quote{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:var(--radius-lg);
+    padding:48px 32px;text-align:center;font-size:clamp(20px,2.6vw,26px);box-shadow:var(--shadow-2);font-family:Fraunces,Georgia,serif}
   .quote small{display:block;font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;margin-top:12px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 10px;text-align:center}
-  .stat b{font-size:34px;color:var(--saffron2);display:block;font-family:Fraunces,Georgia,serif;font-weight:600}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px 16px;text-align:center}
+  .stat b{font-size:34px;color:var(--saffron2);display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-variant-numeric:tabular-nums}
   .stat span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)}
   .ashrams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .ashram{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;transition:transform .25s ease}
+  .ashram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;text-align:center;transition:transform .25s ease}
   .ashram:hover{transform:translateY(-4px)}
   .ashram h3{margin:.2em 0;font-size:21px}
   .ashram p{font-size:14px;color:var(--muted)}
   .page-hero{background:linear-gradient(180deg,var(--paper),var(--cream2));border:1px solid var(--line);
-    border-top:4px solid var(--gold);border-radius:20px;padding:38px 34px;margin:22px 0;box-shadow:var(--shadow)}
+    border-top:4px solid var(--gold);border-radius:var(--radius-lg);padding:32px;margin:22px 0;box-shadow:var(--shadow)}
   .page-hero h1{margin:0 0 6px;font-size:clamp(30px,4vw,44px);font-weight:500}
   .page-hero p{margin:0;color:#4c4234;max-width:70ch}
-  .prose{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 30px;box-shadow:0 4px 14px rgba(31,26,20,.05)}
-  .prose p{max-width:75ch;color:#3d332a}
+  .prose{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow-1)}
+  .prose p{max-width:65ch;color:#3d332a}
   .prose h3{font-size:24px;margin:1.4em 0 .4em}
   /* ---------- trust / authority layer ---------- */
-  .trustbar{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)}
+  .trustbar{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 16px;margin:0 0 16px;display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center;font-family:"Public Sans",Arial,sans-serif;font-size:14px;color:var(--muted)}
   .trustbar b{color:var(--ink)} .trustbar .dot{width:4px;height:4px;border-radius:50%;background:var(--gold2);flex:none}
   .trustgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-  .trustgrid .tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .trustgrid .tcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius-md);padding:16px}
   .trustgrid .tcard b{display:block;font-size:16px;margin-bottom:4px}
-  .trustgrid .tcard p{margin:0;font-size:13.5px;color:#4c4234;font-family:"Public Sans",Arial,sans-serif}
-  .citebox{background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:#4c4234}
-  .citebox code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px;white-space:normal}
+  .trustgrid .tcard p{margin:0;font-size:14px;color:#4c4234;font-family:"Public Sans",Arial,sans-serif}
+  .citebox{background:#F8EDDC;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;font-family:"Public Sans",Arial,sans-serif;font-size:14px;color:#4c4234}
+  .citebox code{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13px;white-space:normal}
   .covtable{width:100%;border-collapse:collapse;font-family:"Public Sans",Arial,sans-serif;font-size:14px;margin:12px 0}
-  .covtable td,.covtable th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .covtable td,.covtable th{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
   .covtable th{background:#F8EDDC}
-  .faqbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;margin-bottom:10px}
+  .faqbox{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px;background:#fff;margin-bottom:10px}
   .covwrap{overflow-x:auto;margin:12px -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
   .covwrap .covtable{margin:0;min-width:560px}
+  .sec-eyebrow{font-family:"Public Sans",Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--link);margin:0 0 6px}
   .faqbox b{display:block;margin-bottom:4px}
-  .faqbox span{font-family:"Public Sans",Arial,sans-serif;font-size:14.5px;color:#3d332a}
+  .faqbox span{font-family:"Public Sans",Arial,sans-serif;font-size:15px;color:#3d332a}
   @media(max-width:960px){.trustgrid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:600px){.trustgrid{grid-template-columns:1fr}}
   .two{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
-  .side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;font-size:15px}
   .side h3{margin-top:0;font-size:21px}
   .side ul{margin:8px 0;padding-left:20px}
   /* embeds */
-  .embedWrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .embedWrap{border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
   .embedBar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
     padding:12px 16px;background:#F8EDDC;border-bottom:1px solid var(--line);font-family:"Public Sans",Arial,sans-serif;font-size:14px}
   .embedBar a{font-size:14px}
   .embedWrap iframe{width:100%;height:82vh;min-height:560px;border:0;display:block;background:#fff}
-  .loadnote{padding:40px 20px;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--muted)}
+  .loadnote{padding:40px 24px;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--muted)}
   .spin{display:inline-block;width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--gold);
     border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-right:10px}
   @keyframes sp{to{transform:rotate(360deg)}}
   /* vedic map */
-  .vedtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
-  .vedtile{background:var(--card);border:1px solid var(--line);border-top:5px solid #999;border-radius:12px;
-    padding:12px 10px;cursor:pointer;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--ink);width:100%}
+  .vedtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}
+  .vedtile{background:var(--card);border:1px solid var(--line);border-top:5px solid #999;border-radius:var(--radius-sm);
+    padding:12px;cursor:pointer;text-align:center;font-family:"Public Sans",Arial,sans-serif;color:var(--ink);width:100%}
   .vedtile b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.15}
   .vedtile span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
-  .vedtile .n{font-size:11px;color:#7a5a17;background:#FFF3D9;border-radius:999px;padding:1px 8px;display:inline-block;margin-top:6px}
-  .vedtile.on{outline:2px solid var(--gold);box-shadow:0 0 26px rgba(255,200,90,.5)}
-  .layers{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.3fr;gap:6px;align-items:stretch;margin:12px 0}
-  .layer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;font-family:"Public Sans",Arial,sans-serif;color:#4c4234}
-  .layer b{display:block;font-size:11.5px;letter-spacing:1.5px;color:var(--maroon);margin-bottom:3px}
+  .vedtile .n{font-size:12px;color:#7a5a17;background:#FFF3D9;border-radius:999px;padding:1px 8px;display:inline-block;margin-top:6px}
+  .vedtile.on{outline:2px solid var(--gold);outline-offset:2px}
+  .layers{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.3fr;gap:8px;align-items:stretch;margin:12px 0}
+  .layer{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;font-size:13px;font-family:"Public Sans",Arial,sans-serif;color:#4c4234}
+  .layer b{display:block;font-size:12px;letter-spacing:1.5px;color:var(--maroon);margin-bottom:3px}
   .layer.hl{background:#fdf6e3;border-color:var(--gold2)}
   .arr{align-self:center;color:var(--gold);font-weight:bold}
   .upills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
   .upil{font-family:"Public Sans",Arial,sans-serif;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);
     border-radius:999px;padding:8px 16px;cursor:pointer}
-  .upil.on{background:var(--night);color:var(--gold);border-color:var(--night);box-shadow:0 0 22px rgba(255,200,90,.4)}
-  .veddetail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:10px 0}
-  .mahav{font-family:"Public Sans",Arial,sans-serif;font-size:11.5px;font-weight:700;background:var(--night);color:var(--gold);border-radius:999px;padding:3px 12px;margin-left:8px;vertical-align:middle;letter-spacing:.06em}
+  .upil.on{background:var(--night);color:var(--gold);border-color:var(--night)}
+  .veddetail{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;margin:10px 0}
+  .mahav{font-family:"Public Sans",Arial,sans-serif;font-size:12px;font-weight:700;background:var(--night);color:var(--gold);border-radius:999px;padding:3px 12px;margin-left:8px;vertical-align:middle;letter-spacing:.06em}
   .vedaux{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .auxcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+  .auxcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;font-size:14px}
   .auxcard h4{margin:0 0 8px;font-size:19px}
-  .auxcard li{margin:7px 0;font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;list-style:none}
+  .auxcard li{margin:8px 0;font-family:"Public Sans",Arial,sans-serif;font-size:14px;list-style:none}
   .auxcard ul{margin:0;padding:0}
   @media(max-width:900px){
     .vedtiles{grid-template-columns:repeat(2,1fr)}
@@ -215,40 +221,40 @@
     .vedaux{grid-template-columns:1fr}
   }
   /* upanishad hub richness */
-  .qhead{color:#f7ead0;padding:30px 18px;text-align:center;min-height:150px;display:flex;
+  .qhead{color:#f7ead0;padding:32px 16px;text-align:center;min-height:150px;display:flex;
     flex-direction:column;justify-content:center;gap:4px}
-  .qhead span{font-family:"Public Sans",Arial,sans-serif;font-size:11.5px;opacity:.75;letter-spacing:2px;text-transform:uppercase}
+  .qhead span{font-family:"Public Sans",Arial,sans-serif;font-size:12px;opacity:.75;letter-spacing:2px;text-transform:uppercase}
   .qhead b{font-family:Fraunces,Georgia,serif;font-size:31px;display:block;line-height:1.1}
   .mvgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-  .mv{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:20px;padding:30px 22px;text-align:center}
+  .mv{background:linear-gradient(135deg,#2A1A0A,#140D06);border:1px solid rgba(255,200,90,.22);color:#FFF8EE;border-radius:var(--radius-lg);padding:32px 24px;text-align:center}
   .mv b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:29px;display:block;line-height:1.2;color:var(--gold)}
   .mv span{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:#D8CBB8;display:block;margin-top:8px}
-  .storyPt{background:#F8EDDC;border:1px solid var(--line);border-radius:10px;padding:10px 14px;
+  .storyPt{background:#F8EDDC;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px;
     font-size:15px;margin:10px 0}
-  .tl{margin:6px 0;padding-left:22px;border-left:3px solid var(--gold2)}
+  .tl{margin:8px 0;padding-left:24px;border-left:3px solid var(--gold2)}
   .tl p{margin:0 0 14px}
   @media(max-width:700px){.mvgrid{grid-template-columns:1fr}}
   /* newsletter + footer */
-  .news{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px 32px;
-    display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;box-shadow:0 4px 14px rgba(31,26,20,.06)}
+  .news{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;box-shadow:var(--shadow-1)}
   .news h2{color:var(--ink)}
   .news p{color:var(--muted) !important}
   .news label{color:var(--muted) !important}
-  .news input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:999px;
+  .news input[type=email]{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;
     font-size:16px;font-family:"Public Sans",Arial,sans-serif;background:#fff;color:var(--ink)}
   .news input[type=email]::placeholder{color:var(--muted)}
   .news input[type=email]:focus{outline:2px solid var(--saffron2)}
   footer.site{margin-top:44px;border-top:1px solid rgba(255,200,90,.25);background:var(--night);color:#e9dcc4}
-  footer.site .fin{max-width:1180px;margin:0 auto;padding:34px 18px 10px;display:grid;
+  footer.site .fin{max-width:1180px;margin:0 auto;padding:32px 16px 8px;display:grid;
     grid-template-columns:1.3fr 1fr 1fr 1fr;gap:22px}
   footer.site h4{color:var(--gold2);font-family:"Public Sans",Arial,sans-serif;font-size:13px;letter-spacing:1.5px;
     text-transform:uppercase;margin:0 0 10px}
-  footer.site a{color:#e9dcc4;text-decoration:none;font-size:14.5px;font-family:"Public Sans",Arial,sans-serif}
+  footer.site a{color:#e9dcc4;text-decoration:none;font-size:15px;font-family:"Public Sans",Arial,sans-serif}
   footer.site a:hover{text-decoration:underline}
   footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-  .fbase{max-width:1180px;margin:0 auto;padding:14px 18px 26px;font-family:"Public Sans",Arial,sans-serif;font-size:13px;
+  .fbase{max-width:1180px;margin:0 auto;padding:16px 16px 24px;font-family:"Public Sans",Arial,sans-serif;font-size:13px;
     color:#b9a888;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #3d2f21}
-  .donateBox{background:#31241a;border:1px solid #57432e;border-radius:12px;padding:14px;font-size:14px}
+  .donateBox{background:#31241a;border:1px solid #57432e;border-radius:var(--radius-sm);padding:16px;font-size:14px}
   @media(max-width:960px){
     nav.desk{display:none} #burger{display:grid;place-items:center}
     .grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr}
@@ -257,9 +263,9 @@
   }
   @media(max-width:600px){ .grid.c3,.grid.c2,.grid.c4{grid-template-columns:1fr}
     footer.site .fin{grid-template-columns:1fr} .hero{min-height:0}
-    .hero .txt{padding:28px 20px 66px} .hero h1{font-size:32px} .hero p{font-size:16px}
+    .hero .txt{padding:28px 20px 64px} .hero h1{font-size:32px} .hero p{font-size:16px}
     .hero .btnrow{margin-top:16px} .hero .btn{padding:11px 22px;font-size:14px}
-    .hero .pillars{margin-top:14px} .hero .pillars span{padding:8px 14px;font-size:12px}
+    .hero .pillars{margin-top:14px} .hero .pillars span{padding:8px 16px;font-size:12px}
     .wideimg img{aspect-ratio:16/10} }
   /* ===== v2 world-class layer ===== */
   :root{--focus:#0b5fff}
@@ -267,40 +273,40 @@
   body{overflow-x:hidden}
   #view{min-height:60vh;display:block}
   a{text-underline-offset:3px}
-  .skip{position:absolute;left:12px;top:-70px;z-index:200;background:var(--night);color:var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:top .2s}
+  .skip{position:absolute;left:12px;top:-70px;z-index:var(--z-skip);background:var(--night);color:var(--gold);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:top .2s}
   .skip:focus{top:12px}
   :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
   #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:160;background:linear-gradient(90deg,var(--gold),var(--saffron));box-shadow:0 0 12px rgba(255,200,90,.8);pointer-events:none}
-  #toTop{position:fixed;right:18px;bottom:18px;z-index:95;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,200,90,.55);background:rgba(27,19,11,.92);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
+  #toTop{position:fixed;right:16px;bottom:16px;z-index:var(--z-top);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,200,90,.55);background:rgba(27,19,11,.92);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
   #toTop.show{opacity:1;pointer-events:auto}
   #toTop:hover{transform:translateY(-3px)}
-  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:170;background:var(--night);color:#FFF8EE;border:1px solid rgba(255,200,90,.45);border-radius:14px;padding:12px 20px;font-size:14px;font-family:"Public Sans",Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:min(92vw,560px);text-align:center}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:var(--z-toast);background:var(--night);color:#FFF8EE;border:1px solid rgba(255,200,90,.45);border-radius:14px;padding:12px 20px;font-size:14px;font-family:"Public Sans",Arial,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:min(92vw,560px);text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .crumbs{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted);margin:2px 0 12px}
+  .crumbs{font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted);margin:0 0 12px}
   .crumbs a{color:var(--saffron2);text-decoration:none;padding:6px 4px;margin:-2px 0}
   .crumbs a:hover{text-decoration:underline}
-  #searchBtn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,200,90,.45);background:rgba(255,200,90,.10);color:var(--gold);font-size:18px;cursor:pointer;flex:none;line-height:1}
+  #searchBtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,200,90,.45);background:rgba(255,200,90,.10);color:var(--gold);font-size:18px;cursor:pointer;flex:none;line-height:1}
   #searchBtn:hover{background:rgba(255,200,90,.22)}
   #searchOverlay{position:fixed;inset:0;z-index:150;background:rgba(20,13,6,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;padding:9vh 18px 18px;overflow:auto}
   #searchOverlay.open{display:block}
   #searchBox{max-width:660px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
   #searchBox .srow{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
   #searchInput{flex:1;border:0;background:none;font-size:18px;font-family:inherit;color:var(--ink);outline:none;min-width:0}
-  #searchClose{border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;color:var(--ink);flex:none}
+  #searchClose{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:16px;color:var(--ink);flex:none}
   #searchRes{max-height:56vh;overflow:auto}
-  #searchRes a{display:flex;gap:12px;align-items:baseline;padding:12px 18px;text-decoration:none;color:var(--ink);border-bottom:1px dashed var(--line);font-size:15px}
+  #searchRes a{display:flex;gap:12px;align-items:baseline;padding:12px 16px;text-decoration:none;color:var(--ink);border-bottom:1px dashed var(--line);font-size:15px}
   #searchRes a:hover,#searchRes a.on{background:#F8EDDC}
-  #searchRes small{color:var(--muted);font-size:12.5px;white-space:nowrap}
-  #searchRes .none{padding:18px;color:var(--muted);font-size:14px}
+  #searchRes small{color:var(--muted);font-size:13px;white-space:nowrap}
+  #searchRes .none{padding:16px;color:var(--muted);font-size:14px}
   nav.desk div.open .drop{display:block}
   #drawer .dsec{border-bottom:1px dashed rgba(255,200,90,.2);padding-bottom:6px;margin-bottom:6px}
   #drawer .dsec:last-child{border-bottom:0}
   .loadnote{min-height:280px;display:flex;align-items:center;justify-content:center}
   .skel{border-radius:14px;background:linear-gradient(100deg,#F1E4CE 40%,#FBF3E2 50%,#F1E4CE 60%)!important;background-size:200% 100%!important;animation:sksh 1.4s linear infinite}
   @keyframes sksh{to{background-position:-200% 0}}
-  .tocbox{background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px;font-family:"Public Sans",Arial,sans-serif}
-  .shareRow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-  .vcopy{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12.5px;padding:6px 12px;cursor:pointer;color:var(--saffron2);font-weight:700;font-family:"Public Sans",Arial,sans-serif;min-height:36px}
+  .tocbox{background:#F8EDDC;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px;margin:14px 0;font-size:14px;font-family:"Public Sans",Arial,sans-serif}
+  .shareRow{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+  .vcopy{border:1px solid var(--line);background:#fff;border-radius:var(--radius-xs);font-size:13px;padding:8px 12px;cursor:pointer;color:var(--link);font-weight:700;font-family:"Public Sans",Arial,sans-serif;min-height:36px}
   .vcopy:hover{background:#F8EDDC}
   header.site.scrolled .navrow{box-shadow:0 22px 60px rgba(0,0,0,.5)}
   @media(max-width:600px){#toTop{right:12px;bottom:12px}}
@@ -334,10 +340,10 @@
   .votd span{font-family:sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
   .votd p{margin:.3em 0}
   .votd .vk{font-family:Fraunces,Georgia,serif;font-size:clamp(18px,2.4vw,24px);color:#FFE8AE;line-height:1.4}
-  .readtime{font-family:sans-serif;font-size:13.5px;color:var(--muted)}
+  .readtime{font-family:sans-serif;font-size:14px;color:var(--muted)}
   .tocbox .vcopy.on{background:var(--night);color:var(--gold);border-color:var(--night)}
   .card:focus-within{box-shadow:0 34px 70px rgba(20,13,6,.20)}  /* ===== v4 feminine premium layer (same brand, softer hand) ===== */
-  :root{--rose:#B76E79;--rosegold:#E0A387;--blush:#F9E9DC;--seriff:"Cormorant Garamond",Fraunces,Georgia,serif}
+  :root{--rose:#B76E79;--rosegold:#E0A387;--blush:#F9E9DC;--seriff:Fraunces,Georgia,serif}
   body{line-height:1.76;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c98a5e' stroke-opacity='0.12'%3E%3Cpath d='M48 18c5 8 5 16 0 24-5-8-5-16 0-24z'/%3E%3Cpath d='M36 30c8 3 14 9 16 17-8-3-14-9-16-17zM60 30c-8 3-14 9-16 17 8-3 14-9 16-17z'/%3E%3Ccircle cx='48' cy='70' r='1.6'/%3E%3C/g%3E%3C/svg%3E")}
   ::selection{background:#F3C6CF;color:#4A1526}
   ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold2),var(--rose));border:2px solid var(--cream2)}
@@ -360,9 +366,9 @@
   .page-hero::before{content:"";position:absolute;top:-1px;left:26px;right:26px;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold) 75%,transparent)}
   .card{border-radius:20px;border-color:#EDD9C2;box-shadow:0 6px 22px rgba(122,84,50,.09)}
   .card:hover{box-shadow:0 18px 40px rgba(20,13,6,.14)}
-  .stat b{font-family:var(--seriff);font-style:italic;font-weight:600}
+  .stat b{font-family:Fraunces,Georgia,serif;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
   .journeynav b{font-family:var(--seriff);font-style:italic;font-weight:600}
-  .btn.maroon{background:linear-gradient(135deg,#E98A3D,#C05F16);border-color:#A94E12}
+  .btn.maroon{background:linear-gradient(135deg,#F0A051,#D2731F);border-color:#A94E12}
   .btn.line{border-color:#D9A98F}
   .prose{border-radius:20px;border-color:#EBD5BE}
   .side{border-radius:18px;border-color:#EBD5BE}
@@ -380,8 +386,8 @@
   .brand img{width:36px;height:36px;border-width:1.5px}
   .brand b{font-size:17px;color:#3A2A1E}
   .brand small{letter-spacing:2.2px;color:var(--rose)}
-  nav.desk{font-size:12.5px}
-  nav.desk a.nl,nav.desk button.nl{color:#5A4636;padding:8px 10px;font-size:12.5px}
+  nav.desk{font-size:13px}
+  nav.desk a.nl,nav.desk button.nl{color:#5A4636;padding:8px 12px;font-size:13px}
   nav.desk a.nl:hover,nav.desk button.nl:hover{background:#F9E9DC;color:#8A3B4D}
   nav.desk a.nl.on{background:rgba(183,110,121,.14);color:#8A3B4D}
   nav.desk .drop{background:#FFFCF6;border-color:#EAC9A8;box-shadow:0 24px 50px rgba(122,84,50,.18)}
@@ -436,13 +442,13 @@
 .st-chap .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:#fff;font-family:Fraunces,Georgia,serif;font-size:15px;margin-bottom:8px}
 .st-chap.front .n{background:var(--teal)}
 .st-chap h3{margin:0 0 2px;font-size:17px}
-.st-chap .s{font-size:13.5px;color:var(--muted);line-height:1.5}
-.st-chap .meta{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.st-chap .s{font-size:14px;color:var(--muted);line-height:1.5}
+.st-chap .meta{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .st-chap .done{color:var(--teal);font-weight:700}
 .st-chap.locked{cursor:default;opacity:.92}
-.st-lockbox{margin:8px 0 0;padding:10px 12px;border:1px dashed var(--gold2);border-radius:12px;background:#FFFBF2;font-size:13.5px;color:var(--muted)}
+.st-lockbox{margin:8px 0 0;padding:10px 12px;border:1px dashed var(--gold2);border-radius:12px;background:#FFFBF2;font-size:14px;color:var(--muted)}
 .st-search{position:relative;margin:4px 0 6px}
-.st-search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font:inherit;font-size:15.5px;background:var(--card);box-shadow:var(--shadow)}
+.st-search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font:inherit;font-size:16px;background:var(--card);box-shadow:var(--shadow)}
 .st-sr{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:40;overflow:hidden;display:none;max-height:340px;overflow-y:auto}
 .st-sr.open{display:block}
 .st-sr button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;font:inherit;cursor:pointer}
@@ -452,25 +458,25 @@
 .st-sr .t{font-size:14px}
 .st-read{display:block;max-width:78ch;margin:0 auto}
 .st-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.st-toolbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;box-shadow:var(--shadow)}
+.st-toolbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
 .st-toolbtn[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .st-toolbtn:disabled{opacity:.45;cursor:default}
 .st-epigraph{border-left:3px solid var(--gold2);padding:10px 16px;margin:14px 0;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:19px;color:var(--maroon);background:#FFFBF2;border-radius:0 12px 12px 0}
-.st-body{font-size:17.5px;line-height:1.85}
+.st-body{font-size:18px;line-height:1.85}
 .st-body p{margin:0 0 1em}
 .st-verse{font-family:Fraunces,Georgia,serif;font-size:19px;text-align:center;margin:1.2em auto;max-width:34em;color:var(--maroon)}
 .st-quote{border-left:3px solid var(--teal);padding:6px 16px;margin:1em 0;font-style:italic;background:#F4FAF8;border-radius:0 12px 12px 0}
 .st-callout{background:linear-gradient(135deg,#FFF4E0,#FDEFD6);border:1px solid var(--gold2);border-radius:14px;padding:14px 18px;margin:1.1em 0}
 .st-fig{background:var(--cream2);border:1px dashed var(--gold2);border-radius:14px;padding:12px 16px;margin:1.1em 0;font-size:15px;color:var(--muted)}
-.st-pgmark{display:inline-block;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle;background:var(--card)}
+.st-pgmark{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle;background:var(--card)}
 mark.hit{background:#FFE9A8;border-radius:3px;padding:0 1px}
 .st-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
-.st-card h4{margin:0 0 6px;font-size:15.5px}
+.st-card h4{margin:0 0 6px;font-size:16px}
 .st-card .why{font-size:13px;color:var(--muted);margin-top:6px}
-.st-tts{position:fixed;left:50%;transform:translateX(-50%) translateY(140%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--night);color:#FFF3DF;border:1px solid rgba(255,200,90,.4);border-radius:14px;padding:9px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.4);transition:transform .25s ease;max-width:min(720px,calc(100vw - 20px));font-size:13.5px}
+.st-tts{position:fixed;left:50%;transform:translateX(-50%) translateY(140%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--night);color:#FFF3DF;border:1px solid rgba(255,200,90,.4);border-radius:14px;padding:9px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.4);transition:transform .25s ease;max-width:min(720px,calc(100vw - 20px));font-size:14px}
 .st-tts.open{transform:translateX(-50%) translateY(0)}
 .st-tts button{border:1px solid rgba(255,200,90,.5);background:none;color:#FFD98A;border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer}
-.st-tts select{background:#241a10;color:#FFF3DF;border:1px solid rgba(255,200,90,.4);border-radius:8px;font-size:12.5px;padding:4px 6px;max-width:110px}
+.st-tts select{background:#241a10;color:#FFF3DF;border:1px solid rgba(255,200,90,.4);border-radius:8px;font-size:13px;padding:4px 6px;max-width:110px}
 .st-skel{border-radius:14px;background:linear-gradient(100deg,var(--cream2) 40%,#fff 50%,var(--cream2) 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;min-height:120px;border:1px solid var(--line)}
 .st-pagenav{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0;flex-wrap:wrap}
 .st-pagecanvas{width:100%;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
@@ -578,7 +584,7 @@ mark.hit{background:#FFE9A8;border-radius:3px;padding:0 1px}
     <div>
       <h4>Connect</h4>
       <div class="donateBox">“It is not how much we give, but how much love we put into giving.”<br><br>
-        <a class="btn gold" style="font-size:14px;padding:9px 18px" href="#/connect">DONATE</a></div>
+        <a class="btn gold" style="font-size:14px;padding:8px 16px" href="#/connect">DONATE</a></div>
       <ul style="margin-top:12px">
         <li><a href="tel:+918280342310">Call Now: +91 8280342310</a></li>
         <li><a href="mailto:contactus@bgsm.org">contactus@bgsm.org</a></li>
@@ -716,20 +722,20 @@ window.__DIST__ = true;
       return '<button class="upil'+(k===vedSel.up?' on':'')+'" onclick="vedPickUp(\''+k+'\')">'+p.n.replace(" Upanishad","")+(p.mv?' ✦':'')+'</button>';
     }).join("");
     var u = UPAN[vedSel.up];
-    var btns = '<a class="btn maroon" style="font-size:14px;padding:9px 18px" href="#/upanishads-database">Study in Database</a>';
-    if (u.guide) btns += ' <a class="btn gold" style="font-size:14px;padding:9px 18px" href="#/katha-upanishad">Full Katha guide</a>';
-    if (u.blog) btns += ' <a class="btn line" style="font-size:14px;padding:9px 18px" target="_blank" rel="noopener" href="'+ORIG+'/post/'+u.blog+'">Article ↗</a>';
-    else btns += ' <a class="btn line" style="font-size:14px;padding:9px 18px" href="#/blog-explorer">Search teachings</a>';
+    var btns = '<a class="btn maroon" style="font-size:14px;padding:8px 16px" href="#/upanishads-database">Study in Database</a>';
+    if (u.guide) btns += ' <a class="btn gold" style="font-size:14px;padding:8px 16px" href="#/katha-upanishad">Full Katha guide</a>';
+    if (u.blog) btns += ' <a class="btn line" style="font-size:14px;padding:8px 16px" target="_blank" rel="noopener" href="'+ORIG+'/post/'+u.blog+'">Article ↗</a>';
+    else btns += ' <a class="btn line" style="font-size:14px;padding:8px 16px" href="#/blog-explorer">Search teachings</a>';
     var detail = '<div class="veddetail"><span class="pill">'+u.v+'</span>'+(u.mv?'<span class="mahav">✦ GREAT SAYING</span>':'')+
       '<h3 style="margin:.3em 0;font-size:26px">'+u.n+'</h3>'+
       '<div style="font-family:"Public Sans",Arial,sans-serif;font-size:13px;color:var(--muted)">'+u.st+'</div><p>'+u.es+'</p>'+
-      '<p style="background:#F8EDDC;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15.5px"><b>Key verse:</b> '+u.key+'</p><p>'+btns+'</p></div>';
+      '<p style="background:#F8EDDC;border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px;font-size:16px"><b>Key verse:</b> '+u.key+'</p><p>'+btns+'</p></div>';
     var aux = '<div class="vedaux"><div class="auxcard"><h4>Upavedas <span style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">sciences that grew from the Vedas</span></h4><ul>'+
       [["Ayurveda","Rigveda","life & healing — Charaka, Sushruta"],["Dhanurveda","Yajurveda","archery, warfare & statecraft"],["Gandharvaveda","Samaveda","music, dance & arts"],["Shilpaveda","Atharvaveda","architecture, crafts & design"]].map(function(x){return '<li><span style="color:var(--gold)">◆</span> <b>'+x[0]+'</b> <span style="color:var(--muted)">← '+x[1]+'</span><br><span style="color:#4c4234">'+x[2]+'</span></li>'}).join("")+
       '</ul><p style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">These pairings are traditional.</p></div>'+
       '<div class="auxcard"><h4>Vedangas <span style="font-family:"Public Sans",Arial,sans-serif;font-size:12px;color:var(--muted)">six helper subjects</span></h4><ul>'+
       [["Shiksha","correct pronunciation"],["Kalpa","ritual procedure & sutras"],["Vyakarana","grammar — Panini"],["Nirukta","word-meaning — Yaska"],["Chandas","poetic metre — Pingala"],["Jyotisha","astronomy & calendar"]].map(function(x){return '<li><span style="color:var(--sage)">▸</span> <b>'+x[0]+'</b> <span style="color:#4c4234">— '+x[1]+'</span></li>'}).join("")+'</ul></div></div>'+
-      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">The same truths retold as stories in the <b>Ramayana</b>, <b>Mahabharata</b> and <b>Puranas</b> — that retelling is where <a href="#/blogs">Devi Ji’s discourses</a> meet you. ✦ = one of the four great sayings.</p>';
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;color:var(--muted)">The same truths retold as stories in the <b>Ramayana</b>, <b>Mahabharata</b> and <b>Puranas</b> — that retelling is where <a href="#/blogs">Devi Ji’s discourses</a> meet you. ✦ = one of the four great sayings.</p>';
     box.innerHTML = '<div class="vedtiles">'+tiles+'</div>'+layers+'<div class="upills">'+pills+'</div>'+detail+aux;
   }
   window.vedPickVeda = function(k){ if(!VEDAS[k]) return; vedSel.veda=k; vedSel.up=VEDAS[k].ups[0]; paintVedMap(); };
@@ -893,7 +899,7 @@ window.__DIST__ = true;
       '<div class="trustbar" aria-label="Why you can trust this guide"><b>Edited by Braj Gopika Seva Mission</b><span class="dot"></span><span>Lineage: Jagadguru Shri Kripalu Ji Maharaj \u2192 H. H. Raseshwari Devi Ji</span><span class="dot"></span><span>Sanskrit from public-domain printed editions</span><span class="dot"></span><span>English compared across 3 translations</span><span class="dot"></span><span>Last reviewed Dec 2026</span></div>'+
       '<section class="block"><div class="prose"><h3 style="margin-top:0">“Sitting down near”</h3>'+
       '<p>That is what the word means — <i>upa</i> (near) + <i>ni</i> (down) + <i>shad</i> (sit): the student settling at the teacher’s feet. No lecture hall, no pulpit. A question, asked honestly, and an answer earned. The German philosopher Schopenhauer kept a copy by his bed and called the Upanishads the most elevating reading in the world.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>First, what each thing is</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">The basics</div><div class="sec-head"><h2>First, what each thing is</h2><div class="rule"></div></div>'+
       '<div class="prose"><h3>What is an Upanishad?</h3>'+
       '<p>The philosophical heart of the Vedas — dialogues in which teachers and students, husbands and wives, kings and sages ask the biggest questions: Who am I? What is the ultimate reality (Brahman)? What happens after death? Their answer, in many forms, is that the innermost Self and Brahman are one. Tradition counts 108 Upanishads; <b>13 are the main ones</b>, and four of them carry a “great saying” — a one-line truth such as “Thou art That.” Everything on this page grows out of these thirteen.</p>'+
       '<h3>Where the Upanishads sit: the Veda and its four layers</h3>'+
@@ -901,26 +907,26 @@ window.__DIST__ = true;
       '<p><b>1. Hymns</b> — collections of verses praising nature and the gods (Agni, Indra, Surya and others), sung and chanted.<br><b>2. Ritual manuals</b> — prose instructions for the priests: which verse to say, when, while doing what in the sacrifice.<br><b>3. Forest teachings</b> — for those who retired to the forest: less ritual, more reflection on what the sacrifice means inwardly.<br><b>4. Philosophy (the Upanishads)</b> — sitting at the very end, which is why they are also called <b>Vedanta, “the end of the Veda.”</b></p>'+
       '<h3>The helper sciences: Upavedas and Vedangas</h3>'+
       '<p>Two more sets of texts grew around the Vedas. The four <b>Upavedas</b> are applied sciences — healing (Ayurveda), warfare and statecraft (Dhanurveda), music and the arts (Gandharvaveda), architecture and craft (Shilpaveda) — each traditionally linked to one Veda. The six <b>Vedangas</b> (“limbs of the Veda”) are helper subjects for studying it correctly: pronunciation, ritual procedure, grammar, word meanings, poetic metre, and astronomy for timing the rites. Later, the same truths were retold as stories in the Ramayana, Mahabharata and Puranas.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Why you can trust this guide</h2><div class="rule"></div><a href="#/upanishads-database">sources \u2192</a></div>'+
+      '<section class="block"><div class="sec-eyebrow">Trust</div><div class="sec-head"><h2>Why you can trust this guide</h2><div class="rule"></div><a href="#/upanishads-database">sources \u2192</a></div>'+
       '<div class="trustgrid">'+
       '<div class="tcard"><b>Living lineage</b><p>Taught from Jagadguru Shri Kripalu Ji Maharaj through H. H. Raseshwari Devi Ji and BGSM \u2014 not assembled from random web pages.</p></div>'+
       '<div class="tcard"><b>Checkable sources</b><p>Every Sanskrit line follows a named public-domain printed edition. Every English line names its translator. Full list in the Database Sources tab.</p></div>'+
       '<div class="tcard"><b>Three translations, side by side</b><p>Hume (1921) for all thirteen, M\u00fcller (1879\u201384) for twelve, Paramananda (1919) for Isha, Kena and Katha \u2014 compare, don\u2019t take our word.</p></div>'+
       '<div class="tcard"><b>No AI invention</b><p>Summaries are short human glosses. Verse numbers were checked against the printed texts. Mistakes are corrected \u2014 write via <a href="#/connect">Connect</a>.</p></div>'+
       '</div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Sources \u0026 method, in brief</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">Method</div><div class="sec-head"><h2>Sources \u0026 method, in brief</h2><div class="rule"></div></div>'+
       '<div class="prose"><p>The Database carries the Devanagari of all 13 principal Upanishads with word-by-word English, plus complete published translations to compare. Sanskrit follows the received printed editions named in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a> (Anandashrama series and other 19th-century Indian press editions, all public-domain, each linked to a free scan). Verse labels use the standard chapter scheme (Katha adhyaya.valli.verse; Brihadaranyaka adhyaya.brahmana.verse) and were checked line by line \u2014 but numbering differs between books, so always compare the verse itself, not just its number.</p>'+
       '<p>Dates are given as Early, Middle or Late (roughly 700\u2013500 BCE for the great prose texts, later for verse texts), following the broad scholarly consensus. The four \u201cgreat sayings\u201d are a later Advaita teaching convention; this site labels each source so you can see which are classical and which are added in their spirit.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Four lines that shook the world</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">The essence</div><div class="sec-head"><h2>Four lines that shook the world</h2><div class="rule"></div></div>'+
       '<div class="mvgrid">'+
       '<div class="mv"><b>“Thou art That”</b><span>Chandogya 6 · a father to his son Shvetaketu</span></div>'+
       '<div class="mv"><b>“I am Brahman”</b><span>Brihadaranyaka 1.4.10 · the sage Yajnavalkya</span></div>'+
       '<div class="mv"><b>“Consciousness is Brahman”</b><span>Aitareya 3.3 · the creation hymn’s climax</span></div>'+
       '<div class="mv"><b>“This Self is Brahman”</b><span>Mandukya, verse 2 · twelve verses, nothing wasted</span></div>'+
       '</div></section>'+
-      '<section class="block" id="thirteenBox"><div class="sec-head"><h2>Meet the thirteen</h2><div class="rule"></div></div>'+
+      '<section class="block" id="thirteenBox"><div class="sec-eyebrow">The canon</div><div class="sec-head"><h2>Meet the thirteen</h2><div class="rule"></div></div>'+
       '<div class="grid c3">'+["aitareya","kaushitaki","chandogya","kena","isha","brihad","katha","taittiriya","shvetashvatara","maitri","prashna","mundaka","mandukya"].map(upanCard).join("")+'</div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Five stories that carry the teaching</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">Stories</div><div class="sec-head"><h2>Five stories that carry the teaching</h2><div class="rule"></div></div>'+
       '<div class="prose"><h3>1. The boy who waited out Death (Katha)</h3>'+
       '<p>Nachiketa waits three unfed nights in Death’s house, wins three wishes, and spends the greatest of them on a single question: what happens after we die? <b>The point:</b> truth-seeking outranks bargaining — even with Death. <a href="#/katha-upanishad">Read the full guide →</a></p>'+
       '<h3>2. The boy who told the truth about his father (Chandogya 4.4)</h3>'+
@@ -932,16 +938,16 @@ window.__DIST__ = true;
       '<h3>5. Five steps inward (Taittiriya, book 3)</h3>'+
       '<p>Bhrigu asks his father what Brahman is, and is sent back again and again — discovering food, then breath, then mind, then understanding, and at last bliss. <b>The point:</b> go inward one layer at a time. <a target="_blank" rel="noopener" href="'+ORIG+'/post/taittiriya-aitareya-upanishads-structure-key-teachings-simple-summary">Read the article ↗</a></p>'+
       '<p>Every story above can be read verse-by-verse in the <a href="#/upanishads-database">Database</a>.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Where should you begin?</h2><div class="rule"></div></div><div class="grid c3">'+
+      '<section class="block"><div class="sec-eyebrow">Reading paths</div><div class="sec-head"><h2>Where should you begin?</h2><div class="rule"></div></div><div class="grid c3">'+
       '<div class="card"><div class="pad"><span class="pill">Troubled mind</span><h3>Peace first</h3><p>Start with the <b>Isha</b> — act fully, cling to nothing — then the <b>Mandukya</b>: learn your three states (waking, dream, deep sleep) and the syllable Om that maps them. First verse to memorise: <i>“All this is the dwelling of the Lord”</i> (Isha, v.1).</p><a class="more" href="#/upanishads-database">Study in the Database →</a></div></div>'+
       '<div class="card"><div class="pad"><span class="pill">Facing death or grief</span><h3>The Katha path</h3><p>Read <b>Nachiketa’s story</b>, then the Self that is never born (1.2.18), the chariot (1.3.3–4), “arise, awake” (1.3.14). One text, complete journey. First verse to memorise: <i>“never born, never dies.”</i></p><a class="more" href="#/katha-upanishad">Full Katha guide →</a></div></div>'+
       '<div class="card"><div class="pad"><span class="pill">Hungry for the highest</span><h3>Straight to truth</h3><p>Read the <b>Chandogya’s</b> father-son teaching (“Thou art That”), then the vast <b>Brihadaranyaka</b> dialogues. First story to read: Shvetaketu and the salt (Chandogya 6.13).</p><a class="more" href="#/upanishads-database">Study in the Database →</a></div></div>'+
       '</div></section>'+
-      '<section class="block"><div class="sec-head"><h2>The Vedas at a glance</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">Map</div><div class="sec-head"><h2>The Vedas at a glance</h2><div class="rule"></div></div>'+
       '<div class="prose" style="margin-bottom:12px"><p>The map below puts it all together. Choose a Veda to see its layers and its main Upanishads; choose an Upanishad to see what it teaches, in plain words.</p></div>'+
       '<div id="vedMapBox"></div></section>'+
       '<div class="quote">“Lead me from unreal to real, from darkness to light, from death to immortality.”<small>Brihadaranyaka Upanishad 1.3.28</small></div>'+
-      '<section class="block"><div class="sec-head"><h2>3,000 years in five steps</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">Timeline</div><div class="sec-head"><h2>3,000 years in five steps</h2><div class="rule"></div></div>'+
       '<div class="prose"><div class="tl">'+
       '<p><b>~700–500 BCE — composed.</b> Taught in forest hermitages in the late Vedic age; passed mouth to ear long before they were written.</p>'+
       '<p><b>8th century — gathered.</b> Adi Shankaracharya writes commentaries on the thirteen main Upanishads; they become the foundation of Vedanta.</p>'+
@@ -949,14 +955,14 @@ window.__DIST__ = true;
       '<p><b>1879 and after — world-famous.</b> Max Müller’s English translations; Yeats and Eliot fall under their spell — Eliot closes <i>The Waste Land</i> with “Shantih, shantih, shantih.”</p>'+
       '<p><b>Today — in your hands.</b> Original Sanskrit with word-by-word English, glossary and timeline, in the <a href="#/upanishads-database">Database</a> below.</p>'+
       '</div></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Studies and commentaries</h2><div class="rule"></div><a href="#/katha-upanishad">Katha (Katho) Upanishad guide →</a></div>'+
+      '<section class="block"><div class="sec-eyebrow">Go deeper</div><div class="sec-head"><h2>Studies and commentaries</h2><div class="rule"></div><a href="#/katha-upanishad">Katha (Katho) Upanishad guide →</a></div>'+
       '<div class="prose" style="margin-bottom:14px"><p>In-depth: the <a href="#/katha-upanishad">Katha Upanishad guide</a> — Nachiketa and Death, all six sections, six key verses with translation, and questions &amp; answers. The verse-by-verse texts follow below.</p></div>'+
       '<div class="grid c2">'+POSTS.filter(function(p){return p.c==="The Upanishads"}).slice(0,4).map(postCard).join("")+'</div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Upanishads Database</h2><div class="rule"></div><a href="#/upanishads-database">full screen →</a></div>'+
+      '<section class="block"><div class="sec-eyebrow">The texts</div><div class="sec-head"><h2>Upanishads Database</h2><div class="rule"></div><a href="#/upanishads-database">full screen →</a></div>'+
       '<p style="font-family:"Public Sans",Arial,sans-serif;color:var(--muted)">The original Sanskrit of the 13 main Upanishads, key verses with word-by-word English, the great sayings, glossary and timeline.</p>'+
       '<p><a class="btn maroon" href="#/upanishads-database">Open Upanishads Database</a></p>'+
-      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Sanskrit from named public-domain printed editions \u00b7 English: Hume (1921) for all 13, M\u00fcller (1879\u201384) for 12, Paramananda (1919) for Isha, Kena, Katha \u00b7 Full method in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a>.</p></section>'+
-      '<section class="block"><div class="sec-head"><h2>Complete coverage: all thirteen</h2><div class="rule"></div></div>'+
+      '<p style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;color:var(--muted)">Sanskrit from named public-domain printed editions \u00b7 English: Hume (1921) for all 13, M\u00fcller (1879\u201384) for 12, Paramananda (1919) for Isha, Kena, Katha \u00b7 Full method in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a>.</p></section>'+
+      '<section class="block"><div class="sec-eyebrow">Coverage</div><div class="sec-head"><h2>Complete coverage: all thirteen</h2><div class="rule"></div></div>'+
       '<div class="prose" style="padding:18px 20px"><div class="covwrap"><table class="covtable"><thead><tr><th>Upanishad</th><th>Veda</th><th>In the Database</th></tr></thead><tbody>'+
       '<tr><td>Isha</td><td>Shukla Yajurveda</td><td>Sanskrit + 3 translations + key verses</td></tr>'+
       '<tr><td>Kena</td><td>Samaveda</td><td>Sanskrit + 3 translations + key verses</td></tr>'+
@@ -971,12 +977,12 @@ window.__DIST__ = true;
       '<tr><td>Shvetashvatara</td><td>Krishna Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
       '<tr><td>Kaushitaki</td><td>Rigveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
       '<tr><td>Maitri (Maitrayani)</td><td>Krishna Yajurveda</td><td>Sanskrit + 2 translations + key verses</td></tr>'+
-      '</tbody></table></div><p style="font-family:"Public Sans",Arial,sans-serif;font-size:13.5px;color:var(--muted)">Nothing is \u201ccoming soon\u201d: all thirteen are readable verse-by-verse today. Start anywhere; the three reading paths above order them for you.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>How to cite \u0026 corrections</h2><div class="rule"></div></div>'+
+      '</tbody></table></div><p style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;color:var(--muted)">Nothing is \u201ccoming soon\u201d: all thirteen are readable verse-by-verse today. Start anywhere; the three reading paths above order them for you.</p></div></section>'+
+      '<section class="block"><div class="sec-eyebrow">Cite</div><div class="sec-head"><h2>How to cite \u0026 corrections</h2><div class="rule"></div></div>'+
       '<div class="citebox"><b>How to cite this hub.</b> Braj Gopika Seva Mission, \u201cThe Upanishads,\u201d H. H. Raseshwari Devi Ji \u2014 Official Site, last reviewed Dec 2026. For a verse, cite the text and translator you used, e.g. Katha 1.2.18, tr. Hume (1921), as displayed in the Database reader.'+
       '<code>BGSM (Dec 2026). The Upanishads hub. https://raseshwarideviji.com/upanishads \u2014 Sanskrit per named printed editions; English per Hume / M\u00fcller / Paramananda as labelled.</code>'+
       '<p style="margin:10px 0 0">Found a wrong number, reading or translation? Check it against the scan named in <a href="#/upanishads-database/sources">Sources</a> and tell us through <a href="#/connect">Connect</a> \u2014 corrections are folded back into the next revision.</p></div></section>'+
-      '<section class="block"><div class="sec-head"><h2>Upanishads \u2014 questions people ask</h2><div class="rule"></div></div>'+
+      '<section class="block"><div class="sec-eyebrow">FAQ</div><div class="sec-head"><h2>Upanishads \u2014 questions people ask</h2><div class="rule"></div></div>'+
       '<div class="faqbox"><b>Which translation should I trust?</b><span>None alone. Read Hume for closeness, M\u00fcller for literal Vedic movement, Paramananda (where available) for readability \u2014 then check the Sanskrit. That is why the reader keeps a version switch on every text.</span></div>'+
       '<div class="faqbox"><b>Why do verse numbers differ between books?</b><span>Numbering is a convention, not a fact. Editors divide the same text differently. This site follows the edition it displays and checked each label; when comparing with a printed book, match the verse itself.</span></div>'+
       '<div class="faqbox"><b>I am new. Where do I actually start?</b><span>Read Nachiketa\u2019s story in the <a href="#/katha-upanishad">Katha guide</a> (30 minutes), then Isha v.1 in the Database, then Mandukya\u2019s twelve verses. One text at a time beats skimming all thirteen.</span></div>'+
@@ -997,11 +1003,11 @@ window.__DIST__ = true;
       '<nav style="font-family:"Public Sans",Arial,sans-serif;font-size:14px;background:#F8EDDC;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0"><b>Contents:</b> '+
       'the story · the six sections · six key verses · practice · devotion · <a href="#/upanishads-database">verses in the Database</a> · questions &amp; answers</nav><div class="shareRow"><button class="vcopy" data-action="share">Share this guide</button><button class="vcopy" data-action="copy-verses">Copy key verses</button><button class="vcopy" data-action="goto" data-target="s-faq">Jump to Q&amp;A</button></div><nav class="tocbox" aria-label="On this page"><b>On this page:</b> <button class="vcopy" data-action="goto" data-target="s-story">Story</button> <button class="vcopy" data-action="goto" data-target="s-sections">Sections</button> <button class="vcopy" data-action="goto" data-target="s-verses">Verses</button> <button class="vcopy" data-action="goto" data-target="s-practice">Practice</button> <button class="vcopy" data-action="goto" data-target="s-devotion">Devotion</button> <button class="vcopy" data-action="goto" data-target="s-further">Study</button></nav>'+
       '<table style="width:100%;font-family:"Public Sans",Arial,sans-serif;font-size:14px;border-collapse:collapse;margin:12px 0"><tbody>'+
-      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Which Veda</b></td><td style="border:1px solid var(--line);padding:8px 10px">Krishna Yajurveda · Katha branch (a “branch” is a school that preserved its own version of the Veda)</td></tr>'+
-      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Teacher and student</b></td><td style="border:1px solid var(--line);padding:8px 10px">Death himself (Yama) teaches the boy Nachiketa, son of the sage Vajashravasa</td></tr>'+
-      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Length</b></td><td style="border:1px solid var(--line);padding:8px 10px">2 books · 6 sections · 119 verses</td></tr>'+
-      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Central question</b></td><td style="border:1px solid var(--line);padding:8px 10px">“What happens after death?” — Nachiketa’s third wish (1.1.20)</td></tr>'+
-      '<tr><td style="border:1px solid var(--line);padding:8px 10px;background:#F8EDDC"><b>Most quoted verses</b></td><td style="border:1px solid var(--line);padding:8px 10px">1.2.20 (never born, never dies) · 1.3.3–4 (the chariot) · 1.3.14 (arise, awake) · 2.2.13 (peace for the one who sees unity)</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 12px;background:#F8EDDC"><b>Which Veda</b></td><td style="border:1px solid var(--line);padding:8px 10px">Krishna Yajurveda · Katha branch (a “branch” is a school that preserved its own version of the Veda)</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 12px;background:#F8EDDC"><b>Teacher and student</b></td><td style="border:1px solid var(--line);padding:8px 10px">Death himself (Yama) teaches the boy Nachiketa, son of the sage Vajashravasa</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 12px;background:#F8EDDC"><b>Length</b></td><td style="border:1px solid var(--line);padding:8px 10px">2 books · 6 sections · 119 verses</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 12px;background:#F8EDDC"><b>Central question</b></td><td style="border:1px solid var(--line);padding:8px 10px">“What happens after death?” — Nachiketa’s third wish (1.1.20)</td></tr>'+
+      '<tr><td style="border:1px solid var(--line);padding:8px 12px;background:#F8EDDC"><b>Most quoted verses</b></td><td style="border:1px solid var(--line);padding:8px 10px">1.2.20 (never born, never dies) · 1.3.3–4 (the chariot) · 1.3.14 (arise, awake) · 2.2.13 (peace for the one who sees unity)</td></tr>'+
       '</tbody></table>'+
       '<h3 id="s-story">1. The story: Nachiketa and Death</h3>'+
       '<p>A sage named Vajashravasa performs a great sacrifice in which one must give away everything — but he gives away only old, useless cows. His young son <b>Nachiketa</b>, full of faith, asks: “Father, to whom will you give me?” When he asks a third time, his angry father snaps: “I give you to Death.”</p>'+
@@ -1012,12 +1018,12 @@ window.__DIST__ = true;
       '<p><b>Book 1:</b> Section 1 — the sacrifice, the three nights, the three wishes. Section 2 — the good vs the pleasant; the Self that is never born; “smaller than the smallest, greater than the greatest.” Section 3 — the <b>chariot image</b>, the ladder from senses up to the Self, and the call “Arise, awake — go to the wise and learn.”</p>'+
       '<p><b>Book 2:</b> Section 4 — the senses run outward; the wise turn them inward to see the Self within; the body as a city with eleven gates (2.2.1). Section 5 — the one Self appearing as fire, sun and wind; waking and dream. Section 6 — the upside-down tree with roots above (2.3.1); yoga defined as holding the senses steady (2.3.10–11); Nachiketa is freed.</p>'+
       '<h3 id="s-verses">3. Six key verses, in plain words</h3>'+
-      '<p><b>(a) The Self never dies — 1.2.18.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The verse (<i>na jayate mriyate va</i>) says: it is never born and never dies. The wise Self never came from anywhere and never became anyone — unborn, eternal, most ancient. It is not killed when the body is killed.<br><b>Takeaway:</b> grieve less for what perishes; invest in what does not.</span></p>'+
-      '<p><b>(b) Smaller than small, greater than great — 1.2.20.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The Self, smaller than the smallest and greater than the greatest, lives hidden in the heart of every being — seen by the one who is free of craving, through grace and a clear mind.</span></p>'+
-      '<p><b>(c) The chariot — 1.3.3–4.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px"><i>Atmanam rathinam viddhi</i> — “know the Self as the rider, the body as the chariot, reason as the driver, the mind as the reins, the senses as the horses.” With a trained driver, the journey ends at the highest home of Vishnu (1.3.9) — beyond rebirth; with an untrained one, wild horses drag the chariot astray.</span></p>'+
-      '<p><b>(d) Arise, awake — 1.3.14.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">“Arise! Awake! Go to the wise and learn — sharp as a razor’s edge is the path, say the seers, hard to cross.”<br><b>Takeaway:</b> the teaching asks for urgency and a qualified teacher, not postponement.</span></p>'+
-      '<p><b>(e) The good vs the pleasant — 1.2.1–2.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Both the good and the pleasant come to a person; the wise one examines them and tells them apart. Nachiketa’s refusal (1.1.26–29) is the moral backbone of the whole text.</span></p>'+
-      '<p><b>(f) Peace belongs to the one who sees unity — 2.2.13 (also 2.1.11).</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">“The Eternal among things that end, the Aware among aware beings, the One who fulfils the desires of many — the wise who see Him seated within themselves reach lasting peace, and no others.”</span></p>'+
+      '<p><b>(a) The Self never dies — 1.2.18.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">The verse (<i>na jayate mriyate va</i>) says: it is never born and never dies. The wise Self never came from anywhere and never became anyone — unborn, eternal, most ancient. It is not killed when the body is killed.<br><b>Takeaway:</b> grieve less for what perishes; invest in what does not.</span></p>'+
+      '<p><b>(b) Smaller than small, greater than great — 1.2.20.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">The Self, smaller than the smallest and greater than the greatest, lives hidden in the heart of every being — seen by the one who is free of craving, through grace and a clear mind.</span></p>'+
+      '<p><b>(c) The chariot — 1.3.3–4.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px"><i>Atmanam rathinam viddhi</i> — “know the Self as the rider, the body as the chariot, reason as the driver, the mind as the reins, the senses as the horses.” With a trained driver, the journey ends at the highest home of Vishnu (1.3.9) — beyond rebirth; with an untrained one, wild horses drag the chariot astray.</span></p>'+
+      '<p><b>(d) Arise, awake — 1.3.14.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">“Arise! Awake! Go to the wise and learn — sharp as a razor’s edge is the path, say the seers, hard to cross.”<br><b>Takeaway:</b> the teaching asks for urgency and a qualified teacher, not postponement.</span></p>'+
+      '<p><b>(e) The good vs the pleasant — 1.2.1–2.</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">Both the good and the pleasant come to a person; the wise one examines them and tells them apart. Nachiketa’s refusal (1.1.26–29) is the moral backbone of the whole text.</span></p>'+
+      '<p><b>(f) Peace belongs to the one who sees unity — 2.2.13 (also 2.1.11).</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">“The Eternal among things that end, the Aware among aware beings, the One who fulfils the desires of many — the wise who see Him seated within themselves reach lasting peace, and no others.”</span></p>'+
       '<h3 id="s-practice">4. Putting it into practice</h3>'+
       '<p><b>1. Choose the good over the pleasant.</b> Nachiketa’s “no” to Death’s offers is the model — ask of anything: is this merely pleasant now, or truly good?<br><b>2. Steady the senses.</b> Sit daily for a fixed time — watching the breath, chanting Om, repeating the divine Name — so reason regains control of mind and senses.<br><b>3. Turn attention inward.</b> The text’s method is simple: deliberately withdraw attention from outward objects to the aware one within.<br><b>4. Learn from the qualified.</b> Nachiketa waited three nights and surrendered; Death taught only after testing him (1.3.14). In this tradition, this knowledge passes from teacher to student — it is not picked up from headlines.</p>'+
       '<h3 id="s-devotion">5. Knowledge and devotion</h3>'+
@@ -1026,12 +1032,12 @@ window.__DIST__ = true;
       '<p>Read more: <a target="_blank" rel="noopener" href="'+ORIG+'/post/katha-upanishad-story-translation-life-lessons">Katha Upanishad — story, translation &amp; life lessons ↗</a> · <a target="_blank" rel="noopener" href="'+ORIG+'/post/isha-upanishad-explained-meaning-verses-teachings-1">Isha Upanishad explained ↗</a> · the original Sanskrit verse-by-verse in the <a href="#/upanishads-database">Upanishads Database</a> · <a href="#/upanishads">see where Katha sits among the Vedas</a> · hear it in the <a href="#/satsang-sangrah">Satsang Sangrah</a> · search every teaching in the <a href="#/blog-explorer">Blog Explorer</a>.</p>'+
       '<h3 id="s-faq">Katha / Katho Upanishad — frequently asked questions</h3>'+
       '<div style="display:grid;gap:10px">'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Is “Katho Upanishad” the same as “Katha Upanishad”?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Yes. “Katho” is just another way of writing the Sanskrit name Katha. Both mean this same text — the dialogue of Nachiketa with Death. This page uses both spellings so either search finds it.</span></div>'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is its main teaching?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Choose the good over the pleasant. Know yourself as different from body, senses, mind and intellect. Steady them through clear thinking and yoga. Realise the One living in the heart — and be free from death.</span></div>'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>How long is it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Two books, six sections, 119 verses. The first section tells the story and the three wishes; the rest unfold the teaching and end with Nachiketa’s freedom.</span></div>'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is the chariot image?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The body is the chariot, the Self the rider, reason the driver, mind the reins, senses the horses (1.3.3–4). A trained driver reaches Vishnu’s highest home (1.3.9); an untrained one is dragged on into another birth.</span></div>'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What happens after death, according to it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">The body dies; the Self does not (1.2.18). Those who do not know pass on shaped by their knowledge and desires; the one who knows the all-present Self reaches lasting peace (2.2–2.3).</span></div>'+
-      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Where should I begin?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:14.5px">Read the first section for the story. Learn 1.2.20, 1.3.3–4 and 1.3.14 by heart. Then study the text with a teacher. The <a href="#/upanishads-database">Database</a> gives the original Sanskrit with word-by-word English; the <a href="#/blog-explorer">Blog Explorer</a> has Devi Ji’s talks.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Is “Katho Upanishad” the same as “Katha Upanishad”?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">Yes. “Katho” is just another way of writing the Sanskrit name Katha. Both mean this same text — the dialogue of Nachiketa with Death. This page uses both spellings so either search finds it.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is its main teaching?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">Choose the good over the pleasant. Know yourself as different from body, senses, mind and intellect. Steady them through clear thinking and yoga. Realise the One living in the heart — and be free from death.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>How long is it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">Two books, six sections, 119 verses. The first section tells the story and the three wishes; the rest unfold the teaching and end with Nachiketa’s freedom.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What is the chariot image?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">The body is the chariot, the Self the rider, reason the driver, mind the reins, senses the horses (1.3.3–4). A trained driver reaches Vishnu’s highest home (1.3.9); an untrained one is dragged on into another birth.</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>What happens after death, according to it?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">The body dies; the Self does not (1.2.18). Those who do not know pass on shaped by their knowledge and desires; the one who knows the all-present Self reaches lasting peace (2.2–2.3).</span></div>'+
+      '<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px"><b>Where should I begin?</b><br><span style="font-family:"Public Sans",Arial,sans-serif;font-size:15px">Read the first section for the story. Learn 1.2.20, 1.3.3–4 and 1.3.14 by heart. Then study the text with a teacher. The <a href="#/upanishads-database">Database</a> gives the original Sanskrit with word-by-word English; the <a href="#/blog-explorer">Blog Explorer</a> has Devi Ji’s talks.</span></div>'+
       '</div>'+
       '<div class="citebox" style="margin-top:14px"><b>Sources \u0026 how this guide was made.</b> Sanskrit: the received Katha text per the Anandashrama printed edition named in <a href="#/upanishads-database/sources">Database \u00b7 Sources</a> (public-domain scan linked there). English: Hume (1921), M\u00fcller (1879\u201384) and Paramananda (1919) compared verse by verse in the Database reader; the plain-English renderings above are short human glosses, not a new translation. Devotional reading follows Jagadguru Shri Kripalu Ji Maharaj as taught by H. H. Raseshwari Devi Ji. No AI was used to write or translate anything. Verse labels follow the standard adhyaya.valli.verse scheme and were checked \u2014 numbering differs between books, so compare the verse itself.'+
       '<code>Katha Upanishad guide. BGSM, reviewed Dec 2026. Sanskrit per Anandashrama ed.; English per Hume / M\u00fcller / Paramananda as labelled in the Database reader.</code>'+
@@ -1728,7 +1734,7 @@ function renderToday(){
         <div class="tithi-sub">${paksha} · ${P.AMANTA_MONTHS[day.purnimantaMonthIndex]}${day.adhika ? " (Adhika)" : ""} masa</div>
         <div class="date" style="margin-top:6px">${weekday}, ${d} ${MONTH_NAMES[m-1]} ${y} · ${loc.name}</div>
         <div class="now-line"><span class="lab">Tithi ends</span> ${det.tithiEndStr || "—"} &nbsp;·&nbsp; <span class="lab">Nakshatra</span> ${P.NAKSHATRA_NAMES[day.nakshatra-1]} <span class="lab">(pada ${day.pada}) upto</span> ${det.nakEndStr || "—"}</div>
-        ${evs.length ? `<div class="today-ev">${evs.map(e => `<span class="evchip ${catClass(e.category)}" style="font-size:11.5px;padding:3px 9px">${esc(e.title)}</span>`).join("")}</div>` : ""}
+        ${evs.length ? `<div class="today-ev">${evs.map(e => `<span class="evchip ${catClass(e.category)}" style="font-size:12px;padding:3px 9px">${esc(e.title)}</span>`).join("")}</div>` : ""}
       </div>
       <div>
         <div class="detail-grid">
@@ -3886,7 +3892,7 @@ function homeHTML(){
   h+='<div class="st-grid">'+chapGridHTML()+"</div>";
   h+='<div class="sec-head"><h2>The arc of the book</h2><div class="rule"></div></div>';
   h+='<div class="st-card" style="margin-bottom:26px"><div style="display:grid;gap:8px">'+sections().map(function(s){
-    return '<div style="display:flex;gap:10px;align-items:baseline"><span style="min-width:88px;font-size:12.5px;color:var(--maroon);font-weight:700">'+esc(secLabel(s))+'</span><span style="font-size:14.5px">'+esc(s.title)+(secPages(s)?' <span style="color:var(--muted);font-size:12.5px">'+esc(secPages(s))+"</span>":"")+"</span></div>";
+    return '<div style="display:flex;gap:10px;align-items:baseline"><span style="min-width:88px;font-size:13px;color:var(--maroon);font-weight:700">'+esc(secLabel(s))+'</span><span style="font-size:15px">'+esc(s.title)+(secPages(s)?' <span style="color:var(--muted);font-size:13px">'+esc(secPages(s))+"</span>":"")+"</span></div>";
   }).join("")+"</div></div>";
   return h+"</div>";
 }
@@ -3902,7 +3908,7 @@ function blockHTML(b, i, hl){
 function readerHTML(sec){
   var locked=isLocked(sec);
   var h='<div class="st-wrap"><button class="btn line st-back" data-sact="home">\u2190 All chapters</button>';
-  h+='<div class="page-hero" style="margin-bottom:6px"><p style="margin:0;color:var(--maroon);font-weight:700;letter-spacing:.1em;font-size:12.5px">'+esc(secLabel(sec).toUpperCase()+(secPages(sec)?(" \u00b7 "+secPages(sec).toUpperCase()):""))+"</p>";
+  h+='<div class="page-hero" style="margin-bottom:6px"><p style="margin:0;color:var(--maroon);font-weight:700;letter-spacing:.1em;font-size:13px">'+esc(secLabel(sec).toUpperCase()+(secPages(sec)?(" \u00b7 "+secPages(sec).toUpperCase()):""))+"</p>";
   h+="<h1>"+esc(sec.kind==="chapter"?(sec.num+". "+sec.title):sec.title)+"</h1>";
   if(sec.subtitle) h+="<p><i>"+esc(sec.subtitle)+"</i></p>";
   h+="</div>";
@@ -4130,10 +4136,10 @@ function ttsPaintBar(){
   bar.classList.add("open");
   var vs=ttsVoices();
   bar.innerHTML='<button data-sact="tts-toggle" aria-label="Pause or resume">\u275a\u275a</button>'+
-    '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:12.5px">Reading aloud \u2014 '+esc(sec?sec.title:"")+'</div><div class="st-line" style="opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">\u2026</div></div>'+
-    '<label style="font-size:11.5px">Speed <select data-schange="tts-rate">'+[0.75,1,1.25,1.5].map(function(r){ return '<option value="'+r+'"'+(T.rate===r?" selected":"")+">"+r+"\u00d7</option>"; }).join("")+"</select></label>"+
-    '<label style="font-size:11.5px">Voice <select data-schange="tts-voice"><option value="">Auto</option>'+vs.slice(0,12).map(function(v){ return '<option value="'+esc(v.name)+'"'+(T.voice===v.name?" selected":"")+">"+esc(v.name.slice(0,18))+"</option>"; }).join("")+"</select></label>"+
-    '<label style="font-size:11.5px"><input type="checkbox" data-schange="tts-cont"'+(T.cont?" checked":"")+"> next</label>"+
+    '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px">Reading aloud \u2014 '+esc(sec?sec.title:"")+'</div><div class="st-line" style="opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">\u2026</div></div>'+
+    '<label style="font-size:12px">Speed <select data-schange="tts-rate">'+[0.75,1,1.25,1.5].map(function(r){ return '<option value="'+r+'"'+(T.rate===r?" selected":"")+">"+r+"\u00d7</option>"; }).join("")+"</select></label>"+
+    '<label style="font-size:12px">Voice <select data-schange="tts-voice"><option value="">Auto</option>'+vs.slice(0,12).map(function(v){ return '<option value="'+esc(v.name)+'"'+(T.voice===v.name?" selected":"")+">"+esc(v.name.slice(0,18))+"</option>"; }).join("")+"</select></label>"+
+    '<label style="font-size:12px"><input type="checkbox" data-schange="tts-cont"'+(T.cont?" checked":"")+"> next</label>"+
     '<button data-sact="tts-stop" aria-label="Stop">\u2715</button>';
 }
 /* ---------- printed Page view ---------- */
